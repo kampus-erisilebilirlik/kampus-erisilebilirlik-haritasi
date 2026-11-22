@@ -148,4 +148,4 @@ Taslaklar [`ekranlar/`](ekranlar) klasöründe SVG olarak durur; tarayıcıda a�
 4. Bir taslak ekran kodlanınca "Kodda olanlar" tablosuna taşınır ve SVG dosyaları silinir. Bundan sonra tasarımın kaynağı koddur.
 5. Kullanıcı testinin (#7) bulguları da aynı yoldan işlenir.
 
-**Prototip:** Kodda olan akışlar (harita → nokta → bina, filtre, "Bana en yakın") preview APK'da denenir; kullanıcı testi (#7) bu sürümle yapılır. Rota ve sorun bildir akışları kodlanana kadar taslaklardan anlatılır.
+**Prototip:** Kodda olan akışlar (harita → nokta → bina, filtre, "Bana en yakın", sorun bildir) preview APK'da denenir; kullanıcı testi (#7) bu sürümle yapılır. Rota akışı kodlanana kadar taslaktan anlatılır.
