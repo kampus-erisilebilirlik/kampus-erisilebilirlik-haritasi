@@ -101,7 +101,7 @@ Android telefonda, Türkçe dil ayarıyla yapılır.
    - Fotoğraf açıklaması okunuyor mu? Ölçümler "Eğim: %6,5" biçiminde mi?
 2. **TalkBack, filtre:** "Asansör" çipini seç. "Asansör, onay kutusu, işaretli" ve ardından "… nokta gösteriliyor" okunuyor mu? "Temizle" çıkıyor mu, filtre uygulama yeniden açılınca korunuyor mu?
 3. **TalkBack, en yakın (#17):** "Bana en yakın" → tür seçimi. Konum izni penceresi okunuyor mu? Sonuç ("En yakın asansör: …, zemin kat, 140 metre") duyuruluyor mu? Karttaki düğmelere ulaşılabiliyor mu?
-4. **Konum izni reddi:** Uyarı okunuyor mu, "Ayarları aç" çalışıyor mu?
+4. **Konum izni reddi ve konum alınamaması:** Haritada uyarı okunuyor mu, "Ayarları aç" çalışıyor mu? Listede "Konumuma göre sırala"ya basınca, izin reddedildiğinde ve konum servisi kapalıyken nedeni okunuyor mu, liste bina adına göre kalıyor mu? Yürüyüp yeniden sıralayınca liste yeni konuma göre sıralanıyor mu?
 5. **TalkBack, harita işaretleri:** Haritada parmakla gezin. İşaretler "Rampa: Ana giriş rampası, Teknoloji Fakültesi, Zemin kat, Çalışıyor" gibi okunuyor mu?
 6. **Büyük yazı:** Yazı boyutu ve ekran boyutu en büyük. Kartta, çiplerde, sekmelerde ve satırlarda kesilen ya da üst üste binen metin var mı? Harita kartı kaydırılabiliyor mu?
 7. **Yatay ekran:** Tüm ekranlar kullanılabiliyor mu, içerik kaydırılabiliyor mu?

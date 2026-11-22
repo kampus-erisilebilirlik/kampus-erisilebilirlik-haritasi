@@ -91,7 +91,7 @@ Sıra, ekran okuyucunun okuma sırasıdır; taslaklar da yukarıdan aşağı bu 
 |---|---|---|
 | İlk açılış / yükleniyor | Önbellek yoksa "Veriler güncelleniyor…"; önbellek varsa kayıtlı veri hemen gösterilir, yenileme arkada sürer | `SyncStatus` (#13) |
 | İnternet yok | Önbellek varsa "Bağlantı kurulamadı. … tarihli kayıtlı veriler gösteriliyor."; yoksa "Bağlantı kurulamadı ve kayıtlı veri yok. İnternet bağlantınızı kontrol edin." Altında "Tekrar dene" | `SyncStatus` (#13) |
-| Konum izni reddedildi | Konumun neden gerektiği ve sunucuya gönderilmediği; "Ayarları aç" ve "Listeden bina seçerek devam et". Konum alınamazsa "Tekrar dene" | `NearestPanel` (#17) |
+| Konum izni yok / konum alınamadı | Harita ("Bana en yakın"): konumun neden gerektiği ve sunucuya gönderilmediği; "Ayarları aç" ve "Listeden bina seçerek devam et". Konum alınamazsa "Tekrar dene". Liste: bina adına göre sıralı kalır; "Konum izni verilmediği için liste bina adına göre sıralı." ya da "Konumunuz alınamadı…" yazılır ve duyurulur | `NearestPanel`, Liste (#17) |
 | Boş sonuç | "Bu filtreye uygun nokta yok." ve "Filtreleri temizle" | Liste (#16) |
 | Bulunamadı | "Bina bulunamadı" ve "Haritaya dön"; "Nokta bulunamadı. Silinmiş olabilir." | Detay ekranları (#15) |
 
@@ -102,7 +102,7 @@ Bu durumlar uyarı rengiyle değil, metin ve düğmeyle anlatılır; canlı böl
 | Ekran | Route | Issue | Yerleşim |
 |---|---|---|---|
 | Harita | `(tabs)/index` | #14, #16, #17 | Filtre çipleri → sonuç sayısı → "Bana en yakın" (tür seçimi, en yakın 3 sonuç) → (izin/konum uyarısı) → harita → seçim kartı |
-| Liste | `(tabs)/liste` | #14, #16 | Filtre → bina başlığı (ad, puan, "Bina sayfasını aç") → nokta satırları; en sonda "Bina dışı noktalar". Boşsa "Bu filtreye uygun nokta yok" + "Filtreleri temizle" |
+| Liste | `(tabs)/liste` | #14, #16, #17 | Filtre → sıralama metni ve düğmesi ("Konumuma göre sırala" / "Bina adına göre sırala") → bina başlığı (ad, puan, "Bina sayfasını aç") → nokta satırları; en sonda "Bina dışı noktalar". Konum varsa yakından uzağa tek liste, satırda mesafe ("120 m"); her "Konumuma göre sırala" yeni konum alır. Boşsa "Bu filtreye uygun nokta yok" + "Filtreleri temizle" |
 | Nokta detayı | `nokta/[id]` | #15 | Fotoğraf → tür, ad, bina bağlantısı, kat → durum + son güncelleme → rampa ölçümleri + TS 9111 uyarısı → sözlü tarif → kılavuz iz → eylemler (yol tarifi #17, rota #25, "Sorun bildir" ve arızalıysa "Bu nokta düzeldi mi? Bildirin" #26) |
 | Sorun bildir | `bildir/[pointId]` | #26 | Başlık "Sorun bildir: {nokta}" → "Ne oldu?" radyo grubu (Çalışmıyor / arızalı · Çalışıyor ya da Tekrar çalışıyor · Bilgi yanlış) → açıklama + "0 / 500" sayacı + kişisel bilgi uyarısı → (hata kutusu) → Gönder / Tekrar dene → anonimlik notu. Başarıda sonuç kutusu + "Noktaya dön". Nokta detayındaki "Sorun bildir" ile açılır, ön seçim "arızalı"; arızalı noktadaki "Bu nokta düzeldi mi? Bildirin" ile "çalışıyor". "Bilgi yanlış"ta açıklama zorunlu |
 | Bina sayfası (QR hedefi) | `bina/[slug]` | #15 | Büyük puan → özet → "Puan nasıl belirlenir?" → türe göre sayılar (bulunmayan tür dahil) → türe göre gruplu liste |
