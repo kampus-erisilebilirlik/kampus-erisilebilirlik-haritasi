@@ -1,0 +1,868 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "note": "Kazım Karabekir Caddesi kaldırımı, Merkez Yemekhane yakını"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.5121916,
+      38.0227791
+     ],
+     [
+      32.5102725,
+      38.024327
+     ],
+     [
+      32.5102108,
+      38.0243482
+     ],
+     [
+      32.5100847,
+      38.0244158
+     ],
+     [
+      32.5097119,
+      38.0247031
+     ],
+     [
+      32.5096422,
+      38.0247709
+     ],
+     [
+      32.509591,
+      38.0247874
+     ],
+     [
+      32.5095332,
+      38.02478
+     ],
+     [
+      32.5090686,
+      38.025167
+     ],
+     [
+      32.5086594,
+      38.0254953
+     ],
+     [
+      32.5084171,
+      38.0256927
+     ],
+     [
+      32.5075679,
+      38.0263646
+     ],
+     [
+      32.5074835,
+      38.026426
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "note": "Celalbayar Caddesi kaldırımı, Vakıfbank yakını"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.5121916,
+      38.0227791
+     ],
+     [
+      32.5123193,
+      38.0228886
+     ],
+     [
+      32.5125446,
+      38.0230154
+     ],
+     [
+      32.5130922,
+      38.0234341
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "note": "Yahya Kemal Beyatlı Caddesi kaldırımı, Enstitüler Binası yakını"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.5121916,
+      38.0227791
+     ],
+     [
+      32.5121429,
+      38.0227457
+     ],
+     [
+      32.5121163,
+      38.0227247
+     ],
+     [
+      32.5119814,
+      38.0226372
+     ],
+     [
+      32.5119335,
+      38.0225754
+     ],
+     [
+      32.5094873,
+      38.0245366
+     ],
+     [
+      32.5094532,
+      38.024564
+     ],
+     [
+      32.5094369,
+      38.0245343
+     ],
+     [
+      32.5093979,
+      38.0244631
+     ],
+     [
+      32.5093226,
+      38.0244106
+     ],
+     [
+      32.509194,
+      38.024368
+     ],
+     [
+      32.5090961,
+      38.0243332
+     ],
+     [
+      32.5090226,
+      38.0243019
+     ],
+     [
+      32.5080774,
+      38.0235918
+     ],
+     [
+      32.5066907,
+      38.0246813
+     ],
+     [
+      32.5061932,
+      38.0250628
+     ],
+     [
+      32.5061403,
+      38.0251266
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "note": "Teknoloji Fakültesi yanındaki kampüs içi yol"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.510191,
+      38.0286312
+     ],
+     [
+      32.5101958,
+      38.0286403
+     ],
+     [
+      32.5101965,
+      38.0286501
+     ],
+     [
+      32.5101928,
+      38.0286596
+     ],
+     [
+      32.5101853,
+      38.0286675
+     ],
+     [
+      32.5101748,
+      38.0286729
+     ],
+     [
+      32.5101626,
+      38.0286752
+     ],
+     [
+      32.5101501,
+      38.028674
+     ],
+     [
+      32.5101389,
+      38.0286696
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "note": "Teknoloji Fakültesi yanındaki kampüs içi yol"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.510191,
+      38.0286312
+     ],
+     [
+      32.5101833,
+      38.0286244
+     ],
+     [
+      32.5101733,
+      38.0286199
+     ],
+     [
+      32.510162,
+      38.0286181
+     ],
+     [
+      32.5101506,
+      38.0286191
+     ],
+     [
+      32.5101402,
+      38.028623
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "note": "Veterinerlik Dönüşü kaldırımı, Veteriner Fakültesi yakını"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.510191,
+      38.0286312
+     ],
+     [
+      32.5103893,
+      38.0285582
+     ],
+     [
+      32.5105012,
+      38.0285913
+     ],
+     [
+      32.5109109,
+      38.0289158
+     ],
+     [
+      32.5119268,
+      38.0280998
+     ],
+     [
+      32.5120588,
+      38.0279581
+     ],
+     [
+      32.5121263,
+      38.0276372
+     ],
+     [
+      32.5128035,
+      38.0281924
+     ],
+     [
+      32.5147976,
+      38.0265967
+     ],
+     [
+      32.514798,
+      38.0257202
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "note": "Süleyman Nazif Caddesi kaldırımı, Teknoloji Fakültesi yakını"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.5096215,
+      38.0291203
+     ],
+     [
+      32.5101389,
+      38.0286696
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "note": "Kazım Karabekir Caddesi kaldırımı, Yabancı Diller Yüksekokulu yakını"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.5076583,
+      38.0268561
+     ],
+     [
+      32.5076349,
+      38.0269248
+     ],
+     [
+      32.5075903,
+      38.0270298
+     ],
+     [
+      32.5075363,
+      38.0271016
+     ],
+     [
+      32.506891,
+      38.0276156
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "note": "Fen Edebiyat Binası (kuzey) yanındaki kampüs içi yol"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.5076583,
+      38.0268561
+     ],
+     [
+      32.5076436,
+      38.0267916
+     ],
+     [
+      32.5076046,
+      38.0266959
+     ],
+     [
+      32.5075554,
+      38.0265633
+     ],
+     [
+      32.5074835,
+      38.026426
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "note": "Yabancı Diller Yüksekokulu yanındaki kampüs içi yol"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.5076583,
+      38.0268561
+     ],
+     [
+      32.5076674,
+      38.0268271
+     ],
+     [
+      32.5076876,
+      38.0268017
+     ],
+     [
+      32.5077195,
+      38.0267814
+     ],
+     [
+      32.5077582,
+      38.0267708
+     ],
+     [
+      32.5077992,
+      38.0267711
+     ],
+     [
+      32.5078376,
+      38.0267822
+     ],
+     [
+      32.5078686,
+      38.0268035
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "note": "Celalbayar Caddesi kaldırımı, Eczacılık Fakültesi yakını"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.514798,
+      38.0257202
+     ],
+     [
+      32.5147985,
+      38.0247301
+     ],
+     [
+      32.5141516,
+      38.0242405
+     ],
+     [
+      32.5133478,
+      38.0236338
+     ],
+     [
+      32.5130922,
+      38.0234341
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "note": "Merkez Yemekhane yanındaki kampüs içi yol"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.5119637,
+      38.0249768
+     ],
+     [
+      32.5116403,
+      38.0252718
+     ],
+     [
+      32.5114657,
+      38.025443
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "note": "Prof. Dr. Erol Güngör Kütüphanesi yanındaki kampüs içi yol"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.5119637,
+      38.0249768
+     ],
+     [
+      32.5121162,
+      38.0248377
+     ],
+     [
+      32.5121969,
+      38.024755
+     ],
+     [
+      32.5122665,
+      38.0246635
+     ],
+     [
+      32.5123163,
+      38.0245654
+     ],
+     [
+      32.5123549,
+      38.0244514
+     ],
+     [
+      32.512389,
+      38.0242568
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "note": "Fen Edebiyat Binası (kuzey) yanındaki kampüs içi yol"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.5074835,
+      38.026426
+     ],
+     [
+      32.5077151,
+      38.0266613
+     ],
+     [
+      32.5078686,
+      38.0268035
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "note": "Hamdullah Suphi Tanrıöver Caddesi kaldırımı, Fen Edebiyat Binası (güney) yakını"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.5074835,
+      38.026426
+     ],
+     [
+      32.5064752,
+      38.0256045
+     ],
+     [
+      32.5060332,
+      38.0252558
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "note": "Prof. Dr. Erol Güngör Kütüphanesi yanındaki kampüs içi yol"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.512389,
+      38.0242568
+     ],
+     [
+      32.5123964,
+      38.0242145
+     ],
+     [
+      32.5124691,
+      38.0239319
+     ],
+     [
+      32.5130922,
+      38.0234341
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "note": "Mareşal Fevzi Çakmak Caddesi kaldırımı, Fen Edebiyat Binası (güney) yakını"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.5060332,
+      38.0252558
+     ],
+     [
+      32.5061403,
+      38.0251266
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "note": "Hamdullah Suphi Tanrıöver Caddesi kaldırımı, Yabancı Diller Yüksekokulu yakını"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.5093665,
+      38.0280311
+     ],
+     [
+      32.5081561,
+      38.0271051
+     ],
+     [
+      32.5078686,
+      38.0268035
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "note": "Hamdullah Suphi Tanrıöver Caddesi kaldırımı, Teknoloji Fakültesi yakını"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.5093665,
+      38.0280311
+     ],
+     [
+      32.5101402,
+      38.028623
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "note": "Teknoloji Fakültesi yanındaki kampüs içi yol"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.5101402,
+      38.028623
+     ],
+     [
+      32.5101318,
+      38.0286292
+     ],
+     [
+      32.5101263,
+      38.0286371
+     ],
+     [
+      32.5101242,
+      38.028646
+     ],
+     [
+      32.5101258,
+      38.028655
+     ],
+     [
+      32.5101309,
+      38.0286631
+     ],
+     [
+      32.5101389,
+      38.0286696
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "note": "Teknoloji Fakültesi, Ana Giriş Rampası önüne giden yol"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.5096215,
+      38.0291203
+     ],
+     [
+      32.5092,
+      38.02882
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "note": "Teknoloji Fakültesi, Atölyeler Yan Giriş Rampası önüne giden yol"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.5093665,
+      38.0280311
+     ],
+     [
+      32.50885,
+      38.02845
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "note": "Prof. Dr. Erol Güngör Kütüphanesi, Kütüphane Ana Giriş Rampası önüne giden yol"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.512389,
+      38.0242568
+     ],
+     [
+      32.51205,
+      38.02422
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "note": "Merkez Yemekhane, Kuzey Giriş Rampası önüne giden yol"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.5114657,
+      38.025443
+     ],
+     [
+      32.51105,
+      38.02518
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "note": "Rektörlük, Protokol Girişi Rampası önüne giden yol"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.514798,
+      38.0257202
+     ],
+     [
+      32.51405,
+      38.02572
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "note": "İktisadi ve İdari Bilimler Fakültesi, B Blok Arka Giriş Rampası önüne giden yol"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.506891,
+      38.0276156
+     ],
+     [
+      32.50655,
+      38.02735
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "note": "Hukuk Fakültesi, Hukuk Fakültesi Ana Giriş Rampası önüne giden yol"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.5061403,
+      38.0251266
+     ],
+     [
+      32.50535,
+      38.02472
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "note": "Fen Edebiyat Binası (güney) ana giriş yolu"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.5060332,
+      38.0252558
+     ],
+     [
+      32.5058238,
+      38.0254554
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "note": "Sakıp Sabancı Bilgisayar Merkezi ana giriş yolu"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.5119637,
+      38.0249768
+     ],
+     [
+      32.512323,
+      38.0252212
+     ]
+    ]
+   }
+  }
+ ]
+}
