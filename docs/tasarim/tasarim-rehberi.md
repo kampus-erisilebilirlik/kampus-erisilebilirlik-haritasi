@@ -106,6 +106,7 @@ Bu durumlar uyarı rengiyle değil, metin ve düğmeyle anlatılır; canlı böl
 | Liste | `(tabs)/liste` | #14, #16, #17 | Filtre → sıralama metni ve düğmesi ("Konumuma göre sırala" / "Bina adına göre sırala") → bina başlığı (ad, puan, "Bina sayfasını aç") → nokta satırları; en sonda "Bina dışı noktalar". Konum varsa yakından uzağa tek liste, satırda mesafe ("120 m"); her "Konumuma göre sırala" yeni konum alır. Boşsa "Bu filtreye uygun nokta yok" + "Filtreleri temizle" |
 | Nokta detayı | `nokta/[id]` | #15 | Fotoğraf → tür, ad, bina bağlantısı, kat → durum + son güncelleme → rampa ölçümleri + TS 9111 uyarısı → sözlü tarif → kılavuz iz → eylemler (yol tarifi #17, rota #25, "Sorun bildir" ve arızalıysa "Bu nokta düzeldi mi? Bildirin" #26) |
 | Sorun bildir | `bildir/[pointId]` | #26 | Başlık "Sorun bildir: {nokta}" → "Ne oldu?" radyo grubu (Çalışmıyor / arızalı · Çalışıyor ya da Tekrar çalışıyor · Bilgi yanlış) → açıklama + "0 / 500" sayacı + kişisel bilgi uyarısı → (hata kutusu) → Gönder / Tekrar dene → anonimlik notu. Başarıda sonuç kutusu + "Noktaya dön". Nokta detayındaki "Sorun bildir" ile açılır, ön seçim "arızalı"; arızalı noktadaki "Bu nokta düzeldi mi? Bildirin" ile "çalışıyor". "Bilgi yanlış"ta açıklama zorunlu |
+| Basamaksız rota | `rota/[pointId]` | #25 | Nokta detayı ve harita kartındaki "Basamaksız rota" ile açılır. Hedef nokta adı (arızalıysa uyarı) → "Basamaksız rota · 320 metre" + başlangıç ("konumunuza en yakın yol, 40 metre ötede" ya da "{bina} girişi") → harita (ekranın en fazla %40'ı; `primary`, 6dp çizgi, başlangıç ve varış simgesi; ekran okuyucudan gizli) → "Adımlar": numaralı liste (`path_edges.note` + mesafe, son adım "Varış: {nokta}") → "Başlangıcı değiştir" → "Google Haritalar'da yol tarifi al". Süre verilmez. İzin önceden verildiyse konumdan başlar, yoksa açılışta izin istenmez: "Nereden başlıyorsunuz?" → "Konumumu kullan" ya da yol ağında girişi olan binalar. Ağdan 150 m'den uzaksa Google Haritalar önerilir; rota yoksa "Bu noktaya kayıtlı basamaksız rota yok." Sonuç duyurulur |
 | Bina sayfası (QR hedefi) | `bina/[slug]` | #15 | Büyük puan → özet → "Puan nasıl belirlenir?" → türe göre sayılar (bulunmayan tür dahil) → türe göre gruplu liste |
 | Bilgi | `(tabs)/bilgi` | #19 | Birim (ara, e-posta, haritada göster) → hizmetler → haklar → uygulama hakkında → gizlilik özeti → Görünüm (yüksek kontrast) → sürüm |
 | KVKK aydınlatma metni | `kvkk` | #19 | Başlıklı bölümler |
@@ -125,15 +126,6 @@ Taslaklar [`ekranlar/`](ekranlar) klasöründe SVG olarak durur; tarayıcıda a�
 - Yüksek kontrast dosyasında renkler yukarıdaki tablodaki karşılıklarıyla değiştirilir. Harita alanı `lib/mapStyle.ts`'teki koyu stile uyar: siyah zemin, beyaz kenarlı binalar.
 - %200 yazıdaki davranış her ekranın altında yazılıdır.
 
-**Basamaksız rota (#25):** [`ekranlar/rota.svg`](ekranlar/rota.svg), [yüksek kontrast](ekranlar/rota-yuksek-kontrast.svg)
-- Nokta detayı ve harita kartındaki "Basamaksız rota" düğmesiyle açılır.
-- Başlangıç: konum izni varsa en yakın yol düğümü, yoksa kullanıcı bir bina girişi seçer.
-- Üstte özet: "Basamaksız rota · 320 metre". Süre verilmez; tekerlekli sandalye hızı kişiden kişiye değişir.
-- Haritada rota çizgisi `primary` renginde ve 6dp kalınlıkta; başlangıç ve varış simgeli.
-- Altında numaralı adım listesi (`path_edges.note`): "1. Kütüphane girişinden sağa, 40 metre, rampa". Liste ekran okuyucunun ana yoludur.
-- **Rota yoksa:** "Bu noktaya kayıtlı basamaksız rota yok" mesajı ve "Yol tarifi al" (Google Haritalar) yedeği.
-- **%200 yazıda:** başlık ve özet birden çok satıra kırılır. Harita alanı ekran yüksekliğinin en fazla %40'ı olur. Adım listesi ve "Yol tarifi al" düğmesi sayfayla birlikte kayar. Adım numarası daireleri yazıyla birlikte büyür.
-
 **Yönetici girişi ve paneli (#5):** [`ekranlar/yonetici.svg`](ekranlar/yonetici.svg), [yüksek kontrast](ekranlar/yonetici-yuksek-kontrast.svg)
 - Giriş ekranı (`admin/giris`): e-posta, şifre, "Giriş yap". Normal kullanıcıya görünmez; Bilgi sekmesinin en altındaki sürüm satırına 3 saniye içinde 5 dokunuşla (#19) ya da `kampuserisim://admin` bağlantısıyla açılır.
 - Panelde üç sekme var: **Bildirimler** (bekleyenler; nokta, bildirilen durum, açıklama, tarih; "Onayla" / "Reddet"), **Noktalar** (durumu elle değiştir) ve **Kullanım** (günlük açılış sayıları).
@@ -148,4 +140,4 @@ Taslaklar [`ekranlar/`](ekranlar) klasöründe SVG olarak durur; tarayıcıda a�
 4. Bir taslak ekran kodlanınca "Kodda olanlar" tablosuna taşınır ve SVG dosyaları silinir. Bundan sonra tasarımın kaynağı koddur.
 5. Kullanıcı testinin (#7) bulguları da aynı yoldan işlenir.
 
-**Prototip:** Kodda olan akışlar (harita → nokta → bina, filtre, "Bana en yakın", sorun bildir) preview APK'da denenir; kullanıcı testi (#7) bu sürümle yapılır. Rota akışı kodlanana kadar taslaktan anlatılır.
+**Prototip:** Kodda olan akışlar (harita → nokta → bina, filtre, "Bana en yakın", sorun bildir, basamaksız rota) preview APK'da denenir; kullanıcı testi (#7) bu sürümle yapılır.

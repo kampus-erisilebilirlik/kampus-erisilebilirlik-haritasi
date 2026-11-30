@@ -9,11 +9,9 @@ import { buildGraph, shortestPath, type Graph } from "./dijkstra";
 export const MAX_START_DISTANCE_M = 150;
 // Ağa bağlanmamış hedef nokta en yakın düğüme en fazla bu kadar uzak olabilir; yoksa rota hedefe varmaz
 export const MAX_TARGET_DISTANCE_M = 50;
-// Tekerlekli sandalye için yaklaşık hız; süre metinde "yaklaşık" diye verilir
-export const WHEELCHAIR_SPEED_MPS = 0.8;
 
 export const FAR_MESSAGE = "Kampüs yol ağından uzaktasınız. Google Haritalar yol tarifini kullanın.";
-export const NO_ROUTE_MESSAGE = "Bu noktaya merdivensiz bir yol kaydı bulunmuyor.";
+export const NO_ROUTE_MESSAGE = "Bu noktaya kayıtlı basamaksız rota yok.";
 
 // Konum izni varsa konumdan, yoksa kullanıcının seçtiği binanın girişinden başlanır
 export type RouteStart = { kind: "location"; location: LatLng } | { kind: "building"; building: Building };
@@ -24,7 +22,8 @@ export interface RouteStep {
 }
 
 export type RouteResult =
-  | { kind: "found"; coordinates: LatLng[]; distanceM: number; durationMin: number; steps: RouteStep[] }
+  // startDistanceM: konumdan başlangıç düğümüne kuş uçuşu (binadan başlarken girişin bina merkezine uzaklığı)
+  | { kind: "found"; coordinates: LatLng[]; distanceM: number; startDistanceM: number; steps: RouteStep[] }
   | { kind: "far"; distanceM: number }
   | { kind: "no-start" }
   | { kind: "no-route" };
@@ -65,9 +64,9 @@ export function stepText(step: RouteStep): string {
   return `${step.note.trim() || "Yol boyunca"}, ${formatDistance(step.distanceM)}`;
 }
 
-// "Yaklaşık 450 metre, yaklaşık 9 dakika"
-export function routeSummary(route: { distanceM: number; durationMin: number }): string {
-  return `Yaklaşık ${formatDistance(route.distanceM)}, yaklaşık ${route.durationMin} dakika`;
+// "Basamaksız rota · 320 metre"; süre verilmez, tekerlekli sandalye hızı kişiden kişiye değişir (tasarım rehberi)
+export function routeHeadline(distanceM: number): string {
+  return `Basamaksız rota · ${formatDistance(distanceM)}`;
 }
 
 // En kısa merdivensiz rota (#25). Hesap telefonda yapılır, konum sunucuya gitmez
@@ -94,7 +93,7 @@ export function planRoute(nodes: PathNode[], edges: PathEdge[], target: Point, s
     kind: "found",
     coordinates: path.nodes.map((id) => toLatLng(byId.get(id)!)),
     distanceM: path.distanceM,
-    durationMin: Math.max(1, Math.round(path.distanceM / WHEELCHAIR_SPEED_MPS / 60)),
+    startDistanceM: from.distance,
     steps: routeSteps(graph, path.nodes),
   };
 }
