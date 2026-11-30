@@ -117,9 +117,10 @@ git tag v0.1.0 && git push origin v0.1.0
 
 ## Supabase keepalive
 
-Supabase Free plan, 7 gün istek almayan projeyi duraklatır. `.github/workflows/supabase-keepalive.yml` Pazartesi ve Perşembe 09:00'da REST API'ye istek atar (repo secrets: `SUPABASE_URL`, `SUPABASE_ANON_KEY`).
+Supabase Free plan, 7 gün boyunca düşük veritabanı etkinliği olan projeyi duraklatır. `.github/workflows/supabase-keepalive.yml` her gün 08:17'de `keepalive()` RPC'sini çağırır (repo secrets: `SUPABASE_URL`, `SUPABASE_ANON_KEY`). RPC, `keepalive` tablosundaki tek satırın zaman damgasını günceller. Salt okuma isteği yetmedi: haftada iki okuma yapılırken proje Kasım'da iki kez duraklatıldı.
 
 - İstek başarısız olursa workflow kırmızı olur ve repo sahibine e-posta gider.
+- İlk belirti `exit 6` (DNS çözülemiyor) ya da HTTP 521 ise proje duraklatılmıştır; dashboard'dan **Restore** gerekir.
 - GitHub, 60 gün commit almayan repolarda zamanlanmış workflow'ları devre dışı bırakır. Actions sekmesinde "workflow disabled" uyarısı görülürse **Enable workflow**'a basın.
 
 ## Gizlilik
