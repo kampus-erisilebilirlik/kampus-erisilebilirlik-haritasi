@@ -7,7 +7,7 @@ Issue #18. Hedef: WCAG 2.1 AA.
 - Bölüm 3, kod denetiminde bulunan sorunlardır.
 - Bölüm 4, Android cihazda yapılacak testlerin protokolüdür; bulgular bölüm 5'e işlenir. Sonuçlar sonuç raporuna (#9) eklenir.
 
-Harita ve liste (#14), nokta ve bina detayı (#15), filtre (#16), "en yakın" (#17), bilgi ekranı (#19) ve sorun bildir (#26) kodda. Yeni ekran ekleyenler (rota #25, yönetici #5) bölüm 2'deki kurallara uyar ve bölüm 4'teki testleri kendi ekranları için tekrarlar.
+Harita ve liste (#14), nokta ve bina detayı (#15), filtre (#16), "en yakın" (#17), bilgi ekranı (#19), sorun bildir (#26) ve basamaksız rota (#25) kodda. Yeni ekran ekleyenler (yönetici #5) bölüm 2'deki kurallara uyar ve bölüm 4'teki testleri kendi ekranları için tekrarlar.
 
 ## 1. Ekran × kriter tablosu
 
@@ -22,11 +22,12 @@ Harita ve liste (#14), nokta ve bina detayı (#15), filtre (#16), "en yakın" (#
 | Bilgi / KVKK | ✓ | ✓ | ✓ | — | ✓ | ✓ | ✓ | Bekliyor |
 | Eğim ölçer (ekip) | ✓ (K7) | ✓ (K7) | ✓ | ✓ | ✓ | ✓ | Açık (K8) | Bekliyor |
 | Sorun bildir | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Bekliyor |
-| Rota, yönetici | Ekranlar yapılınca (#25, #5) | | | | | | | |
+| Basamaksız rota | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Bekliyor |
+| Yönetici | Ekran yapılınca (#5) | | | | | | | |
 
 Jest'te ekran okuyucu sorgularıyla (`getByRole`, `getByLabelText`) yazılmış erişilebilirlik testleri:
 
-- Nokta ve bina detayı: `screens.test.tsx`
+- Nokta ve bina detayı, basamaksız rota: `screens.test.tsx`
 - Filtre: `FilterBar.test.tsx`
 - Bilgi ekranı: `InfoSections.test.tsx`
 - Puan ve durum rozetleri
@@ -113,6 +114,7 @@ Android telefonda, Türkçe dil ayarıyla yapılır.
 12. **Bilgi ekranı:** Arama, e-posta ve harita bağlantıları ilgili uygulamayı açıyor mu? KVKK metni başlıklarla gezilebiliyor mu?
 13. **Eğim ölçer (preview build):** Mesajlar duyuruluyor mu? Korkuluk seçimi "Korkuluk, … radyo düğmesi, işaretli" okunuyor mu? Alan etiketleri okunuyor mu (K8)?
 14. **Sorun bildir:** Nokta detayında "Sorun bildir"e girip formu yalnızca TalkBack ile doldur. Seçenekler "… radyo düğmesi, işaretli" okunuyor mu? Açıklama alanı "Açıklama, isteğe bağlı" diye okunuyor mu, sayaç güncelleniyor mu? Klavye açıkken Gönder'e ulaşılıyor mu? Başarı ve hata (aynı noktaya ikinci bildirim → "bugün zaten bildirim gönderdiniz") duyuruluyor mu? Hatadan sonra yazılan metin kaybolmuyor mu?
+15. **Basamaksız rota (#25):** Nokta detayında "Basamaksız rota". Konum izni yokken açılışta izin sorulmuyor, "Nereden başlıyorsunuz?" okunuyor mu? Bina seçince "Basamaksız rota · … metre, … adım" duyuruluyor mu? TalkBack özetten sonra haritaya takılmadan "Adım 1: …" satırlarına geçiyor mu, son adım "Varış: …" mı? Kampüs dışındayken "Kampüs yol ağından uzaktasınız" okunuyor mu? Büyük yazıda harita ekranın %40'ını geçmiyor, adım numaraları yazıyla büyüyor mu?
 
 ## 5. Cihaz testi bulguları
 

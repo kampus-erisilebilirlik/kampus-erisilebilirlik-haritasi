@@ -1,5 +1,5 @@
 import type { Building, PathEdge, PathNode, Point } from "../schemas";
-import { FAR_MESSAGE, planRoute, routeSummary, stepText } from "./route";
+import { FAR_MESSAGE, planRoute, routeHeadline, stepText } from "./route";
 
 // Enlemde 1 m ≈ 1/111 195 derece; düğümler kuzeye doğru dizilir
 const north = (m: number) => 38.0 + m / 111_195;
@@ -39,7 +39,7 @@ const here = (m: number) => ({ kind: "location" as const, location: { latitude: 
 describe("planRoute", () => {
   it("konuma en yakın düğümden hedef noktanın düğümüne rota verir", () => {
     const route = planRoute(nodes, edges, target, here(-20));
-    expect(route).toMatchObject({ kind: "found", distanceM: 260, durationMin: 5 });
+    expect(route).toMatchObject({ kind: "found", distanceM: 260, startDistanceM: expect.closeTo(20, 0) });
     if (route.kind !== "found") return;
     expect(route.coordinates).toHaveLength(4);
     expect(route.steps).toEqual([
@@ -106,6 +106,6 @@ describe("metinler", () => {
       "Teknoloji Fakültesi rampasına, 40 metre",
     );
     expect(stepText({ note: " ", distanceM: 123 })).toBe("Yol boyunca, 120 metre");
-    expect(routeSummary({ distanceM: 260, durationMin: 5 })).toBe("Yaklaşık 260 metre, yaklaşık 5 dakika");
+    expect(routeHeadline(260)).toBe("Basamaksız rota · 260 metre");
   });
 });

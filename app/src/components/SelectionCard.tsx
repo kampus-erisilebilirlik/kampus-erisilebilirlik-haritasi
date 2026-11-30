@@ -15,6 +15,7 @@ import { AppButton } from "./AppButton";
 import { AppPressable } from "./AppPressable";
 import { AppText } from "./AppText";
 import { DirectionsButton } from "./DirectionsButton";
+import { RouteLink } from "./RouteLink";
 import { ScoreBadge } from "./ScoreBadge";
 import { StatusBadge } from "./StatusBadge";
 
@@ -146,6 +147,7 @@ function PointSummary({ point }: { point: Point }) {
       <Link href={{ pathname: "/nokta/[id]", params: { id: point.id } }} asChild>
         <AppButton label="Detayı aç" />
       </Link>
+      <RouteLink point={point} />
       <DirectionsButton lat={point.lat} lng={point.lng} />
     </>
   );

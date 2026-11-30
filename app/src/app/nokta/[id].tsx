@@ -8,6 +8,7 @@ import { AppText } from "@/components/AppText";
 import { DirectionsButton } from "@/components/DirectionsButton";
 import { InfoRow } from "@/components/InfoRow";
 import { PointPhoto } from "@/components/PointPhoto";
+import { RouteLink } from "@/components/RouteLink";
 import { StatusBadge } from "@/components/StatusBadge";
 import { SyncStatus } from "@/components/SyncStatus";
 import { Ts9111Notice } from "@/components/Ts9111Notice";
@@ -91,7 +92,7 @@ export default function PointScreen() {
         }
       />
 
-      {/* Eylemler: "Merdivensiz rota" #25 ile buraya eklenir */}
+      <RouteLink point={point} />
       <DirectionsButton lat={point.lat} lng={point.lng} />
       <ReportLinks point={point} />
     </ScrollView>
