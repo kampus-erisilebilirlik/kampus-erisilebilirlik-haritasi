@@ -1,9 +1,10 @@
 name: Supabase keepalive
 
-# Free plan 7 gün istek almayan projeyi duraklatır
+# Free plan, düşük veritabanı etkinliğinde projeyi duraklatır. Salt okuma ping'i yetmedi (26 Kasım'da
+# yine duraklatıldı); her gün keepalive() RPC'si ile gerçek bir yazma yapılır
 on:
   schedule:
-    - cron: "0 6 * * 1,4" # Pazartesi ve Perşembe 09:00 (TR)
+    - cron: "17 5 * * *" # her gün 08:17 (TR); tam saatte GitHub kuyruğu gecikiyor
   workflow_dispatch:
 
 permissions: {}
@@ -13,14 +14,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Ping REST API
+      - name: keepalive() RPC
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
-          code=$(curl -s -o /dev/null -w "%{http_code}" --retry 3 --retry-delay 10 \
-            "$SUPABASE_URL/rest/v1/buildings?select=id&limit=1" \
+          code=$(curl -s -o response.txt -w "%{http_code}" --retry 3 --retry-delay 10 \
+            -X POST "$SUPABASE_URL/rest/v1/rpc/keepalive" \
             -H "apikey: $SUPABASE_ANON_KEY" \
-            -H "Authorization: Bearer $SUPABASE_ANON_KEY")
-          echo "HTTP $code"
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+            -H "Content-Type: application/json" \
+            -d '{}')
+          echo "HTTP $code $(cat response.txt)"
           test "$code" = "200"

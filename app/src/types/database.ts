@@ -141,6 +141,24 @@ export type Database = {
           },
         ]
       }
+      keepalive: {
+        Row: {
+          id: number
+          pinged_at: string
+          pings: number
+        }
+        Insert: {
+          id?: number
+          pinged_at?: string
+          pings?: number
+        }
+        Update: {
+          id?: number
+          pinged_at?: string
+          pings?: number
+        }
+        Relationships: []
+      }
       path_edges: {
         Row: {
           from_node: string
@@ -834,6 +852,7 @@ export type Database = {
       geomfromewkt: { Args: { "": string }; Returns: unknown }
       gettransactionid: { Args: never; Returns: unknown }
       is_admin: { Args: never; Returns: boolean }
+      keepalive: { Args: never; Returns: string }
       log_app_open: { Args: never; Returns: undefined }
       log_qr_visit: { Args: { p_slug: string }; Returns: undefined }
       longtransactionsenabled: { Args: never; Returns: boolean }
