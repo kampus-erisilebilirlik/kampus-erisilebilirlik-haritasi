@@ -1,17 +1,19 @@
-# Test yol ağı (geçici)
+# Geçici saha ve yol ağı test verisi
 
-Saha kaydı (#24) yapılana kadar rota ekranını (#25) denemek için. **Gerçek ölçüm değildir**; sahadan gelen `docs/saha/yol-agi.geojson` içe aktarılınca `replace_path_graph` bu ağı tamamen siler.
+Soğuk hava nedeniyle son haftadaki gerçek saha ölçümüne (#23, #24) kadar uygulamanın tüm özelliklerinin (harita, filtreler, bana en yakın, bina/nokta detayları, TS 9111 rampa uyarıları, sorun bildirme ve basamaksız rota) eksiksiz denenebilmesi için hazırlanmış **geçici test veri setidir**. **Gerçek saha ölçümü değildir.**
 
-- `yol-agi-test.geojson`: OpenStreetMap'teki kampüs yollarından (© OpenStreetMap katkıcıları, ODbL) 8 binayı bağlayan alt ağ: Teknoloji, Kütüphane, Yemekhane, Rektörlük, İİBF, Hukuk, Fen-Edebiyat, Sakıp Sabancı Bilgisayar Merkezi. Her bina çifti arasındaki en kısa yolların birleşimi, yani alternatif yollar da var. 29 kenar, yaklaşık 4 km.
-  - Yollar kaldırımlı ve basamaksız **varsayıldı**. Gerçekte kaldırım rampası, eşik ya da eğim yüzünden geçilemeyen yerler olabilir.
-  - Rampa noktalarına ve bina girişlerine giden son parçalar düz çizgi; gerçek giriş yolunu izlemez.
-  - `note` metinleri cadde adından ve en yakın binadan üretildi ("Kazım Karabekir Caddesi kaldırımı, Merkez Yemekhane yakını").
-- `binalar-test.csv`: bu 8 binanın giriş koordinatı (rampası olan binada rampa noktası). `docs/saha/binalar.csv` saha verisiyle dolunca gereksiz.
+Son hafta gerçek saha verileri (`docs/saha/binalar.csv`, `scripts/seed/data/points.csv`, `docs/saha/yol-agi.geojson`) toplandığında bu test kayıtlarının yerini alır.
 
-İçe aktarma (service_role anahtarı `scripts/seed/.env`'de):
+## İçerik
+
+- `binalar-test.csv`: Kampüsteki **54 binanın tamamı** için kat sayısı, basamaksız giriş durumu ve Türkçe erişilebilirlik özeti (`green`, `yellow`, `red` puan dağılımı).
+- `noktalar-test.csv`: 54 binaya dağılmış **182 erişilebilirlik noktası** — 5 türün tamamı (`rampa`, `asansör`, `tuvalet`, `otopark`, `otomatik kapı`), sözlü tarifler, kılavuz iz durumu ve tüm rampalarda 3'lü eğim ölçümü + yükseklik/uzunluk/genişlik/korkuluk değerleri.
+- `yol-agi-test.geojson`: OpenStreetMap kampüs yollarından (© OpenStreetMap katkıcıları, ODbL) 54 binanın tamamını tek bağlı bileşende birleştiren alt ağ (234 kenar, yönsüz Türkçe adım açıklamaları ve örnek engel işaretleri).
+
+## Canlıya aktarma (`scripts/seed/.env` gerekir)
 
 ```bash
 cd scripts/seed
-pnpm import-paths --dry-run --geojson ../../docs/saha/test/yol-agi-test.geojson --buildings ../../docs/saha/test/binalar-test.csv
-pnpm import-paths --geojson ../../docs/saha/test/yol-agi-test.geojson --buildings ../../docs/saha/test/binalar-test.csv
+pnpm seed --skip-photos --buildings ../../docs/saha/test/binalar-test.csv --points ../../docs/saha/test/noktalar-test.csv
+pnpm import-paths --geojson ../../docs/saha/test/yol-agi-test.geojson --buildings ../../docs/saha/test/binalar-test.csv --points ../../docs/saha/test/noktalar-test.csv
 ```
