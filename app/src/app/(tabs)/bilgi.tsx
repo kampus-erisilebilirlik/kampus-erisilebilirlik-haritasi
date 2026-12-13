@@ -1,5 +1,6 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Link } from "expo-router";
+import { useEffect } from "react";
 import { ScrollView, Switch, View } from "react-native";
 
 import { AppButton } from "@/components/AppButton";
@@ -8,6 +9,7 @@ import { AppText } from "@/components/AppText";
 import { InfoSections } from "@/components/InfoSections";
 import { SurfaceCard } from "@/components/SurfaceCard";
 import { VersionFooter } from "@/components/VersionFooter";
+import { useAdminStore } from "@/lib/admin";
 import { teamToolsEnabled } from "@/lib/featureFlags";
 import { useSettingsStore, type ThemeMode } from "@/store/settings";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -27,6 +29,12 @@ export default function InfoScreen() {
   const setHighContrast = useSettingsStore((s) => s.setHighContrast);
   const showPaths = useSettingsStore((s) => s.showPaths);
   const setShowPaths = useSettingsStore((s) => s.setShowPaths);
+  const isAdmin = useAdminStore((s) => s.isAdmin);
+  const refreshSession = useAdminStore((s) => s.refreshSession);
+
+  useEffect(() => {
+    void refreshSession();
+  }, [refreshSession]);
 
   return (
     <ScrollView
@@ -171,8 +179,13 @@ export default function InfoScreen() {
         </View>
       </SurfaceCard>
 
-      {/* Ekip aracı: #5'te yalnızca admin oturumunda gösterilecek */}
-      {teamToolsEnabled && (
+      {isAdmin && (
+        <Link href="/admin" asChild>
+          <AppButton label="Yönetici paneli" icon="shield-outline" />
+        </Link>
+      )}
+
+      {(teamToolsEnabled || isAdmin) && (
         <Link href="/olcum" asChild>
           <AppButton label="Eğim ölçer (ekip)" icon="speedometer-outline" variant="tonal" />
         </Link>

@@ -113,9 +113,10 @@ Bu durumlar uyarı rengiyle değil, metin ve düğmeyle anlatılır; canlı böl
 | Sorun bildir | `bildir/[pointId]` | #26 | Başlık "Sorun bildir: {nokta}" → "Ne oldu?" radyo grubu (Çalışmıyor / arızalı · Çalışıyor ya da Tekrar çalışıyor · Bilgi yanlış) → açıklama + "0 / 500" sayacı + kişisel bilgi uyarısı → (hata kutusu) → Gönder / Tekrar dene → anonimlik notu. Başarıda sonuç kutusu + "Noktaya dön". Nokta detayındaki "Sorun bildir" ile açılır, ön seçim "arızalı"; arızalı noktadaki "Bu nokta düzeldi mi? Bildirin" ile "çalışıyor". "Bilgi yanlış"ta açıklama zorunlu |
 | Basamaksız rota | `rota/[pointId]`, `rota/bina/[slug]` | #25, #42 | Nokta ve bina kartlarındaki "Basamaksız rota" ile açılır. Hedef nokta/bina adı → "Basamaksız rota · 320 metre" + başlangıç → harita → "Adımlar" → aranabilir başlangıç binası seçici ("Başlangıcı değiştir") → "Google Haritalar'da yol tarifi al" |
 | Bina sayfası (QR hedefi) | `bina/[slug]` | #15, #42 | Başlık + favori yıldızı → büyük puan → özet → "Puan nasıl belirlenir?" → basamaksız rota + kampüs haritasında göster + Google Haritalar → türe göre sayılar → türe göre gruplu liste |
-| Bilgi | `(tabs)/bilgi` | #19 | Birim (ara, e-posta, haritada göster) → hizmetler → haklar → uygulama hakkında → gizlilik özeti → Görünüm (yüksek kontrast, basamaksız yolları göster) → sürüm |
+| Bilgi | `(tabs)/bilgi` | #19 | Birim (ara, e-posta, haritada göster) → hizmetler → haklar → uygulama hakkında → gizlilik özeti → Görünüm (yüksek kontrast, basamaksız yolları göster) → (yöneticiyse Yönetici paneli + Eğim ölçer) → sürüm |
 | KVKK aydınlatma metni | `kvkk` | #19 | Başlıklı bölümler |
 | Eğim ölçer (ekip) | `olcum` | #22 | Alper/Sadık'ın ekranı; aynı bileşenler kullanılır |
+| Yönetici girişi ve paneli | `admin/giris`, `admin/index` | #5 | Sürüm satırına 5 dokunuşla veya `kampuserisim://admin` ile açılır. Giriş: E-posta, Şifre (Göster/Gizle), "Giriş yap". Panel: `Bildirimler (N)` (açık onay kutusuyla Onayla / Reddet), `Noktalar` (arama + elle durum değiştirme) ve `Kullanım` (günlük açılış + QR ziyaretleri) |
 
 Bu ekranların varyantları uygulamanın içinde:
 - **Yüksek kontrast:** Bilgi → Görünüm.
@@ -126,16 +127,7 @@ Cihazda [`denetim.md`](../erisilebilirlik/denetim.md)'deki protokolle kontrol ed
 
 ### Tasarlanacaklar
 
-Taslaklar [`ekranlar/`](ekranlar) klasöründe SVG olarak durur; tarayıcıda açılır ve katmanları adlandırılmıştır.
-- Her ekranın normal tema ve yüksek kontrast (`-yuksek-kontrast.svg`) dosyası vardır.
-- Yüksek kontrast dosyasında renkler yukarıdaki tablodaki karşılıklarıyla değiştirilir. Harita alanı `lib/mapStyle.ts`'teki koyu stile uyar: siyah zemin, beyaz kenarlı binalar.
-- %200 yazıdaki davranış her ekranın altında yazılıdır.
-
-**Yönetici girişi ve paneli (#5):** [`ekranlar/yonetici.svg`](ekranlar/yonetici.svg), [yüksek kontrast](ekranlar/yonetici-yuksek-kontrast.svg)
-- Giriş ekranı (`admin/giris`): e-posta, şifre, "Giriş yap". Normal kullanıcıya görünmez; Bilgi sekmesinin en altındaki sürüm satırına 3 saniye içinde 5 dokunuşla (#19) ya da `kampuserisim://admin` bağlantısıyla açılır.
-- Panelde üç sekme var: **Bildirimler** (bekleyenler; nokta, bildirilen durum, açıklama, tarih; "Onayla" / "Reddet"), **Noktalar** (durumu elle değiştir) ve **Kullanım** (günlük açılış sayıları).
-- Onaylanmayan bildirim nokta durumunu değiştirmez; onay penceresi bunu açıkça söyler.
-- **%200 yazıda:** sekmeler yan yana sığmazsa alt alta dizilir. Bildirim kartında "Onayla" ve "Reddet" alt alta geçer. Kart metni kesilmez, liste kayar.
+Planlanan tüm ekranlar kodlandı ve yukarıdaki "Kodda olanlar" tablosuna taşındı. Yeni ekran eklenecekse önce `ekranlar/` klasöründe normal ve yüksek kontrast (`-yuksek-kontrast.svg`) taslakları oluşturulur.
 
 ## Tasarım nasıl değişir
 
