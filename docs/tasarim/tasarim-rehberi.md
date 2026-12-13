@@ -26,13 +26,15 @@ Kurallar teklif formunun "Kullanıcıya uygunluk" bölümünden gelir.
 
 | Token | Normal | Yüksek kontrast | Kullanım |
 |---|---|---|---|
-| `background` | #FFFFFF | #000000 | Sayfa zemini, kart zemini |
-| `surface` | #F3F5F8 | #121212 | Liste satırı, bilgi kutusu |
+| `background` | #FFFFFF | #000000 | Kart ve üst/alt çubuk zemini |
+| `surface` | #F3F5F8 | #121212 | Sayfa zemini, çip/satır iç kutusu |
 | `text` | #1A1C1E | #FFFFFF | Ana metin |
 | `textMuted` | #4A5058 | #E0E0E0 | İkincil metin |
 | `primary` | #0B57D0 | #FFD60A | Birincil düğme, bağlantı, seçili öğe |
+| `primarySoft` | #E8F0FE | #262000 | Simge rozeti ve seçili satır vurgusu |
 | `onPrimary` | #FFFFFF | #000000 | Birincil düğme üstündeki metin |
-| `border` | #80868F | #FFFFFF | Kenarlık, ayırıcı, anahtarın kapalı izi |
+| `border` | #80868F | #FFFFFF | Etkileşimli kenarlık (düğme, çip, anahtar izi) |
+| `divider` | #DDE3EA | #FFFFFF | Dekoratif kart ve satır ayırıcı çizgisi |
 | `focus` | #0B57D0 | #FFD60A | Klavye odağı: odaktaki öğenin 3px çerçevesi (`AppPressable`) |
 | `status.working` / `score.green` | #1B6E33 | #5CE08A | Çalışıyor / erişilebilir |
 | `status.broken` / `score.red` | #B3261E | #FF8A80 | Arızalı / erişilebilir değil |
@@ -45,13 +47,13 @@ Kontrast oranları için bkz. `denetim.md`.
 
 | Rol (`AppText variant`) | Boyut / satır (sp) | Kalınlık | Kullanım | Ekran okuyucu |
 |---|---|---|---|---|
-| `title` | 24 / 32 | 700 | Ekran ve büyük bölüm başlığı | başlık |
-| `heading` | 20 / 28 | 600 | Bölüm başlığı, kart başlığı | başlık |
+| `title` | 22 / 30 | 700 | Ekran ve büyük bölüm başlığı | başlık |
+| `heading` | 18 / 26 | 600 | Bölüm başlığı, kart başlığı | başlık |
 | `body` | 16 / 24 | 400 | Gövde metni | — |
 | `label` | 14 / 20 | 600 | Rozet, düğme, kısa etiket | — |
 
 - **Boşluklar:** 4 / 8 / 16 / 24 / 32 dp (`xs` … `xl`).
-- **Köşe yarıçapı:** 6 dp (rozet), 12 dp (kart, düğme).
+- **Köşe yarıçapı:** 8 dp (`sm`), 14 dp (`md`), 20 dp (`lg` kartlar), 999 dp (`pill` rozet/çip).
 - **Taslak çerçevesi:** 360 × 800 dp (Android).
 
 ## Simgeler
@@ -73,10 +75,13 @@ Tür simgeleri Material Community Icons'tan, arayüz, durum ve puan simgeleri Io
 | `AppButton` | Birincil (dolu `primary`) ve ikincil (çerçeveli). En az 48dp, köşe 12. | Basılıyken %80, devre dışıyken %50 opaklık |
 | `AppPressable` | Dokunulabilir her öğenin temeli (`AppButton`, çip, satır, kart düğmeleri). Odaktayken 3px `focus` çerçevesi. | Yeni dokunulabilir öğe `Pressable` yerine bununla yazılır |
 | `StatusBadge` / `ScoreBadge` | Renkli çerçeve + simge + metin | Tek parça okunur: "Durum: Çalışıyor" |
-| `FilterBar` | Yatay kayan çipler: türler, "Sadece çalışanlar", filtre etkinse "Temizle" (yüksekliği 48dp, tam yuvarlak). Seçili çip dolu ve onay işaretli. Altında sonuç sayısı. | Onay kutusu; sonuç duyurulur |
+| `FilterBar` | Üstte isteğe bağlı `SearchBar`, altında yatay kayan çipler: favori varsa "Favorilerim", türler, "Sadece çalışanlar", filtre etkinse "Temizle" (yüksekliği 48dp, tam yuvarlak). Seçili çip dolu ve onay işaretli. Altında sonuç sayısı. | Onay kutusu; sonuç duyurulur |
+| `SearchBar` | Kalıcı "Ara:" etiketi, büyüteç simgesi, metin alanı ve doluysa 48dp "Aramayı temizle" düğmesi | Türkçe harf duyarlı arama |
+| `FavoriteButton` | 48×48 dp yıldız düğmesi (dolu/boş şekil + `primarySoft` vurgu) | Yalnızca cihazda saklanır, duyurulur |
+| `MapControls` / `MapLegendModal` | Harita sağ kenarında 48dp yüzen düğmeler: Konumuma odakla, Tüm kampüs, Basamaksız yol çizgileri ve Harita rehberi | Araç çubuğu + erişilebilir modal |
 | `PointRow` | `surface` kart: tür simgesi, ad, tür · bina · kat, durum rozeti, sağda ok | Bağlantı; "tür, ad, bina, kat, durum" |
 | `ScoreExplanation` | Açılır-kapanır "Puan nasıl belirlenir?"; bu binanın puanı işaretli | Düğme, açık/kapalı durumu okunur |
-| `SelectionCard` | Haritanın altında kart: başlık + kapat düğmesi, özet, eylemler. En fazla %75 yükseklik, içerik kayar. | Seçim duyurulur |
+| `SelectionCard` | Haritanın altında kart: başlık + favori yıldızı + kapat düğmesi, küçük fotoğraf/tarif önizlemesi, eylemler (bina için de "Basamaksız rota"). En fazla %68 yükseklik, içerik kayar, sürükleme gerektirmez. | Seçim duyurulur |
 | `InfoRow` | Üstte küçük etiket, altta değer, alt çizgi | "Etiket: değer" |
 | `Ts9111Notice` | 2px çerçeveli kutu, simge, başlık ve "ön tespit" uyarısı | — |
 | `SyncStatus` | Yükleniyor / çevrimdışı metni, "Tekrar dene" | Canlı bölge |
@@ -102,13 +107,13 @@ Bu durumlar uyarı rengiyle değil, metin ve düğmeyle anlatılır; canlı böl
 
 | Ekran | Route | Issue | Yerleşim |
 |---|---|---|---|
-| Harita | `(tabs)/index` | #14, #16, #17 | Filtre çipleri → sonuç sayısı → "Bana en yakın" (tür seçimi, en yakın 3 sonuç) → (izin/konum uyarısı) → harita → seçim kartı |
-| Liste | `(tabs)/liste` | #14, #16, #17 | Filtre → sıralama metni ve düğmesi ("Konumuma göre sırala" / "Bina adına göre sırala") → bina başlığı (ad, puan, "Bina sayfasını aç") → nokta satırları; en sonda "Bina dışı noktalar". Konum varsa yakından uzağa tek liste, satırda mesafe ("120 m"); her "Konumuma göre sırala" yeni konum alır. Boşsa "Bu filtreye uygun nokta yok" + "Filtreleri temizle" |
-| Nokta detayı | `nokta/[id]` | #15 | Fotoğraf → tür, ad, bina bağlantısı, kat → durum + son güncelleme → rampa ölçümleri + TS 9111 uyarısı → sözlü tarif → kılavuz iz → eylemler (yol tarifi #17, rota #25, "Sorun bildir" ve arızalıysa "Bu nokta düzeldi mi? Bildirin" #26) |
+| Harita | `(tabs)/index` | #14, #16, #17, #42 | Arama kutusu (anlık bina/nokta önerileri) + filtre çipleri + sonuç satırında "Bana en yakın" düğmesi → harita (yakınlaşınca bina etiketleri, isteğe bağlı basamaksız yol ağı çizgileri ve sağda Konumum / Tüm kampüs / Yol ağı / Harita rehberi düğmeleri) → alt katmanda tek aktif kart (`NearestPanel` veya `SelectionCard`) |
+| Liste | `(tabs)/liste` | #14, #16, #17, #42 | Arama + filtre → `Noktalar | Binalar | Favoriler` görünüm seçicisi + sıralama kartı → Binalar sekmesinde puan filtresi ve daraltılabilir bina özet kartları; Noktalar sekmesinde bina gruplu / mesafe sıralı noktalar; Favoriler sekmesinde yerel yıldızlı bina ve noktalar |
+| Nokta detayı | `nokta/[id]` | #15, #42 | Fotoğraf → tür, ad, favori yıldızı, bina bağlantısı, kat → durum + son güncelleme → rampa ölçümleri + TS 9111 uyarısı → sözlü tarif → kılavuz iz → eylemler (basamaksız rota #25, kampüs haritasında göster, Google Haritalar #17, "Sorun bildir" #26) |
 | Sorun bildir | `bildir/[pointId]` | #26 | Başlık "Sorun bildir: {nokta}" → "Ne oldu?" radyo grubu (Çalışmıyor / arızalı · Çalışıyor ya da Tekrar çalışıyor · Bilgi yanlış) → açıklama + "0 / 500" sayacı + kişisel bilgi uyarısı → (hata kutusu) → Gönder / Tekrar dene → anonimlik notu. Başarıda sonuç kutusu + "Noktaya dön". Nokta detayındaki "Sorun bildir" ile açılır, ön seçim "arızalı"; arızalı noktadaki "Bu nokta düzeldi mi? Bildirin" ile "çalışıyor". "Bilgi yanlış"ta açıklama zorunlu |
-| Basamaksız rota | `rota/[pointId]` | #25 | Nokta detayı ve harita kartındaki "Basamaksız rota" ile açılır. Hedef nokta adı (arızalıysa uyarı) → "Basamaksız rota · 320 metre" + başlangıç ("konumunuza en yakın yol, 40 metre ötede" ya da "{bina} girişi") → harita (ekranın en fazla %40'ı; `primary`, 6dp çizgi, başlangıç ve varış simgesi; ekran okuyucudan gizli) → "Adımlar": numaralı liste (`path_edges.note` + mesafe, son adım "Varış: {nokta}") → "Başlangıcı değiştir" → "Google Haritalar'da yol tarifi al". Süre verilmez. İzin önceden verildiyse konumdan başlar, yoksa açılışta izin istenmez: "Nereden başlıyorsunuz?" → "Konumumu kullan" ya da yol ağında girişi olan binalar. Ağdan 150 m'den uzaksa Google Haritalar önerilir; rota yoksa "Bu noktaya kayıtlı basamaksız rota yok." Sonuç duyurulur |
-| Bina sayfası (QR hedefi) | `bina/[slug]` | #15 | Büyük puan → özet → "Puan nasıl belirlenir?" → türe göre sayılar (bulunmayan tür dahil) → türe göre gruplu liste |
-| Bilgi | `(tabs)/bilgi` | #19 | Birim (ara, e-posta, haritada göster) → hizmetler → haklar → uygulama hakkında → gizlilik özeti → Görünüm (yüksek kontrast) → sürüm |
+| Basamaksız rota | `rota/[pointId]`, `rota/bina/[slug]` | #25, #42 | Nokta ve bina kartlarındaki "Basamaksız rota" ile açılır. Hedef nokta/bina adı → "Basamaksız rota · 320 metre" + başlangıç → harita → "Adımlar" → aranabilir başlangıç binası seçici ("Başlangıcı değiştir") → "Google Haritalar'da yol tarifi al" |
+| Bina sayfası (QR hedefi) | `bina/[slug]` | #15, #42 | Başlık + favori yıldızı → büyük puan → özet → "Puan nasıl belirlenir?" → basamaksız rota + kampüs haritasında göster + Google Haritalar → türe göre sayılar → türe göre gruplu liste |
+| Bilgi | `(tabs)/bilgi` | #19 | Birim (ara, e-posta, haritada göster) → hizmetler → haklar → uygulama hakkında → gizlilik özeti → Görünüm (yüksek kontrast, basamaksız yolları göster) → sürüm |
 | KVKK aydınlatma metni | `kvkk` | #19 | Başlıklı bölümler |
 | Eğim ölçer (ekip) | `olcum` | #22 | Alper/Sadık'ın ekranı; aynı bileşenler kullanılır |
 

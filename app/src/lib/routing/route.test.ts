@@ -98,6 +98,35 @@ describe("planRoute", () => {
   it("başlangıç hedefin düğümüyse tek düğümlük rota", () => {
     expect(planRoute(nodes, edges, target, here(258))).toMatchObject({ kind: "found", distanceM: 0, steps: [] });
   });
+
+  it("binadan binaya basamaksız rota hesaplar ve birden çok girişte en kısasını seçer", () => {
+    const kutuphane = { id: "kutuphane", lat: north(220), lng: 32.5 } as Building;
+    const extraNodes = [
+      ...nodes,
+      node("kutuphane-bati", 220, { building_id: "kutuphane" }),
+      node("kutuphane-dogu", 340, { building_id: "kutuphane" }),
+    ];
+    const extraEdges = [
+      ...edges,
+      edge("b", "kutuphane-bati", 15, "Batı girişine"),
+      edge("asansor", "kutuphane-dogu", 80, "Doğu girişine"),
+    ];
+    const teknoloji = { id: "teknoloji", lat: north(0), lng: 32.5 } as Building;
+    const route = planRoute(
+      extraNodes,
+      extraEdges,
+      { kind: "building", building: kutuphane },
+      { kind: "building", building: teknoloji },
+    );
+    expect(route).toMatchObject({
+      kind: "found",
+      distanceM: 235,
+      steps: [
+        { note: "Kütüphane önündeki yaya yolu boyunca", distanceM: 220 },
+        { note: "Batı girişine", distanceM: 15 },
+      ],
+    });
+  });
 });
 
 describe("metinler", () => {

@@ -36,6 +36,22 @@ describe.each(Object.entries(palettes))("%s palet", (_name, palette) => {
     expect(contrastRatio(palette.onPrimary, palette.primary)).toBeGreaterThanOrEqual(4.5);
   });
 
+  it("tonal düğme metni (primary / primarySoft) en az 4.5:1", () => {
+    expect(contrastRatio(palette.primary, palette.primarySoft)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("durum rozeti metni yumuşak zemininde en az 4.5:1", () => {
+    for (const key of Object.keys(palette.status) as (keyof Palette["status"])[]) {
+      expect(contrastRatio(palette.status[key], palette.statusSoft[key])).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it("puan rozeti metni yumuşak zemininde en az 4.5:1", () => {
+    for (const key of Object.keys(palette.score) as (keyof Palette["score"])[]) {
+      expect(contrastRatio(palette.score[key], palette.scoreSoft[key])).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
   it("kenarlık zeminlerde en az 3:1 (WCAG 1.4.11)", () => {
     for (const ground of Object.values(grounds)) {
       expect(contrastRatio(palette.border, ground)).toBeGreaterThanOrEqual(3);

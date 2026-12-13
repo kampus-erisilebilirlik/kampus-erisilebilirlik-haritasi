@@ -7,9 +7,13 @@ import BuildingScreen from "@/app/bina/[slug]";
 import ReportScreen from "@/app/bildir/[pointId]";
 import PointScreen from "@/app/nokta/[id]";
 import RouteScreen from "@/app/rota/[pointId]";
+import BuildingRouteScreen from "@/app/rota/bina/[slug]";
 import { useLocationStore } from "@/hooks/useLocation";
 import type { Building, Point } from "@/lib/schemas";
 import { useDataStore } from "@/store/data";
+import { useFavoritesStore } from "@/store/favorites";
+import { useFilterStore } from "@/store/filters";
+import { useMapFocusStore } from "@/store/mapFocus";
 
 // Route dosyaları src/app dışındaki bu testten render edilir; yönlendirici ve Supabase taklit edilir
 const mockParams = jest.fn();
@@ -230,6 +234,29 @@ describe("liste ekranında konuma göre sıralama", () => {
     expect(screen.getByText("Bina adına göre sıralandı.")).toBeOnTheScreen();
     expect(AccessibilityInfo.announceForAccessibility).toHaveBeenCalledWith(message);
   });
+
+  it("noktası olmayan ölçülmemiş binaları daraltılabilir bölümde toplar", async () => {
+    useDataStore.setState({
+      buildings: [
+        building,
+        {
+          ...building,
+          id: "b-bos",
+          slug: "hukuk-fakultesi",
+          name: "Hukuk Fakültesi",
+          score: "unknown",
+          summary: "",
+        },
+      ],
+    });
+    await render(<ListScreen />);
+    expect(screen.queryByText("Hukuk Fakültesi")).toBeNull();
+    const toggle = screen.getByRole("button", { name: "Henüz ölçülmemiş binalar (1)" });
+    expect(toggle).toBeCollapsed();
+    await fireEvent.press(toggle);
+    expect(screen.getByRole("button", { name: "Henüz ölçülmemiş binalar (1)" })).toBeExpanded();
+    expect(screen.getByText("Hukuk Fakültesi")).toBeOnTheScreen();
+  });
 });
 
 describe("basamaksız rota ekranı", () => {
@@ -310,5 +337,68 @@ describe("basamaksız rota ekranı", () => {
     mockParams.mockReturnValue({ id: "p1" });
     await render(<PointScreen />);
     expect(screen.getByRole("button", { name: "Basamaksız rota" })).toBeOnTheScreen();
+  });
+
+  it("doğrudan binaya basamaksız rota hesaplar", async () => {
+    const kutuphane: Building = {
+      ...building,
+      id: "b2",
+      slug: "merkez-kutuphane",
+      name: "Merkez Kütüphane",
+      score: "green",
+      lat: north(120),
+    };
+    useDataStore.setState({
+      buildings: [building, kutuphane],
+      pathNodes: [
+        { id: "giris", building_id: "b1", point_id: null, lat: north(0), lng: 32.51 },
+        { id: "kutuphane", building_id: "b2", point_id: null, lat: north(120), lng: 32.51 },
+      ],
+      pathEdges: [{ id: "e1", from_node: "giris", to_node: "kutuphane", length_m: 120, note: "Ana yaya aksı boyunca" }],
+    });
+    mockParams.mockReturnValue({ slug: "merkez-kutuphane" });
+    await render(<BuildingRouteScreen />);
+    await fireEvent.press(screen.getByRole("button", { name: "Teknoloji Fakültesi" }));
+    expect(await screen.findByRole("header", { name: "Basamaksız rota · 120 metre" })).toBeOnTheScreen();
+    expect(screen.getByLabelText("Adım 2: Varış: Merkez Kütüphane")).toBeOnTheScreen();
+  });
+});
+
+describe("arama, favoriler ve haritada göster akışları", () => {
+  beforeEach(() => {
+    useFavoritesStore.setState({ buildingIds: [], pointIds: [] });
+    useFilterStore.setState({ types: [], onlyWorking: false, query: "", onlyFavorites: false });
+    useMapFocusStore.setState({ selection: null, focusNonce: 0 });
+  });
+
+  it("bina detayından favorilere ekler ve kampüs haritasında odak ister", async () => {
+    mockParams.mockReturnValue({ slug: "teknoloji-fakultesi" });
+    await render(<BuildingScreen />);
+    await fireEvent.press(screen.getByRole("button", { name: "Teknoloji Fakültesi: Favorilere ekle" }));
+    expect(useFavoritesStore.getState().buildingIds).toEqual(["b1"]);
+    expect(screen.getByRole("button", { name: "Teknoloji Fakültesi: Favorilerden çıkar" })).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByRole("button", { name: "Teknoloji Fakültesi: Kampüs haritasında göster" }));
+    expect(useMapFocusStore.getState().selection).toEqual({ kind: "building", id: "b1" });
+  });
+
+  it("liste ekranında Binalar ve Favoriler sekmeleri ile arama çalışır", async () => {
+    useFavoritesStore.setState({ buildingIds: ["b1"], pointIds: [] });
+    await render(<ListScreen />);
+
+    await fireEvent.press(screen.getByRole("tab", { name: "Binalar (1)" }));
+    expect(screen.getByRole("button", { name: "Teknoloji Fakültesi: Kayıtlı noktaları göster (2)" })).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByRole("tab", { name: "Favoriler (1)" }));
+    expect(screen.getByRole("header", { name: "Favori binalar (1)" })).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByRole("tab", { name: "Noktalar" }));
+    await fireEvent.changeText(screen.getByLabelText("Bina veya nokta ara"), "Arka rampa");
+    expect(
+      screen.getByLabelText("Rampa, Arka rampa, Teknoloji Fakültesi, Zemin kat, Durum: Arızalı"),
+    ).toBeOnTheScreen();
+    expect(
+      screen.queryByLabelText("Rampa, Ana giriş rampası, Teknoloji Fakültesi, Zemin kat, Durum: Çalışıyor"),
+    ).toBeNull();
   });
 });

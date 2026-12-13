@@ -20,7 +20,7 @@ Harita ve liste (#14), nokta ve bina detayı (#15), filtre (#16), "en yakın" (#
 | Nokta detayı | ✓ | — | ✓ | — | ✓ | ✓ | ✓ | Bekliyor |
 | Bina detayı | ✓ | ✓ | ✓ | — | ✓ | ✓ | ✓ | Bekliyor |
 | Bilgi / KVKK | ✓ | ✓ | ✓ | — | ✓ | ✓ | ✓ | Bekliyor |
-| Eğim ölçer (ekip) | ✓ (K7) | ✓ (K7) | ✓ | ✓ | ✓ | ✓ | Açık (K8) | Bekliyor |
+| Eğim ölçer (ekip) | ✓ (K7, K8) | ✓ (K7) | ✓ | ✓ | ✓ | ✓ | ✓ | Bekliyor |
 | Sorun bildir | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Bekliyor |
 | Basamaksız rota | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Bekliyor |
 | Yönetici | Ekran yapılınca (#5) | | | | | | | |
@@ -80,7 +80,7 @@ Oranlar WCAG göreli parlaklık formülüyle hesaplandı; aynı hesap `app/src/t
 | K5 | Bilgi sekmesinde "Yüksek kontrast" hem metin hem anahtar olarak iki kez okunuyordu. | 4.1.2 | Düzeltildi: görünen metin ekran okuyucudan gizlendi. |
 | K6 | Harici klavye veya Switch Access'te uygulamanın çizdiği bir odak göstergesi yok (`theme.focus` kullanılmıyor); TalkBack kendi çerçevesini çizer. | 2.4.7 | Düzeltildi: tüm dokunulabilir öğeler `AppPressable` ile odakta 3px `focus` renginde çerçeve alıyor; renk iki temada ≥3:1 (`tokens.test.ts`). Cihazda senaryo 10 ile doğrulanacak. |
 | K7 | Eğim ölçerde korkuluk seçenekleri durumu `selected` ile veriyordu; TalkBack "işaretli" okumuyordu. Grubun adı yoktu. | 4.1.2 | Düzeltildi: `checked` kullanıldı, gruba "Korkuluk" adı verildi. |
-| K8 | Eğim ölçerin şerit metre alanlarında etiket olarak yalnızca placeholder var; yazı girilince görünen etiket kayboluyor. Ekran okuyucu etiketleri var. | 3.3.2 | Açık: görünen etiket eklenmesi önerildi; karar ekranın sahiplerinde (#22). |
+| K8 | Eğim ölçerin şerit metre alanlarında etiket olarak yalnızca placeholder var; yazı girilince görünen etiket kayboluyor. Ekran okuyucu etiketleri var. | 3.3.2 | Düzeltildi: her alanın üstüne kalıcı görünür etiket eklendi (`olcum.tsx`). |
 | K9 | Yüksek kontrast modunda harita için `userInterfaceStyle` kullanılıyordu; bu Android'de etkisiz, altlık açık renkte kalıyordu (Sadık'ın tespiti). | 1.4.3 | Düzeltildi: Android'de `customMapStyle` ile koyu, yüksek kontrastlı stil; iOS'ta `userInterfaceStyle` sürüyor. |
 
 ### Bilinen kısıtlar

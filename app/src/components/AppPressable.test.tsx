@@ -1,10 +1,11 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
 
+import { palettes } from "@/theme/tokens";
 import { AppButton } from "./AppButton";
 import { AppPressable } from "./AppPressable";
 import { AppText } from "./AppText";
 
-const ring = { outlineColor: "#0B57D0", outlineWidth: 3 };
+const ring = { outlineColor: palettes.normal.focus, outlineWidth: 3 };
 
 describe("AppPressable", () => {
   it("odak gelince çerçeve çizer, odak gidince kaldırır", async () => {
