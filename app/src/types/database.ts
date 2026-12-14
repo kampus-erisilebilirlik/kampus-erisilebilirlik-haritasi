@@ -682,6 +682,16 @@ export type Database = {
       }
       _st_within: { Args: { geom1: unknown; geom2: unknown }; Returns: boolean }
       addauth: { Args: { "": string }; Returns: boolean }
+      admin_stats: {
+        Args: { p_days?: number }
+        Returns: {
+          approved: number
+          opens: number
+          pending: number
+          rejected: number
+        }[]
+      }
+      approve_report: { Args: { p_report_id: string }; Returns: undefined }
       addgeometrycolumn:
         | {
             Args: {
@@ -896,6 +906,7 @@ export type Database = {
       }
       postgis_version: { Args: never; Returns: string }
       postgis_wagyu_version: { Args: never; Returns: string }
+      reject_report: { Args: { p_report_id: string }; Returns: undefined }
       replace_path_graph: {
         Args: { p_edges: Json; p_nodes: Json }
         Returns: undefined

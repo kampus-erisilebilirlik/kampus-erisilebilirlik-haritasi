@@ -10,7 +10,18 @@ export type PendingReport = {
   reported_status: PointStatus;
   description: string;
   created_at: string;
+  // Aynı noktaya son 7 günde gelen bildirim sayısı (bu bildirim dahil); birden fazlaysa güvenilirlik sinyali
+  recent_count: number;
 };
+
+export type AdminStats = {
+  opens: number;
+  pending: number;
+  approved: number;
+  rejected: number;
+};
+
+export const STATS_DAYS = 30;
 
 export type DailyOpenRow = {
   day: string;
@@ -110,38 +121,43 @@ export async function signOutAdmin(): Promise<void> {
 
 export async function fetchPendingReports(): Promise<PendingReport[]> {
   const supabase = getSupabase();
-  const { data, error } = await supabase
-    .from("issue_reports")
-    .select("id, point_id, reported_status, description, created_at")
-    .eq("status", "pending")
-    .order("created_at", { ascending: false });
-  if (error) throw new Error("Bildirimler alınamadı.");
-  return data ?? [];
+  const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+  const [pendingRes, recentRes] = await Promise.all([
+    supabase
+      .from("issue_reports")
+      .select("id, point_id, reported_status, description, created_at")
+      .eq("status", "pending")
+      .order("created_at", { ascending: false }),
+    supabase.from("issue_reports").select("point_id").gte("created_at", since),
+  ]);
+  if (pendingRes.error) throw new Error("Bildirimler alınamadı.");
+  const recent = new Map<string, number>();
+  for (const row of recentRes.data ?? []) {
+    recent.set(row.point_id, (recent.get(row.point_id) ?? 0) + 1);
+  }
+  return (pendingRes.data ?? []).map((r) => ({ ...r, recent_count: Math.max(1, recent.get(r.point_id) ?? 0) }));
 }
 
-// Onaylanan bildirim noktanın durumunu günceller ve mağaza verisini yeniler
+// RPC hata kodunu yöneticiye gösterilecek metne çevirir
+function reportActionError(message: string, fallback: string): Error {
+  if (message === "not_pending") return new Error("Bu bildirim zaten işlenmiş, listeden kaldırıldı.");
+  if (message === "forbidden") return new Error("Yönetici yetkiniz yok. Yeniden giriş yapın.");
+  return new Error(fallback);
+}
+
+// Onay tek transaction'da (approve_report RPC): bildirim onaylanır ve nokta bildirilen duruma çekilir
 export async function approveReport(report: PendingReport): Promise<void> {
   const supabase = getSupabase();
-  const { error: pointErr } = await supabase
-    .from("points")
-    .update({ status: report.reported_status })
-    .eq("id", report.point_id);
-  if (pointErr) throw new Error("Nokta durumu güncellenemedi.");
-
-  const { error: reportErr } = await supabase
-    .from("issue_reports")
-    .update({ status: "approved" })
-    .eq("id", report.id);
-  if (reportErr) throw new Error("Bildirim durumu güncellenemedi.");
-
+  const { error } = await supabase.rpc("approve_report", { p_report_id: report.id });
+  if (error) throw reportActionError(error.message, "Onaylama başarısız oldu.");
   await useDataStore.getState().load();
 }
 
 // Reddedilen bildirim noktanın durumunu değiştirmez
 export async function rejectReport(reportId: string): Promise<void> {
   const supabase = getSupabase();
-  const { error } = await supabase.from("issue_reports").update({ status: "rejected" }).eq("id", reportId);
-  if (error) throw new Error("Bildirim reddedilemedi.");
+  const { error } = await supabase.rpc("reject_report", { p_report_id: reportId });
+  if (error) throw reportActionError(error.message, "Bildirim reddedilemedi.");
 }
 
 export async function updatePointStatus(pointId: string, status: PointStatus): Promise<void> {
@@ -151,14 +167,20 @@ export async function updatePointStatus(pointId: string, status: PointStatus): P
   await useDataStore.getState().load();
 }
 
-export async function fetchUsageStats(): Promise<{ opens: DailyOpenRow[]; qrVisits: QrVisitRow[] }> {
+export async function fetchUsageStats(): Promise<{
+  stats: AdminStats | null;
+  opens: DailyOpenRow[];
+  qrVisits: QrVisitRow[];
+}> {
   const supabase = getSupabase();
-  const [opensRes, qrRes] = await Promise.all([
-    supabase.from("daily_opens").select("day, count").order("day", { ascending: false }).limit(14),
-    supabase.from("qr_visits").select("day, slug, count").order("day", { ascending: false }).limit(30),
+  const [statsRes, opensRes, qrRes] = await Promise.all([
+    supabase.rpc("admin_stats", { p_days: STATS_DAYS }),
+    supabase.from("daily_opens").select("day, count").order("day", { ascending: false }).limit(STATS_DAYS),
+    supabase.from("qr_visits").select("day, slug, count").order("day", { ascending: false }).limit(STATS_DAYS),
   ]);
   if (opensRes.error) throw new Error("Kullanım istatistikleri alınamadı.");
   return {
+    stats: statsRes.error ? null : (statsRes.data?.[0] ?? null),
     opens: opensRes.data ?? [],
     qrVisits: qrRes.data ?? [],
   };

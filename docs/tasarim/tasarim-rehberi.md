@@ -116,7 +116,7 @@ Bu durumlar uyarı rengiyle değil, metin ve düğmeyle anlatılır; canlı böl
 | Bilgi | `(tabs)/bilgi` | #19 | Birim (ara, e-posta, haritada göster) → hizmetler → haklar → uygulama hakkında → gizlilik özeti → Görünüm (yüksek kontrast, basamaksız yolları göster) → (yöneticiyse Yönetici paneli + Eğim ölçer) → sürüm |
 | KVKK aydınlatma metni | `kvkk` | #19 | Başlıklı bölümler |
 | Eğim ölçer (ekip) | `olcum` | #22 | Alper/Sadık'ın ekranı; aynı bileşenler kullanılır |
-| Yönetici girişi ve paneli | `admin/giris`, `admin/index` | #5 | Sürüm satırına 5 dokunuşla veya `kampuserisim://admin` ile açılır. Giriş: E-posta, Şifre (Göster/Gizle), "Giriş yap". Panel: `Bildirimler (N)` (açık onay kutusuyla Onayla / Reddet), `Noktalar` (arama + elle durum değiştirme) ve `Kullanım` (günlük açılış + QR ziyaretleri) |
+| Yönetici girişi ve paneli | `admin/giris`, `admin/index` | #5 | Sürüm satırına 5 dokunuşla veya `kampuserisim://admin` ile açılır. Giriş: E-posta, Şifre (Göster/Gizle), "Giriş yap". Panel: `Bildirimler (N)` (açık onay kutusuyla Onayla / Reddet, aynı noktaya son 7 günde gelen bildirim sayısı; onay `approve_report` RPC ile tek transaction), `Noktalar` (arama + elle durum değiştirme) ve `Kullanım` (son 30 gün özeti: açılış, bekleyen/onaylanan/reddedilen bildirim; günlük açılış + QR ziyaretleri) |
 
 Bu ekranların varyantları uygulamanın içinde:
 - **Yüksek kontrast:** Bilgi → Görünüm.

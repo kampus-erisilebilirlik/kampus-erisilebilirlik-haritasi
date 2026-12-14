@@ -19,6 +19,7 @@ const mockGetSession = jest.fn();
 const mockSignOut = jest.fn();
 const mockPointUpdateEq = jest.fn();
 const mockReportUpdateEq = jest.fn();
+const mockRpc = jest.fn();
 
 const sampleReport = {
   id: "r1",
@@ -35,6 +36,7 @@ jest.mock("@/lib/supabase", () => ({
       getSession: () => mockGetSession(),
       signOut: () => mockSignOut(),
     },
+    rpc: (fn: string, args: unknown) => mockRpc(fn, args),
     from: (table: string) => {
       if (table === "admins") {
         return {
@@ -51,6 +53,7 @@ jest.mock("@/lib/supabase", () => ({
             eq: () => ({
               order: async () => ({ data: [sampleReport], error: null }),
             }),
+            gte: async () => ({ data: [{ point_id: "p1" }, { point_id: "p1" }, { point_id: "p2" }], error: null }),
           }),
           update: (payload: unknown) => ({
             eq: async (col: string, id: string) => {
@@ -133,6 +136,12 @@ beforeEach(() => {
   mockSignOut.mockReset();
   mockPointUpdateEq.mockReset();
   mockReportUpdateEq.mockReset();
+  mockRpc.mockReset();
+  mockRpc.mockImplementation(async (fn: string) =>
+    fn === "admin_stats"
+      ? { data: [{ opens: 120, pending: 1, approved: 4, rejected: 2 }], error: null }
+      : { data: null, error: null },
+  );
   useAdminStore.setState({ isAdmin: false, email: null, checked: false });
   useDataStore.setState({
     buildings: [building],
@@ -164,22 +173,24 @@ describe("yönetici girişi ve paneli (#5)", () => {
     expect(mockReplace).toHaveBeenCalledWith("/admin");
   });
 
-  it("onaylanmadan nokta durumunu değiştirmez, onaylanınca hem noktayı hem bildirimi günceller", async () => {
+  it("onaylanmadan nokta durumunu değiştirmez, onay tek RPC ile yapılır", async () => {
     mockGetSession.mockResolvedValue({ data: { session: { user: { id: "u-admin", email: "birim@selcuk.edu.tr" } } } });
     await render(<AdminPanelScreen />);
 
     expect(await screen.findByText('"2. katta durmuyor, kapı açılmıyor."')).toBeOnTheScreen();
     expect(screen.getByLabelText("Bildirilen durum: Arızalı")).toBeOnTheScreen();
+    expect(screen.getByText("Bu noktaya son 7 günde 2 bildirim geldi")).toBeOnTheScreen();
 
     // İlk Onayla basışı yalnızca onay kutusunu açar; veritabanında nokta henüz değişmez
     await fireEvent.press(screen.getByRole("button", { name: "Ana Asansör bildirimini onayla" }));
-    expect(mockPointUpdateEq).not.toHaveBeenCalled();
+    expect(mockRpc).not.toHaveBeenCalledWith("approve_report", expect.anything());
     expect(screen.getByText(/Onaylanmayan bildirim nokta durumunu değiştirmez/)).toBeOnTheScreen();
 
     await fireEvent.press(screen.getByRole("button", { name: "Evet, onayla" }));
     expect(await screen.findByText("Bekleyen bildirim yok")).toBeOnTheScreen();
-    expect(mockPointUpdateEq).toHaveBeenCalledWith({ status: "broken" }, "id", "p1");
-    expect(mockReportUpdateEq).toHaveBeenCalledWith({ status: "approved" }, "id", "r1");
+    expect(mockRpc).toHaveBeenCalledWith("approve_report", { p_report_id: "r1" });
+    expect(mockPointUpdateEq).not.toHaveBeenCalled();
+    expect(mockReportUpdateEq).not.toHaveBeenCalled();
   });
 
   it("reddedilen bildirim nokta durumuna dokunmaz ve Kullanım sekmesi istatistikleri gösterir", async () => {
@@ -188,11 +199,25 @@ describe("yönetici girişi ve paneli (#5)", () => {
 
     await fireEvent.press(await screen.findByRole("button", { name: "Ana Asansör bildirimini reddet" }));
     expect(await screen.findByText("Bekleyen bildirim yok")).toBeOnTheScreen();
+    expect(mockRpc).toHaveBeenCalledWith("reject_report", { p_report_id: "r1" });
     expect(mockPointUpdateEq).not.toHaveBeenCalled();
-    expect(mockReportUpdateEq).toHaveBeenCalledWith({ status: "rejected" }, "id", "r1");
 
     await fireEvent.press(screen.getByRole("tab", { name: "Kullanım" }));
+    expect(screen.getByLabelText("Uygulama açılışı: 120")).toBeOnTheScreen();
+    expect(screen.getByLabelText("Onaylanan bildirim: 4")).toBeOnTheScreen();
     expect(screen.getByLabelText("25 Ekim 2026: 42 açılış")).toBeOnTheScreen();
     expect(screen.getByLabelText("Merkezi Kütüphane (25 Ekim 2026): 9 ziyaret")).toBeOnTheScreen();
+  });
+
+  it("başka yöneticinin işlediği bildirim hata mesajıyla listeden kalkar", async () => {
+    mockGetSession.mockResolvedValue({ data: { session: { user: { id: "u-admin", email: "birim@selcuk.edu.tr" } } } });
+    mockRpc.mockImplementation(async (fn: string) =>
+      fn === "reject_report" ? { data: null, error: { message: "not_pending" } } : { data: [], error: null },
+    );
+    await render(<AdminPanelScreen />);
+
+    await fireEvent.press(await screen.findByRole("button", { name: "Ana Asansör bildirimini reddet" }));
+    expect(await screen.findByText("Bu bildirim zaten işlenmiş, listeden kaldırıldı.")).toBeOnTheScreen();
+    expect(screen.getByText("Bekleyen bildirim yok")).toBeOnTheScreen();
   });
 });

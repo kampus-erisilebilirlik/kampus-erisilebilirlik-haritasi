@@ -14,6 +14,8 @@ import {
   approveReport,
   fetchPendingReports,
   fetchUsageStats,
+  STATS_DAYS,
+  type AdminStats,
   rejectReport,
   signOutAdmin,
   updatePointStatus,
@@ -48,6 +50,7 @@ export default function AdminPanelScreen() {
   const [authReady, setAuthReady] = useState(false);
   const [tab, setTab] = useState<AdminTab>("reports");
   const [reports, setReports] = useState<PendingReport[]>([]);
+  const [stats, setStats] = useState<AdminStats | null>(null);
   const [opens, setOpens] = useState<DailyOpenRow[]>([]);
   const [qrVisits, setQrVisits] = useState<QrVisitRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -62,6 +65,7 @@ export default function AdminPanelScreen() {
     try {
       const [pending, usage] = await Promise.all([fetchPendingReports(), fetchUsageStats()]);
       setReports(pending);
+      setStats(usage.stats);
       setOpens(usage.opens);
       setQrVisits(usage.qrVisits);
     } catch (e) {
@@ -119,6 +123,10 @@ export default function AdminPanelScreen() {
       const msg = e instanceof Error ? e.message : "Onaylama başarısız oldu.";
       setError(msg);
       AccessibilityInfo.announceForAccessibility(msg);
+      if (msg.startsWith("Bu bildirim zaten işlenmiş")) {
+        setReports((prev) => prev.filter((r) => r.id !== report.id));
+        setConfirmingId(null);
+      }
     } finally {
       setBusyId(null);
     }
@@ -136,6 +144,10 @@ export default function AdminPanelScreen() {
       const msg = e instanceof Error ? e.message : "Reddetme başarısız oldu.";
       setError(msg);
       AccessibilityInfo.announceForAccessibility(msg);
+      if (msg.startsWith("Bu bildirim zaten işlenmiş")) {
+        setReports((prev) => prev.filter((r) => r.id !== report.id));
+        setConfirmingId(null);
+      }
     } finally {
       setBusyId(null);
     }
@@ -325,6 +337,12 @@ export default function AdminPanelScreen() {
                     {dateTimeFormatter.format(new Date(report.created_at))}
                   </AppText>
 
+                  {report.recent_count > 1 && (
+                    <AppText variant="label">
+                      {`Bu noktaya son 7 günde ${report.recent_count} bildirim geldi`}
+                    </AppText>
+                  )}
+
                   {confirming ? (
                     <View
                       style={{
@@ -448,6 +466,20 @@ export default function AdminPanelScreen() {
 
       {tab === "usage" && (
         <View style={{ gap: spacing.md }}>
+          <SurfaceCard>
+            <AppText variant="heading">{`Son ${STATS_DAYS} gün`}</AppText>
+            {stats === null ? (
+              <AppText muted>Özet alınamadı.</AppText>
+            ) : (
+              <View>
+                <InfoRow label="Uygulama açılışı" value={`${stats.opens}`} />
+                <InfoRow label="Bekleyen bildirim" value={`${stats.pending}`} />
+                <InfoRow label="Onaylanan bildirim" value={`${stats.approved}`} />
+                <InfoRow label="Reddedilen bildirim" value={`${stats.rejected}`} last />
+              </View>
+            )}
+          </SurfaceCard>
+
           <SurfaceCard>
             <AppText variant="heading">Günlük uygulama açılışları</AppText>
             <AppText variant="label" muted style={{ fontWeight: "400" }}>
