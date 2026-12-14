@@ -1,5 +1,6 @@
 import { create } from "zustand";
 
+import type { SavePointArgs } from "./pointForm";
 import type { PointStatus } from "./schemas";
 import { getSupabase } from "./supabase";
 import { useDataStore } from "@/store/data";
@@ -164,6 +165,32 @@ export async function updatePointStatus(pointId: string, status: PointStatus): P
   const supabase = getSupabase();
   const { error } = await supabase.from("points").update({ status }).eq("id", pointId);
   if (error) throw new Error("Nokta durumu kaydedilemedi.");
+  await useDataStore.getState().load();
+}
+
+// admin_save_point / admin_delete_point RPC hata kodları
+function pointActionError(message: string, fallback: string): Error {
+  if (message === "forbidden") return new Error("Yönetici yetkiniz yok. Yeniden giriş yapın.");
+  if (message === "not_found") return new Error("Nokta bulunamadı, başka bir yönetici silmiş olabilir.");
+  if (message === "invalid_name") return new Error("Nokta adı boş olamaz.");
+  if (message === "invalid_location") return new Error("Konum geçersiz. Haritada yeniden seçin.");
+  if (message === "invalid_building") return new Error("Seçilen bina bulunamadı. Listeyi yenileyip tekrar seçin.");
+  return new Error(fallback);
+}
+
+// Ekleme ve düzenleme tek RPC'de (p_id null: yeni nokta); kayıttan sonra uygulama verisi yenilenir
+export async function savePoint(args: SavePointArgs): Promise<string> {
+  const supabase = getSupabase();
+  const { data, error } = await supabase.rpc("admin_save_point", args);
+  if (error || !data) throw pointActionError(error?.message ?? "", "Nokta kaydedilemedi. İnternet bağlantınızı kontrol edin.");
+  await useDataStore.getState().load();
+  return data;
+}
+
+export async function deletePoint(pointId: string): Promise<void> {
+  const supabase = getSupabase();
+  const { error } = await supabase.rpc("admin_delete_point", { p_id: pointId });
+  if (error) throw pointActionError(error.message, "Nokta silinemedi.");
   await useDataStore.getState().load();
 }
 

@@ -404,10 +404,15 @@ export default function AdminPanelScreen() {
 
       {tab === "points" && (
         <View style={{ gap: spacing.sm }}>
+          <AppButton
+            label="Yeni nokta ekle"
+            icon="add-circle-outline"
+            onPress={() => router.push("/admin/nokta")}
+          />
           <SearchBar
             value={pointQuery}
             onChangeText={setPointQuery}
-            placeholder="Durumu değiştirilecek noktayı ara…"
+            placeholder="Düzenlenecek noktayı ara…"
             accessibilityLabel="Nokta ara"
           />
           {filteredPoints.map((point) => {
@@ -458,6 +463,14 @@ export default function AdminPanelScreen() {
                     );
                   })}
                 </View>
+                <AppButton
+                  label="Düzenle"
+                  icon="create-outline"
+                  variant="secondary"
+                  size="sm"
+                  accessibilityLabel={`${point.name} noktasını düzenle`}
+                  onPress={() => router.push({ pathname: "/admin/nokta", params: { id: point.id } })}
+                />
               </SurfaceCard>
             );
           })}
