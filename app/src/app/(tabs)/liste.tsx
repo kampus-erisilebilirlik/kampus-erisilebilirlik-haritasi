@@ -324,6 +324,7 @@ export default function ListScreen() {
           ListHeaderComponent={
             <View style={{ gap: spacing.sm, marginBottom: spacing.xs }}>
               {sortBar}
+              <CampusStatsBar buildings={buildings} current={scoreFilter} onSelect={setScoreFilter} />
               <ScoreFilterBar current={scoreFilter} onSelect={setScoreFilter} />
             </View>
           }
@@ -401,6 +402,81 @@ function EmptyStateCard({
       </AppText>
       {action && <View style={{ paddingTop: spacing.xs, width: "100%" }}>{action}</View>}
     </SurfaceCard>
+  );
+}
+
+function CampusStatsBar({
+  buildings,
+  current,
+  onSelect,
+}: {
+  buildings: Building[];
+  current: AccessScore | "all";
+  onSelect: (value: AccessScore | "all") => void;
+}) {
+  const { colors, spacing, radius, highContrast } = useTheme();
+  const counts = useMemo(
+    () => ({
+      green: buildings.filter((b) => b.score === "green").length,
+      yellow: buildings.filter((b) => b.score === "yellow").length,
+      red: buildings.filter((b) => b.score === "red").length,
+    }),
+    [buildings],
+  );
+  if (buildings.length === 0) return null;
+
+  const tiles: { score: AccessScore; label: string; count: number; icon: React.ComponentProps<typeof Ionicons>["name"] }[] = [
+    { score: "green", label: "Erişilebilir", count: counts.green, icon: "checkmark-circle" },
+    { score: "yellow", label: "Kısmen", count: counts.yellow, icon: "alert-circle" },
+    { score: "red", label: "Uygun değil", count: counts.red, icon: "close-circle" },
+  ];
+
+  return (
+    <View style={{ flexDirection: "row", gap: spacing.xs + 2 }}>
+      {tiles.map((t) => {
+        const active = current === t.score;
+        return (
+          <AppPressable
+            key={t.score}
+            onPress={() => onSelect(active ? "all" : t.score)}
+            accessibilityRole="button"
+            accessibilityState={{ selected: active }}
+            accessibilityLabel={`${t.label}: ${t.count} bina`}
+            style={({ pressed }) => ({
+              flex: 1,
+              paddingVertical: spacing.sm,
+              paddingHorizontal: spacing.sm,
+              borderRadius: radius.md,
+              backgroundColor: active ? colors.score[t.score] : colors.scoreSoft[t.score],
+              borderWidth: active || highContrast ? 1.5 : 0,
+              borderColor: colors.score[t.score],
+              alignItems: "center",
+              gap: 2,
+              opacity: pressed ? 0.8 : 1,
+            })}
+          >
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
+              <Ionicons
+                name={t.icon}
+                size={16}
+                color={active ? colors.onPrimary : colors.score[t.score]}
+                importantForAccessibility="no"
+              />
+              <AppText variant="heading" style={{ color: active ? colors.onPrimary : colors.score[t.score] }}>
+                {String(t.count)}
+              </AppText>
+            </View>
+            <AppText
+              variant="caption"
+              numberOfLines={1}
+              style={{ color: active ? colors.onPrimary : colors.text, fontWeight: "600" }}
+            >
+              {t.label}
+            </AppText>
+          </AppPressable>
+        );
+      })}
+    </View>
   );
 }
 

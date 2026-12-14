@@ -12,7 +12,7 @@ export function RouteLink({ point, style }: { point: Point; style?: StyleProp<Vi
         label="Basamaksız rota"
         icon="navigate-outline"
         style={style}
-        accessibilityHint="Kayıtlı basamaksız yollar üzerinden rotayı ve adımları gösterir"
+        accessibilityHint="Uygulama içinde kayıtlı basamaksız rotayı ve canlı takibi açar"
       />
     </Link>
   );
@@ -27,7 +27,7 @@ export function BuildingRouteLink({ building, style }: { building: Building; sty
         icon="navigate-outline"
         style={style}
         accessibilityLabel={`${building.name} için basamaksız rota`}
-        accessibilityHint="Bu binanın girişine kayıtlı basamaksız yollar üzerinden rotayı gösterir"
+        accessibilityHint="Uygulama içinde bu binanın girişine basamaksız rotayı ve canlı takibi açar"
       />
     </Link>
   );

@@ -1,11 +1,12 @@
+import Ionicons from "@expo/vector-icons/Ionicons";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { Link, Stack, useLocalSearchParams } from "expo-router";
 import { useMemo } from "react";
-import { ScrollView, View } from "react-native";
+import { ScrollView, Share, View } from "react-native";
 
 import { AppButton } from "@/components/AppButton";
+import { AppPressable } from "@/components/AppPressable";
 import { AppText } from "@/components/AppText";
-import { DirectionsButton } from "@/components/DirectionsButton";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { PointRow } from "@/components/PointRow";
 import { BuildingRouteLink } from "@/components/RouteLink";
@@ -16,11 +17,12 @@ import { SurfaceCard, useSafeBottomPadding } from "@/components/SurfaceCard";
 import { SyncStatus } from "@/components/SyncStatus";
 import { formatDate } from "@/lib/format";
 import { pointTypeIcon } from "@/lib/icons";
-import { pointTypeLabel, pointTypePluralLabel } from "@/lib/labels";
+import { accessScoreLabel, pointTypeLabel, pointTypePluralLabel } from "@/lib/labels";
 import { sortPoints } from "@/lib/points";
 import { pointTypeSchema } from "@/lib/schemas";
 import { useDataStore } from "@/store/data";
 import { useTheme } from "@/theme/ThemeProvider";
+import { minTouchSize } from "@/theme/tokens";
 
 // Bina özeti. QR sayfası (#27) uygulama yüklüyse kampuserisim://bina/<slug> ile buraya açar
 export default function BuildingScreen() {
@@ -72,31 +74,40 @@ export default function BuildingScreen() {
           <AppText variant="title" style={{ flex: 1 }}>
             {building.name}
           </AppText>
+          <AppPressable
+            onPress={() =>
+              void Share.share({
+                message: `${building.name} — ${accessScoreLabel[building.score]}\n${building.summary || "Selçuk Üniversitesi Kampüs Erişilebilirlik Haritası"}`,
+              })
+            }
+            accessibilityRole="button"
+            accessibilityLabel={`${building.name}: Paylaş`}
+            style={({ pressed }) => ({
+              width: minTouchSize - 4,
+              height: minTouchSize - 4,
+              borderRadius: radius.pill,
+              backgroundColor: colors.surface,
+              alignItems: "center",
+              justifyContent: "center",
+              opacity: pressed ? 0.75 : 1,
+            })}
+          >
+            <Ionicons name="share-social-outline" size={20} color={colors.text} importantForAccessibility="no" />
+          </AppPressable>
           <FavoriteButton kind="building" id={building.id} name={building.name} />
         </View>
         <ScoreBadge score={building.score} large />
         {building.summary !== "" && <AppText>{building.summary}</AppText>}
         <ScoreExplanation current={building.score} />
-        <View style={{ gap: spacing.xs + 2, paddingTop: 4 }}>
-          <BuildingRouteLink building={building} />
-          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing.xs + 2 }}>
-            <ShowOnMapButton
-              target={{ kind: "building", id: building.id }}
-              name={building.name}
-              label="Haritada göster"
-              variant="tonal"
-              size="sm"
-              style={{ flexGrow: 1, flexBasis: 140 }}
-            />
-            <DirectionsButton
-              lat={building.lat}
-              lng={building.lng}
-              label="Google Haritalar"
-              variant="secondary"
-              size="sm"
-              style={{ flexGrow: 1, flexBasis: 140 }}
-            />
-          </View>
+        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing.xs + 2, paddingTop: 4 }}>
+          <BuildingRouteLink building={building} style={{ flexGrow: 1, flexBasis: 150 }} />
+          <ShowOnMapButton
+            target={{ kind: "building", id: building.id }}
+            name={building.name}
+            label="Haritada göster"
+            variant="tonal"
+            style={{ flexGrow: 1, flexBasis: 140 }}
+          />
         </View>
       </SurfaceCard>
 

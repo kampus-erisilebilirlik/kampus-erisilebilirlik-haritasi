@@ -1,11 +1,12 @@
+import Ionicons from "@expo/vector-icons/Ionicons";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { Link, Stack, useLocalSearchParams } from "expo-router";
-import { ScrollView, View } from "react-native";
+import { useMemo } from "react";
+import { ScrollView, Share, View } from "react-native";
 
 import { AppButton } from "@/components/AppButton";
 import { AppPressable } from "@/components/AppPressable";
 import { AppText } from "@/components/AppText";
-import { DirectionsButton } from "@/components/DirectionsButton";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { InfoRow } from "@/components/InfoRow";
 import { PointPhoto } from "@/components/PointPhoto";
@@ -15,9 +16,10 @@ import { StatusBadge } from "@/components/StatusBadge";
 import { SurfaceCard, useSafeBottomPadding } from "@/components/SurfaceCard";
 import { SyncStatus } from "@/components/SyncStatus";
 import { Ts9111Notice } from "@/components/Ts9111Notice";
-import { formatDate, formatNumber, yesNo } from "@/lib/format";
+import { formatDate, formatDistance, formatNumber, yesNo } from "@/lib/format";
 import { pointTypeIcon } from "@/lib/icons";
-import { pointTypeLabel } from "@/lib/labels";
+import { pointStatusLabel, pointTypeLabel } from "@/lib/labels";
+import { findNearby } from "@/lib/nearby";
 import { floorLabel } from "@/lib/points";
 import { rampViolations } from "@/lib/ramp";
 import type { Building, Point } from "@/lib/schemas";
@@ -32,11 +34,22 @@ export default function PointScreen() {
   const { colors, spacing, radius } = useTheme();
   const bottomPad = useSafeBottomPadding(spacing.xl);
   const { id } = useLocalSearchParams<{ id: string }>();
-  const point = useDataStore((s) => s.points.find((p) => p.id === id));
-  const building = useDataStore((s) =>
-    point?.building_id ? s.buildings.find((b) => b.id === point.building_id) : undefined,
-  );
+  const allPoints = useDataStore((s) => s.points);
+  const allBuildings = useDataStore((s) => s.buildings);
+  const point = allPoints.find((p) => p.id === id);
+  const building = point?.building_id ? allBuildings.find((b) => b.id === point.building_id) : undefined;
   const status = useDataStore((s) => s.status);
+
+  // Arızalı noktada aynı türdeki en yakın çalışan alternatif otomatik önerilir
+  const nearestWorking = useMemo(() => {
+    if (!point || point.status !== "broken") return null;
+    const res = findNearby(
+      allPoints.filter((p) => p.id !== point.id),
+      point.type,
+      { latitude: point.lat, longitude: point.lng },
+    );
+    return res.kind === "found" ? res.items[0] ?? null : null;
+  }, [point, allPoints]);
 
   if (!point) {
     return (
@@ -106,6 +119,26 @@ export default function PointScreen() {
                 </View>
               )}
             </View>
+            <AppPressable
+              onPress={() =>
+                void Share.share({
+                  message: `${point.name} (${pointTypeLabel[point.type]} · ${pointStatusLabel[point.status]})${building ? ` — ${building.name}` : ""}\n${point.verbal_directions || ""}`.trim(),
+                })
+              }
+              accessibilityRole="button"
+              accessibilityLabel={`${point.name}: Paylaş`}
+              style={({ pressed }) => ({
+                width: minTouchSize - 4,
+                height: minTouchSize - 4,
+                borderRadius: radius.pill,
+                backgroundColor: colors.surface,
+                alignItems: "center",
+                justifyContent: "center",
+                opacity: pressed ? 0.75 : 1,
+              })}
+            >
+              <Ionicons name="share-social-outline" size={20} color={colors.text} importantForAccessibility="no" />
+            </AppPressable>
             <FavoriteButton kind="point" id={point.id} name={point.name} />
           </View>
           <AppText variant="title">{point.name}</AppText>
@@ -130,6 +163,27 @@ export default function PointScreen() {
           </AppText>
         </View>
       </SurfaceCard>
+
+      {nearestWorking && (
+        <SurfaceCard style={{ backgroundColor: colors.statusSoft.working, borderColor: colors.status.working }}>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.xs }}>
+            <Ionicons name="checkmark-circle" size={20} color={colors.status.working} importantForAccessibility="no" />
+            <AppText variant="heading" style={{ color: colors.status.working }}>
+              En yakın çalışan alternatif
+            </AppText>
+          </View>
+          <AppText>
+            {`${nearestWorking.name}${
+              nearestWorking.building_id
+                ? ` (${allBuildings.find((b) => b.id === nearestWorking.building_id)?.name ?? ""})`
+                : ""
+            } · ${formatDistance(nearestWorking.distance)} uzakta`}
+          </AppText>
+          <Link href={{ pathname: "/nokta/[id]", params: { id: nearestWorking.id } }} asChild>
+            <AppButton label="Alternatif noktaya git" icon="arrow-forward" variant="primary" size="sm" />
+          </Link>
+        </SurfaceCard>
+      )}
 
       {point.type === "ramp" ? (
         <RampSection point={point} />
@@ -163,22 +217,13 @@ export default function PointScreen() {
 
       <SurfaceCard>
         <AppText variant="heading">Ulaşım</AppText>
-        <RouteLink point={point} />
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing.xs + 2 }}>
+          <RouteLink point={point} style={{ flexGrow: 1, flexBasis: 150 }} />
           <ShowOnMapButton
             target={{ kind: "point", id: point.id }}
             name={point.name}
             label="Haritada göster"
             variant="tonal"
-            size="sm"
-            style={{ flexGrow: 1, flexBasis: 140 }}
-          />
-          <DirectionsButton
-            lat={point.lat}
-            lng={point.lng}
-            label="Google Haritalar"
-            variant="secondary"
-            size="sm"
             style={{ flexGrow: 1, flexBasis: 140 }}
           />
         </View>

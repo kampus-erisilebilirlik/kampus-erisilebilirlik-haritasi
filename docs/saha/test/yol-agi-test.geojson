@@ -5381,6 +5381,823 @@
           38.02334
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Teknoloji Fakültesi A Blok giriş bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.509155,
+            38.028767
+          ],
+          [
+            32.509396,
+            38.028638
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Yan Servis Girişi Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.507587,
+            38.02519
+          ],
+          [
+            32.507745,
+            38.025295
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.509975,
+            38.026388
+          ],
+          [
+            32.509825,
+            38.026488
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5114007,
+            38.0161237
+          ],
+          [
+            32.511406,
+            38.015926
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5147573,
+            38.0131675
+          ],
+          [
+            32.514774,
+            38.013016
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.513979,
+            38.023566
+          ],
+          [
+            32.51369,
+            38.023571
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.50952,
+            38.023453
+          ],
+          [
+            32.509399,
+            38.02338
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.511894,
+            38.023486
+          ],
+          [
+            32.511792,
+            38.023417
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.505044,
+            38.025479
+          ],
+          [
+            32.505215,
+            38.025531
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.506497,
+            38.02648
+          ],
+          [
+            32.506231,
+            38.026697
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Yan Servis Girişi Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.509589,
+            38.031153
+          ],
+          [
+            32.50949,
+            38.03121
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5142885,
+            38.0224753
+          ],
+          [
+            32.514192,
+            38.022398
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5041703,
+            38.0278222
+          ],
+          [
+            32.504046,
+            38.027792
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.509216,
+            38.020855
+          ],
+          [
+            32.509393,
+            38.020805
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Hukuk Fakültesi Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.505295,
+            38.024685
+          ],
+          [
+            32.505569,
+            38.024468
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.508486,
+            38.028269
+          ],
+          [
+            32.508548,
+            38.028201
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5101799,
+            38.0212203
+          ],
+          [
+            32.510057,
+            38.021316
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.512519,
+            38.026619
+          ],
+          [
+            32.512141,
+            38.026817
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.509851,
+            38.026669
+          ],
+          [
+            32.509732,
+            38.026766
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5089599,
+            38.0144775
+          ],
+          [
+            32.508848,
+            38.014616
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Kütüphane Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5123946,
+            38.0242249
+          ],
+          [
+            32.512226,
+            38.024336
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5122039,
+            38.0126637
+          ],
+          [
+            32.512019,
+            38.012661
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.512063,
+            38.023359
+          ],
+          [
+            32.511983,
+            38.023419
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Protokol Girişi Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.513981,
+            38.025673
+          ],
+          [
+            32.514217,
+            38.025668
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.508541,
+            38.020342
+          ],
+          [
+            32.50867,
+            38.020246
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.51006,
+            38.022883
+          ],
+          [
+            32.509855,
+            38.022743
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.512477,
+            38.025326
+          ],
+          [
+            32.512291,
+            38.025185
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Yan Servis Girişi Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.506872,
+            38.023433
+          ],
+          [
+            32.507141,
+            38.023293
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5075945,
+            38.0231653
+          ],
+          [
+            32.507773,
+            38.023023
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.51006,
+            38.022883
+          ],
+          [
+            32.510163,
+            38.022792
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5129195,
+            38.0196056
+          ],
+          [
+            32.512708,
+            38.019756
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.511787,
+            38.021078
+          ],
+          [
+            32.511952,
+            38.02103
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.51466,
+            38.019378
+          ],
+          [
+            32.514571,
+            38.019455
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.51329,
+            38.024413
+          ],
+          [
+            32.513515,
+            38.02423
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5087199,
+            38.0188251
+          ],
+          [
+            32.508828,
+            38.018766
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.512312,
+            38.023186
+          ],
+          [
+            32.512397,
+            38.02314
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.512588,
+            38.028867
+          ],
+          [
+            32.512733,
+            38.029058
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.50791,
+            38.0277
+          ],
+          [
+            32.508133,
+            38.027509
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Kuzey Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.510991,
+            38.02512
+          ],
+          [
+            32.510785,
+            38.02529
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Teknoloji Fakültesi B Blok giriş bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.508548,
+            38.028201
+          ],
+          [
+            32.508985,
+            38.02815
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Teknoloji Fakültesi B Blok giriş rampasına"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.508985,
+            38.02815
+          ],
+          [
+            32.50876,
+            38.02814
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Milli Teknoloji Atölyesi (MTA Hangarı) giriş bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.508486,
+            38.028269
+          ],
+          [
+            32.50871,
+            38.02861
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "MTA Hangarı giriş rampasına"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.50871,
+            38.02861
+          ],
+          [
+            32.508544,
+            38.028665
+          ]
+        ]
+      }
     }
   ]
 }
