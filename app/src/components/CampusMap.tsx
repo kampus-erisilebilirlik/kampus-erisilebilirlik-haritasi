@@ -33,6 +33,14 @@ type Props = {
   children?: ReactNode;
 };
 
+// Daire içinde kullanılan dolgusuz puan simgeleri
+const scoreGlyph = {
+  green: "checkmark",
+  yellow: "alert",
+  red: "close",
+  unknown: "help",
+} as const;
+
 const EDGE_PADDING = { top: 48, right: 64, bottom: 48, left: 48 };
 const COINCIDE_DEG = 0.00009;
 const OFFSET_RADIUS_DEG = 0.00013;
@@ -60,6 +68,11 @@ function computePointDisplayCoords(buildings: Building[], points: Point[]): Map<
     });
   }
   return result;
+}
+
+// #RRGGBB rengine saydamlık ekler; başka biçimde renk olduğu gibi döner
+function withAlpha(color: string, alpha: string): string {
+  return /^#[0-9a-f]{6}$/i.test(color) ? `${color}${alpha}` : color;
 }
 
 export function CampusMap({
@@ -170,8 +183,8 @@ export function CampusMap({
         <Polyline
           key={`edge-${seg.id}`}
           coordinates={seg.coordinates}
-          strokeColor={colors.primary}
-          strokeWidth={4}
+          strokeColor={zoomedIn ? colors.primary : withAlpha(colors.primary, "99")}
+          strokeWidth={zoomedIn ? 4 : 2}
           lineCap="round"
           lineJoin="round"
         />
@@ -199,7 +212,17 @@ export function CampusMap({
           >
             {/* Dış boşluk köşe simgesinin Android Marker bitmap sınırında kesilmesini önler */}
             <View style={styles.hitPad}>
-              {prominent ? (
+              {measured && !zoomedIn && !selected ? (
+                // Kampüs görünümü: puan renginde küçük daire, içinde puan simgesi (renk tek başına bilgi taşımaz)
+                <View
+                  style={[
+                    styles.buildingDot,
+                    { backgroundColor: scoreColor, borderColor: colors.background },
+                  ]}
+                >
+                  <Ionicons name={scoreGlyph[building.score]} size={14} color={colors.background} />
+                </View>
+              ) : prominent ? (
                 <View
                   style={[
                     styles.buildingProminent,
@@ -210,14 +233,7 @@ export function CampusMap({
                     },
                   ]}
                 >
-                  <MaterialCommunityIcons
-                    name="office-building"
-                    size={20}
-                    color={selected ? colors.primary : colors.text}
-                  />
-                  <View style={[styles.cornerWrap, { backgroundColor: colors.background }]}>
-                    <Ionicons name={accessScoreIcon[building.score]} size={15} color={scoreColor} />
-                  </View>
+                  <Ionicons name={accessScoreIcon[building.score]} size={24} color={scoreColor} />
                 </View>
               ) : (
                 <View
@@ -319,6 +335,14 @@ const styles = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: 10,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  buildingDot: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    borderWidth: 2,
     alignItems: "center",
     justifyContent: "center",
   },
