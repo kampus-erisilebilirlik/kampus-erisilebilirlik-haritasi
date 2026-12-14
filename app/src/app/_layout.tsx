@@ -44,22 +44,28 @@ function useInitialSync() {
 }
 
 function AppStack() {
-  const { colors, highContrast } = useTheme();
+  const { colors, isDark } = useTheme();
   useInitialSync();
   return (
-    <View style={{ flex: 1, backgroundColor: colors.background }}>
-      <StatusBar style={highContrast ? "light" : "dark"} />
+    <View style={{ flex: 1, backgroundColor: colors.surface }}>
+      <StatusBar style={isDark ? "light" : "dark"} />
       <Stack
         screenOptions={{
           headerStyle: { backgroundColor: colors.background },
           headerTintColor: colors.text,
-          contentStyle: { backgroundColor: colors.background },
+          headerTitleStyle: { fontWeight: "700", fontSize: 18 },
+          headerShadowVisible: false,
+          contentStyle: { backgroundColor: colors.surface },
         }}
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="olcum" options={{ title: "Eğim ölçer" }} />
-        <Stack.Screen name="bildir/[pointId]" options={{ title: "Sorun bildir" }} />
+        <Stack.Screen name="nokta/[id]" options={{ title: "Nokta detayı" }} />
+        <Stack.Screen name="bina/[slug]" options={{ title: "Bina özeti" }} />
         <Stack.Screen name="rota/[pointId]" options={{ title: "Basamaksız rota" }} />
+        <Stack.Screen name="rota/bina/[slug]" options={{ title: "Basamaksız rota" }} />
+        <Stack.Screen name="bildir/[pointId]" options={{ title: "Sorun bildir" }} />
+        <Stack.Screen name="kvkk" options={{ title: "KVKK aydınlatma metni" }} />
+        <Stack.Screen name="olcum" options={{ title: "Eğim ölçer" }} />
       </Stack>
     </View>
   );

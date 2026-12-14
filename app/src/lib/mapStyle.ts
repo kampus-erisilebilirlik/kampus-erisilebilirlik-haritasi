@@ -14,3 +14,18 @@ export const highContrastMapStyle: MapStyleElement[] = [
   { featureType: "water", elementType: "geometry", stylers: [{ color: "#0B2A4A" }] },
   { featureType: "transit", stylers: [{ visibility: "off" }] },
 ];
+
+// Karanlık mod harita altlığı (Google Haritalar, Android): derin gece arduvazı, sade yollar, işletme gürültüsü azaltılmış
+export const darkMapStyle: MapStyleElement[] = [
+  { elementType: "geometry", stylers: [{ color: "#151D26" }] },
+  { elementType: "labels.text.fill", stylers: [{ color: "#9FB0C2" }] },
+  { elementType: "labels.text.stroke", stylers: [{ color: "#0D131A" }, { weight: 2 }] },
+  { featureType: "poi.business", stylers: [{ visibility: "off" }] },
+  { featureType: "poi.park", elementType: "geometry", stylers: [{ color: "#162A24" }] },
+  { featureType: "road", elementType: "geometry.fill", stylers: [{ color: "#253240" }] },
+  { featureType: "road", elementType: "geometry.stroke", stylers: [{ color: "#1C2632" }] },
+  { featureType: "road.arterial", elementType: "geometry.fill", stylers: [{ color: "#2E3E4F" }] },
+  { featureType: "landscape.man_made", elementType: "geometry.stroke", stylers: [{ color: "#2A3948" }] },
+  { featureType: "water", elementType: "geometry", stylers: [{ color: "#0C2233" }] },
+  { featureType: "transit", stylers: [{ visibility: "off" }] },
+];

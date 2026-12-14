@@ -1,9 +1,10 @@
 import * as Clipboard from "expo-clipboard";
 import { useState } from "react";
-import { ScrollView, TextInput, View } from "react-native";
+import { KeyboardAvoidingView, Platform, ScrollView, TextInput, View } from "react-native";
 
 import { AppButton } from "@/components/AppButton";
 import { AppText } from "@/components/AppText";
+import { SurfaceCard, useSafeBottomPadding } from "@/components/SurfaceCard";
 import { useAccelerometer } from "@/hooks/useAccelerometer";
 import { averageSample, isSteady, median, riseRunPercent, slopeAngle, slopePercent } from "@/lib/slope";
 import { checkRamp, type Handrail } from "@/lib/ts9111";
@@ -33,6 +34,7 @@ const parseCm = (text: string) => {
 
 export default function SlopeMeterScreen() {
   const { colors, spacing, radius } = useTheme();
+  const bottomPad = useSafeBottomPadding(spacing.xl);
   const { available, live, record } = useAccelerometer();
   const offset = useCalibrationStore((s) => s.offset);
   const calibratedAt = useCalibrationStore((s) => s.calibratedAt);
@@ -115,7 +117,7 @@ export default function SlopeMeterScreen() {
 
   const inputStyle = {
     minHeight: minTouchSize,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: colors.border,
     borderRadius: radius.md,
     paddingHorizontal: spacing.md,
@@ -125,141 +127,210 @@ export default function SlopeMeterScreen() {
 
   if (available === false) {
     return (
-      <View style={{ flex: 1, padding: spacing.md }}>
-        <AppText>Bu cihazda ivmeölçer bulunamadı.</AppText>
+      <View style={{ flex: 1, padding: spacing.md, backgroundColor: colors.surface }}>
+        <SurfaceCard>
+          <AppText>Bu cihazda ivmeölçer bulunamadı.</AppText>
+        </SurfaceCard>
       </View>
     );
   }
 
   return (
-    <ScrollView contentContainerStyle={{ padding: spacing.md, gap: spacing.md }} keyboardShouldPersistTaps="handled">
-      <View
-        accessible
-        accessibilityLabel={liveSlope === null ? "Anlık eğim: önce kalibrasyon yapın" : `Anlık eğim yüzde ${fmt(liveSlope)}`}
-        style={{ alignItems: "center", padding: spacing.lg, borderRadius: radius.md, backgroundColor: colors.surface }}
+    <KeyboardAvoidingView
+      style={{ flex: 1, backgroundColor: colors.surface }}
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+    >
+      <ScrollView
+        contentContainerStyle={{ padding: spacing.md, gap: spacing.md, paddingBottom: bottomPad }}
+        keyboardShouldPersistTaps="handled"
       >
-        <AppText muted>Anlık eğim</AppText>
-        <AppText style={{ fontSize: 64, lineHeight: 76, fontWeight: "700" }}>
-          {liveSlope === null ? "—" : `%${fmt(liveSlope)}`}
-        </AppText>
-      </View>
-
-      {message && (
-        <AppText accessibilityLiveRegion="polite" variant="label">
-          {message}
-        </AppText>
-      )}
-
-      <AppButton
-        label={busy === "calibrate" ? "Kalibre ediliyor…" : "Kalibre et"}
-        variant={offset === null ? "primary" : "secondary"}
-        disabled={busy !== null}
-        onPress={calibrate}
-      />
-      <AppText muted>
-        {calibratedAt
-          ? `Son kalibrasyon: ${new Date(calibratedAt).toLocaleString("tr-TR")}`
-          : "Ölçümden önce telefonu düz zemine koyup kalibre edin."}
-      </AppText>
-
-      <AppButton
-        label={busy === "measure" ? "Ölçülüyor…" : `Ölç (${Math.min(results.length + 1, MEASUREMENTS)}/${MEASUREMENTS})`}
-        disabled={offset === null || busy !== null || done}
-        onPress={measure}
-      />
-
-      {results.length > 0 && (
-        <View style={{ gap: spacing.xs }}>
-          <AppText variant="heading">Ölçümler</AppText>
-          {results.map((v, i) => (
-            <AppText key={i}>
-              {["Başı", "Ortası", "Sonu"][i] ?? `${i + 1}.`}: %{fmt(v)}
+        <SurfaceCard style={{ alignItems: "center", paddingVertical: spacing.lg }}>
+          <View
+            accessible
+            accessibilityLabel={
+              liveSlope === null ? "Anlık eğim: önce kalibrasyon yapın" : `Anlık eğim yüzde ${fmt(liveSlope)}`
+            }
+            style={{ alignItems: "center", gap: spacing.xs }}
+          >
+            <AppText variant="label" muted>
+              Anlık eğim
             </AppText>
-          ))}
-          {done && med !== null && <AppText variant="label">Medyan: %{fmt(med)}</AppText>}
-        </View>
-      )}
-
-      {done && (
-        <View style={{ gap: spacing.sm }}>
-          <AppText variant="heading">Şerit metre</AppText>
-          <TextInput
-            style={inputStyle}
-            value={length}
-            onChangeText={setLength}
-            keyboardType="decimal-pad"
-            placeholder="Yatay uzunluk L (cm)"
-            placeholderTextColor={colors.textMuted}
-            accessibilityLabel="Rampa yatay uzunluğu, santimetre"
-          />
-          <TextInput
-            style={inputStyle}
-            value={rise}
-            onChangeText={setRise}
-            keyboardType="decimal-pad"
-            placeholder="Toplam yükselme H (cm)"
-            placeholderTextColor={colors.textMuted}
-            accessibilityLabel="Rampa toplam yükselmesi, santimetre"
-          />
-          <TextInput
-            style={inputStyle}
-            value={width}
-            onChangeText={setWidth}
-            keyboardType="decimal-pad"
-            placeholder="En dar genişlik (cm)"
-            placeholderTextColor={colors.textMuted}
-            accessibilityLabel="Rampa en dar genişliği, santimetre"
-          />
-          {tapeSlope !== null && med !== null && (
-            <AppText style={{ color: Math.abs(tapeSlope - med) > 1 ? colors.status.broken : colors.text }}>
-              H/L: %{fmt(tapeSlope)} (fark {fmt(Math.abs(tapeSlope - med))})
-              {Math.abs(tapeSlope - med) > 1 ? ". Fark %1'den büyük, ölçümü tekrarlayın." : ""}
+            <AppText style={{ fontSize: 56, lineHeight: 68, fontWeight: "700", color: colors.primary }}>
+              {liveSlope === null ? "—" : `%${fmt(liveSlope)}`}
+            </AppText>
+          </View>
+          {message && (
+            <AppText accessibilityLiveRegion="polite" variant="label" style={{ textAlign: "center" }}>
+              {message}
             </AppText>
           )}
+        </SurfaceCard>
 
-          <AppText variant="label">Korkuluk</AppText>
-          <View
-            accessibilityRole="radiogroup"
-            accessibilityLabel="Korkuluk"
-            style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing.sm }}
-          >
-            {handrailOptions.map((o) => (
-              <AppButton
-                key={o.value}
-                label={o.label}
-                variant={handrail === o.value ? "primary" : "secondary"}
-                accessibilityRole="radio"
-                accessibilityState={{ checked: handrail === o.value }}
-                onPress={() => setHandrail(o.value)}
-              />
-            ))}
-          </View>
+        <SurfaceCard>
+          <AppButton
+            label={busy === "calibrate" ? "Kalibre ediliyor…" : "Kalibre et"}
+            icon="compass-outline"
+            variant={offset === null ? "primary" : "secondary"}
+            disabled={busy !== null}
+            onPress={calibrate}
+          />
+          <AppText variant="label" muted style={{ fontWeight: "400" }}>
+            {calibratedAt
+              ? `Son kalibrasyon: ${new Date(calibratedAt).toLocaleString("tr-TR")}`
+              : "Ölçümden önce telefonu düz zemine koyup kalibre edin."}
+          </AppText>
+          <AppButton
+            label={
+              busy === "measure" ? "Ölçülüyor…" : `Ölç (${Math.min(results.length + 1, MEASUREMENTS)}/${MEASUREMENTS})`
+            }
+            icon="analytics-outline"
+            disabled={offset === null || busy !== null || done}
+            onPress={measure}
+          />
+        </SurfaceCard>
 
-          {check && (
-            <View style={{ gap: spacing.xs, padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.surface }}>
-              <AppText
-                variant="heading"
-                style={{
-                  color:
-                    check.compliant === null ? colors.text : check.compliant ? colors.status.working : colors.status.broken,
-                }}
-              >
-                {check.compliant === null ? "TS 9111: bilinmiyor" : check.compliant ? "TS 9111'e uygun" : "TS 9111'e uygun değil"}
+        {results.length > 0 && (
+          <SurfaceCard>
+            <AppText variant="heading">Ölçümler</AppText>
+            {results.map((v, i) => (
+              <AppText key={i}>
+                {["Başı", "Ortası", "Sonu"][i] ?? `${i + 1}.`}: %{fmt(v)}
               </AppText>
-              {check.violations.map((v) => (
-                <AppText key={v}>• {v}</AppText>
+            ))}
+            {done && med !== null && <AppText variant="label">Medyan: %{fmt(med)}</AppText>}
+          </SurfaceCard>
+        )}
+
+        {done && (
+          <SurfaceCard>
+            <AppText variant="heading">Şerit metre</AppText>
+            <View style={{ gap: 4 }}>
+              <AppText variant="label" importantForAccessibility="no" accessibilityElementsHidden>
+                Yatay uzunluk L (cm)
+              </AppText>
+              <TextInput
+                style={inputStyle}
+                value={length}
+                onChangeText={setLength}
+                keyboardType="decimal-pad"
+                placeholder="Örn: 420"
+                placeholderTextColor={colors.textMuted}
+                accessibilityLabel="Rampa yatay uzunluğu, santimetre"
+              />
+            </View>
+            <View style={{ gap: 4 }}>
+              <AppText variant="label" importantForAccessibility="no" accessibilityElementsHidden>
+                Toplam yükselme H (cm)
+              </AppText>
+              <TextInput
+                style={inputStyle}
+                value={rise}
+                onChangeText={setRise}
+                keyboardType="decimal-pad"
+                placeholder="Örn: 30"
+                placeholderTextColor={colors.textMuted}
+                accessibilityLabel="Rampa toplam yükselmesi, santimetre"
+              />
+            </View>
+            <View style={{ gap: 4 }}>
+              <AppText variant="label" importantForAccessibility="no" accessibilityElementsHidden>
+                En dar genişlik (cm)
+              </AppText>
+              <TextInput
+                style={inputStyle}
+                value={width}
+                onChangeText={setWidth}
+                keyboardType="decimal-pad"
+                placeholder="Örn: 120"
+                placeholderTextColor={colors.textMuted}
+                accessibilityLabel="Rampa en dar genişliği, santimetre"
+              />
+            </View>
+            {tapeSlope !== null && med !== null && (
+              <AppText style={{ color: Math.abs(tapeSlope - med) > 1 ? colors.status.broken : colors.text }}>
+                H/L: %{fmt(tapeSlope)} (fark {fmt(Math.abs(tapeSlope - med))})
+                {Math.abs(tapeSlope - med) > 1 ? ". Fark %1'den büyük, ölçümü tekrarlayın." : ""}
+              </AppText>
+            )}
+
+            <AppText variant="label">Korkuluk</AppText>
+            <View
+              accessibilityRole="radiogroup"
+              accessibilityLabel="Korkuluk"
+              style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing.sm }}
+            >
+              {handrailOptions.map((o) => (
+                <AppButton
+                  key={o.value}
+                  label={o.label}
+                  variant={handrail === o.value ? "primary" : "secondary"}
+                  accessibilityRole="radio"
+                  accessibilityState={{ checked: handrail === o.value }}
+                  onPress={() => setHandrail(o.value)}
+                />
               ))}
             </View>
-          )}
-        </View>
-      )}
 
-      {results.length > 0 && (
-        <View style={{ flexDirection: "row", gap: spacing.sm }}>
-          <AppButton label="Kopyala" variant="secondary" style={{ flex: 1 }} onPress={copy} />
-          <AppButton label="Sıfırla" variant="secondary" style={{ flex: 1 }} onPress={reset} />
-        </View>
-      )}
-    </ScrollView>
+            {check && (
+              <View
+                style={{
+                  gap: spacing.xs,
+                  padding: spacing.md,
+                  borderRadius: radius.md,
+                  backgroundColor: colors.surface,
+                  borderWidth: 1.5,
+                  borderColor:
+                    check.compliant === null
+                      ? colors.border
+                      : check.compliant
+                        ? colors.status.working
+                        : colors.status.broken,
+                }}
+              >
+                <AppText
+                  variant="heading"
+                  style={{
+                    color:
+                      check.compliant === null
+                        ? colors.text
+                        : check.compliant
+                          ? colors.status.working
+                          : colors.status.broken,
+                  }}
+                >
+                  {check.compliant === null
+                    ? "TS 9111: bilinmiyor"
+                    : check.compliant
+                      ? "TS 9111'e uygun"
+                      : "TS 9111'e uygun değil"}
+                </AppText>
+                {check.violations.map((v) => (
+                  <AppText key={v}>• {v}</AppText>
+                ))}
+              </View>
+            )}
+          </SurfaceCard>
+        )}
+
+        {results.length > 0 && (
+          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing.sm }}>
+            <AppButton
+              label="Kopyala"
+              icon="copy-outline"
+              variant="secondary"
+              style={{ flexGrow: 1, flexBasis: 132 }}
+              onPress={copy}
+            />
+            <AppButton
+              label="Sıfırla"
+              icon="refresh-outline"
+              variant="secondary"
+              style={{ flexGrow: 1, flexBasis: 132 }}
+              onPress={reset}
+            />
+          </View>
+        )}
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }

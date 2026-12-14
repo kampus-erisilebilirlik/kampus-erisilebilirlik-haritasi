@@ -7,14 +7,21 @@ import { buildGraph, shortestPath, type Graph } from "./dijkstra";
 
 // Başlangıç düğümü bundan uzaksa kullanıcı yol ağının dışında sayılır
 export const MAX_START_DISTANCE_M = 150;
-// Ağa bağlanmamış hedef nokta en yakın düğüme en fazla bu kadar uzak olabilir; yoksa rota hedefe varmaz
+// Ağa bağlanmamış hedef nokta/bina en yakın düğüme en fazla bu kadar uzak olabilir; yoksa rota hedefe varmaz
 export const MAX_TARGET_DISTANCE_M = 50;
 
 export const FAR_MESSAGE = "Kampüs yol ağından uzaktasınız. Google Haritalar yol tarifini kullanın.";
 export const NO_ROUTE_MESSAGE = "Bu noktaya kayıtlı basamaksız rota yok.";
+export const NO_BUILDING_ROUTE_MESSAGE = "Bu binaya kayıtlı basamaksız rota yok.";
 
 // Konum izni varsa konumdan, yoksa kullanıcının seçtiği binanın girişinden başlanır
 export type RouteStart = { kind: "location"; location: LatLng } | { kind: "building"; building: Building };
+
+// Geriye dönük uyumlu hedef: doğrudan Point ya da açıkça nokta/bina ayrımı
+export type RouteDestination =
+  | Point
+  | { kind: "point"; point: Point }
+  | { kind: "building"; building: Building };
 
 export interface RouteStep {
   note: string;
@@ -30,18 +37,33 @@ export type RouteResult =
 
 const toLatLng = (node: PathNode): LatLng => ({ latitude: node.lat, longitude: node.lng });
 
+function normalizeDestination(dest: RouteDestination): { kind: "point"; point: Point } | { kind: "building"; building: Building } {
+  if ("kind" in dest) return dest;
+  return { kind: "point", point: dest };
+}
+
 function startNode(nodes: PathNode[], start: RouteStart): (PathNode & { distance: number }) | null {
   if (start.kind === "location") return nearest(start.location, nodes)[0] ?? null;
   const entrances = nodes.filter((n) => n.building_id === start.building.id);
   return nearest({ latitude: start.building.lat, longitude: start.building.lng }, entrances)[0] ?? null;
 }
 
-// Hedef noktaya bağlı düğüm; nokta yol ağına bağlanmamışsa ona en fazla 50 m uzaktaki en yakın düğüm
-function targetNode(nodes: PathNode[], target: Point): PathNode | null {
-  const linked = nodes.find((n) => n.point_id === target.id);
-  if (linked) return linked;
-  const closest = nearest({ latitude: target.lat, longitude: target.lng }, nodes)[0];
-  return closest && closest.distance <= MAX_TARGET_DISTANCE_M ? closest : null;
+// Hedef aday düğümleri: nokta için point_id, bina için tüm giriş düğümleri; yoksa <= 50 m en yakın düğüm
+function targetCandidates(
+  nodes: PathNode[],
+  dest: { kind: "point"; point: Point } | { kind: "building"; building: Building },
+): PathNode[] {
+  if (dest.kind === "point") {
+    const linked = nodes.find((n) => n.point_id === dest.point.id);
+    if (linked) return [linked];
+    const closest = nearest({ latitude: dest.point.lat, longitude: dest.point.lng }, nodes)[0];
+    return closest && closest.distance <= MAX_TARGET_DISTANCE_M ? [closest] : [];
+  }
+
+  const entrances = nodes.filter((n) => n.building_id === dest.building.id);
+  if (entrances.length > 0) return entrances;
+  const closest = nearest({ latitude: dest.building.lat, longitude: dest.building.lng }, nodes)[0];
+  return closest && closest.distance <= MAX_TARGET_DISTANCE_M ? [closest] : [];
 }
 
 // Ardışık düğümler arasındaki kenarlardan adım listesi; aynı notlu ardışık kenarlar tek adımda birleşir
@@ -69,31 +91,46 @@ export function routeHeadline(distanceM: number): string {
   return `Basamaksız rota · ${formatDistance(distanceM)}`;
 }
 
-// En kısa merdivensiz rota (#25). Hesap telefonda yapılır, konum sunucuya gitmez
-export function planRoute(nodes: PathNode[], edges: PathEdge[], target: Point, start: RouteStart): RouteResult {
-  // Yol ağı boşsa ya da hedef ağa ulaşmıyorsa bu noktaya kayıtlı merdivensiz yol yok
+// En kısa merdivensiz rota (#25 + binaya rota). Hesap telefonda yapılır, konum sunucuya gitmez
+export function planRoute(
+  nodes: PathNode[],
+  edges: PathEdge[],
+  destination: RouteDestination,
+  start: RouteStart,
+): RouteResult {
   if (nodes.length === 0) return { kind: "no-route" };
-  const to = targetNode(nodes, target);
-  if (!to) return { kind: "no-route" };
+  const dest = normalizeDestination(destination);
+  const candidates = targetCandidates(nodes, dest);
+  if (candidates.length === 0) return { kind: "no-route" };
 
   // no-start yalnızca seçilen binanın giriş düğümü yokken
   const from = startNode(nodes, start);
   if (!from) return { kind: "no-start" };
-  if (start.kind === "location" && from.distance > MAX_START_DISTANCE_M) return { kind: "far", distanceM: from.distance };
+  if (start.kind === "location" && from.distance > MAX_START_DISTANCE_M) {
+    return { kind: "far", distanceM: from.distance };
+  }
 
   const graph = buildGraph(
     // Zod default'u yalnızca sunucudan gelen veriye uygulanır; persist edilmiş eski önbellekte note yok
     edges.map((e) => ({ from: e.from_node, to: e.to_node, lengthM: e.length_m, note: e.note || "" })),
   );
-  const path = shortestPath(graph, from.id, to.id);
-  if (!path) return { kind: "no-route" };
+
+  // Birden fazla bina girişi varsa başlangıçtan en kısa basamaksız yolu veren giriş seçilir
+  let bestPath: { nodes: string[]; distanceM: number } | null = null;
+  for (const candidate of candidates) {
+    const p = shortestPath(graph, from.id, candidate.id);
+    if (p && (!bestPath || p.distanceM < bestPath.distanceM)) {
+      bestPath = p;
+    }
+  }
+  if (!bestPath) return { kind: "no-route" };
 
   const byId = new Map(nodes.map((n) => [n.id, n]));
   return {
     kind: "found",
-    coordinates: path.nodes.map((id) => toLatLng(byId.get(id)!)),
-    distanceM: path.distanceM,
+    coordinates: bestPath.nodes.map((id) => toLatLng(byId.get(id)!)),
+    distanceM: bestPath.distanceM,
     startDistanceM: from.distance,
-    steps: routeSteps(graph, path.nodes),
+    steps: routeSteps(graph, bestPath.nodes),
   };
 }

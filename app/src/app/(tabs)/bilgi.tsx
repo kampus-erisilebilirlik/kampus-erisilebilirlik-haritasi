@@ -1,42 +1,180 @@
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { Link } from "expo-router";
 import { ScrollView, Switch, View } from "react-native";
 
 import { AppButton } from "@/components/AppButton";
+import { AppPressable } from "@/components/AppPressable";
 import { AppText } from "@/components/AppText";
 import { InfoSections } from "@/components/InfoSections";
+import { SurfaceCard } from "@/components/SurfaceCard";
 import { VersionFooter } from "@/components/VersionFooter";
 import { teamToolsEnabled } from "@/lib/featureFlags";
-import { useSettingsStore } from "@/store/settings";
+import { useSettingsStore, type ThemeMode } from "@/store/settings";
 import { useTheme } from "@/theme/ThemeProvider";
 import { minTouchSize } from "@/theme/tokens";
 
-// Üstte birim, hizmetler, haklar, uygulama hakkında ve gizlilik; altta ayarlar ve sürüm
+const THEME_OPTIONS: { value: ThemeMode; label: string; icon: React.ComponentProps<typeof Ionicons>["name"] }[] = [
+  { value: "system", label: "Sistem", icon: "phone-portrait-outline" },
+  { value: "light", label: "Açık", icon: "sunny-outline" },
+  { value: "dark", label: "Koyu", icon: "moon-outline" },
+];
+
+// Üstte birim, hizmetler, haklar, uygulama hakkında ve gizlilik; altta görünüm ayarları ve sürüm
 export default function InfoScreen() {
-  const { colors, spacing } = useTheme();
-  const highContrast = useSettingsStore((s) => s.highContrast);
+  const { colors, spacing, radius, highContrast } = useTheme();
+  const themeMode = useSettingsStore((s) => s.themeMode);
+  const setThemeMode = useSettingsStore((s) => s.setThemeMode);
   const setHighContrast = useSettingsStore((s) => s.setHighContrast);
+  const showPaths = useSettingsStore((s) => s.showPaths);
+  const setShowPaths = useSettingsStore((s) => s.setShowPaths);
+
   return (
-    <ScrollView contentContainerStyle={{ padding: spacing.md, gap: spacing.md }}>
+    <ScrollView
+      style={{ backgroundColor: colors.surface }}
+      contentContainerStyle={{ padding: spacing.md, gap: spacing.md, paddingBottom: spacing.xl }}
+    >
       <InfoSections />
-      <AppText variant="heading">Görünüm</AppText>
-      <AppText muted>Yazı boyutunu telefonunuzun Ayarlar → Ekran bölümünden büyütebilirsiniz.</AppText>
-      <View
-        style={{ minHeight: minTouchSize, flexDirection: "row", alignItems: "center", gap: spacing.md }}
-      >
-        <AppText style={{ flex: 1 }} importantForAccessibility="no" accessibilityElementsHidden>
-          Yüksek kontrast
+
+      <SurfaceCard>
+        <AppText variant="heading">Görünüm</AppText>
+        <AppText variant="caption" muted>
+          Yazı boyutunu telefonunuzun Ayarlar → Ekran bölümünden büyütebilirsiniz.
         </AppText>
-        <Switch
-          value={highContrast}
-          onValueChange={setHighContrast}
-          accessibilityLabel="Yüksek kontrast"
-          trackColor={{ true: colors.primary, false: colors.border }}
-        />
-      </View>
+
+        {/* Tema modu seçici: Sistem / Açık / Koyu */}
+        <View style={{ gap: spacing.xs, paddingTop: spacing.xs }}>
+          <AppText variant="label" style={{ opacity: highContrast ? 0.6 : 1 }}>
+            Tema
+          </AppText>
+          <View
+            accessibilityRole="radiogroup"
+            accessibilityLabel="Tema seçimi"
+            style={{
+              flexDirection: "row",
+              gap: 4,
+              padding: 4,
+              borderRadius: radius.md,
+              backgroundColor: colors.surface,
+              borderWidth: highContrast ? 1.5 : 1,
+              borderColor: highContrast ? colors.border : colors.divider,
+              opacity: highContrast ? 0.55 : 1,
+            }}
+          >
+            {THEME_OPTIONS.map((opt) => {
+              const selected = !highContrast && themeMode === opt.value;
+              return (
+                <AppPressable
+                  key={opt.value}
+                  disabled={highContrast}
+                  onPress={() => setThemeMode(opt.value)}
+                  accessibilityRole="radio"
+                  accessibilityState={{ checked: selected, disabled: highContrast }}
+                  accessibilityLabel={`${opt.label} tema`}
+                  style={({ pressed }) => ({
+                    flex: 1,
+                    minHeight: minTouchSize - 6,
+                    flexDirection: "row",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: 6,
+                    borderRadius: radius.sm,
+                    backgroundColor: selected ? colors.primary : "transparent",
+                    opacity: pressed ? 0.8 : 1,
+                  })}
+                >
+                  <Ionicons
+                    name={opt.icon}
+                    size={16}
+                    color={selected ? colors.onPrimary : colors.textMuted}
+                    importantForAccessibility="no"
+                  />
+                  <AppText variant="label" style={{ fontSize: 13, color: selected ? colors.onPrimary : colors.text }}>
+                    {opt.label}
+                  </AppText>
+                </AppPressable>
+              );
+            })}
+          </View>
+          {highContrast && (
+            <AppText variant="caption" muted>
+              Yüksek kontrast açıkken standart tema seçimi devre dışıdır.
+            </AppText>
+          )}
+        </View>
+
+        <View
+          style={{
+            minHeight: minTouchSize,
+            flexDirection: "row",
+            alignItems: "center",
+            gap: spacing.sm + 4,
+            borderTopWidth: 1,
+            borderTopColor: colors.divider,
+            paddingTop: spacing.sm,
+          }}
+        >
+          <View
+            style={{
+              width: 36,
+              height: 36,
+              borderRadius: radius.sm,
+              backgroundColor: colors.primarySoft,
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Ionicons name="contrast-outline" size={20} color={colors.primary} importantForAccessibility="no" />
+          </View>
+          <AppText style={{ flex: 1, fontWeight: "600" }} importantForAccessibility="no" accessibilityElementsHidden>
+            Yüksek kontrast
+          </AppText>
+          <Switch
+            value={highContrast}
+            onValueChange={setHighContrast}
+            accessibilityLabel="Yüksek kontrast"
+            trackColor={{ true: colors.primary, false: colors.border }}
+          />
+        </View>
+
+        <View
+          style={{
+            minHeight: minTouchSize,
+            flexDirection: "row",
+            alignItems: "center",
+            gap: spacing.sm + 4,
+            borderTopWidth: 1,
+            borderTopColor: colors.divider,
+            paddingTop: spacing.sm,
+          }}
+        >
+          <View
+            style={{
+              width: 36,
+              height: 36,
+              borderRadius: radius.sm,
+              backgroundColor: colors.primarySoft,
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Ionicons name="git-network-outline" size={20} color={colors.primary} importantForAccessibility="no" />
+          </View>
+          <AppText style={{ flex: 1, fontWeight: "600" }} importantForAccessibility="no" accessibilityElementsHidden>
+            Basamaksız yolları haritada göster
+          </AppText>
+          <Switch
+            value={showPaths}
+            onValueChange={setShowPaths}
+            accessibilityLabel="Basamaksız yolları haritada göster"
+            trackColor={{ true: colors.primary, false: colors.border }}
+          />
+        </View>
+      </SurfaceCard>
+
       {/* Ekip aracı: #5'te yalnızca admin oturumunda gösterilecek */}
       {teamToolsEnabled && (
         <Link href="/olcum" asChild>
-          <AppButton label="Eğim ölçer (ekip)" variant="secondary" />
+          <AppButton label="Eğim ölçer (ekip)" icon="speedometer-outline" variant="tonal" />
         </Link>
       )}
       <VersionFooter />

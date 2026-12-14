@@ -15,8 +15,9 @@ const icons: Record<PointStatus, ComponentProps<typeof Ionicons>["name"]> = {
 
 // Durum yalnızca renkle değil ikon ve metinle de verilir (WCAG 1.4.1)
 export function StatusBadge({ status }: { status: PointStatus }) {
-  const { colors, spacing, radius } = useTheme();
+  const { colors, spacing, radius, highContrast } = useTheme();
   const color = colors.status[status];
+  const bg = colors.statusSoft[status];
   return (
     <View
       accessible
@@ -25,16 +26,17 @@ export function StatusBadge({ status }: { status: PointStatus }) {
         flexDirection: "row",
         alignItems: "center",
         alignSelf: "flex-start",
-        gap: spacing.xs,
-        paddingHorizontal: spacing.sm,
-        paddingVertical: spacing.xs,
-        borderRadius: radius.sm,
-        borderWidth: 1.5,
+        gap: 5,
+        paddingHorizontal: spacing.sm + 2,
+        paddingVertical: 4,
+        borderRadius: radius.pill,
+        borderWidth: highContrast ? 1.5 : 0,
         borderColor: color,
+        backgroundColor: bg,
       }}
     >
-      <Ionicons name={icons[status]} size={18} color={color} importantForAccessibility="no" />
-      <AppText variant="label" style={{ color }}>
+      <Ionicons name={icons[status]} size={15} color={color} importantForAccessibility="no" />
+      <AppText variant="label" style={{ color, fontSize: 13, lineHeight: 18 }}>
         {pointStatusLabel[status]}
       </AppText>
     </View>
