@@ -89,3 +89,9 @@ Completed: #68 (arayüz yenileme: koyu tema, arama, favoriler, harita kontroller
 Blocked: yönetici kullanıcısının canlı `admins` kaydı doğrulanmadı (uygulamadan giriş yapılarak bakılacak); #42 cihaz testi; gerçek saha verisi (#23, #24) son haftaya kaldı
 Next: keepalive neden pause'u engellemedi (#66 günlük yazmaya rağmen 7 Aralık'ta pause) — incele; #42 cihaz testleri yeni build'le; `app/tsconfig.json`'daki `expo-env.d.ts` silinmesi commit edilmedi (Expo yeniden ekliyor, büyük ihtimalle geri alınmalı)
 Decisions made: stacked PR'da üstteki PR'ın açıklamasına `Closes`, alttakine `Refs`; Supabase yeni public fonksiyonlarda `anon`'a varsayılan execute verir — admin RPC'lerinde `revoke ... from public, anon` şart; işlenmiş bildirim `not_pending` hatasıyla panelden kaldırılır; yerel `supabase` CLI yok, `pnpm dlx supabase@2.122.0` (CI ile aynı sürüm), elektrik kesintisi sonrası yerel DB için `db reset --local`
+
+## Handoff — 2026-12-14 (2)
+Completed: PR #73 — yönetici panelinden nokta ekleme/düzenleme/silme (`admin_save_point`/`admin_delete_point` RPC, `v_points`'e `ramp_length_cm`/`ramp_rise_cm`/`ramp_handrail_sides`, `admin/nokta` formu); merge edildi, migration canlıda. pgTAP 74/74, jest 242/242. `sadikbilalsan@gmail.com` canlıda `admins` tablosunda (giriş yapılabilir)
+Blocked: #42 cihaz testi (son preview APK #73'ten önceki koddan; telefon adb'de görünmüyordu)
+Next: #73'ü içeren yeni preview build; nokta formuna fotoğraf yükleme; yeni noktanın yol ağına bağlanması (şu an 50 m içindeki en yakın düğüm); nokta değişince bina puanının yeniden hesaplanması
+Decisions made: nokta yazma işlemleri doğrudan tablo update'i yerine RPC ile (doğrulama + rampa dışı türde ölçümleri temizleme sunucuda); canlı DB'ye SQL `pnpm dlx supabase@2.122.0 db query --linked` ile
