@@ -5,7 +5,9 @@ import { Link } from "expo-router";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { AccessibilityInfo, Animated, ScrollView, View } from "react-native";
 
-import { formatNumber } from "@/lib/format";
+import { useLocation } from "@/hooks/useLocation";
+import { formatDistance, formatNumber } from "@/lib/format";
+import { distanceMeters } from "@/lib/geo";
 import { pointTypeIcon } from "@/lib/icons";
 import { photoUrl } from "@/lib/photos";
 import { facilitySummary, pointSubtitle } from "@/lib/points";
@@ -16,7 +18,6 @@ import { minTouchSize } from "@/theme/tokens";
 import { AppButton } from "./AppButton";
 import { AppPressable } from "./AppPressable";
 import { AppText } from "./AppText";
-import { DirectionsButton } from "./DirectionsButton";
 import { FavoriteButton } from "./FavoriteButton";
 import { BuildingRouteLink, RouteLink } from "./RouteLink";
 import { ScoreBadge } from "./ScoreBadge";
@@ -163,40 +164,54 @@ export function SelectionCard({ target, onClose, announcement, children }: Props
 }
 
 function BuildingSummary({ building }: { building: Building }) {
-  const { spacing } = useTheme();
+  const { colors, spacing, radius } = useTheme();
   const points = useDataStore((s) => s.points);
+  const { last } = useLocation();
+  const distanceM = useMemo(
+    () => (last ? distanceMeters(last.position, { latitude: building.lat, longitude: building.lng }) : null),
+    [last, building.lat, building.lng],
+  );
   const facilities = useMemo(
     () => facilitySummary(points.filter((p) => p.building_id === building.id)),
     [points, building.id],
   );
   return (
     <>
-      <ScoreBadge score={building.score} />
+      <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.xs, flexWrap: "wrap" }}>
+        <ScoreBadge score={building.score} />
+        {distanceM !== null && (
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 4,
+              paddingHorizontal: spacing.sm,
+              paddingVertical: 4,
+              borderRadius: radius.pill,
+              backgroundColor: colors.primarySoft,
+            }}
+          >
+            <Ionicons name="walk-outline" size={14} color={colors.primary} importantForAccessibility="no" />
+            <AppText variant="caption" style={{ color: colors.primary, fontWeight: "700" }}>
+              {formatDistance(distanceM, true)}
+            </AppText>
+          </View>
+        )}
+      </View>
       {building.summary !== "" && <AppText numberOfLines={3}>{building.summary}</AppText>}
       <AppText variant="caption" muted>
         {facilities || "Bu binada kayıtlı erişilebilirlik noktası yok."}
       </AppText>
-      <View style={{ gap: spacing.xs + 2, paddingTop: 2 }}>
-        <BuildingRouteLink building={building} />
-        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing.xs + 2 }}>
-          <Link href={{ pathname: "/bina/[slug]", params: { slug: building.slug } }} asChild>
-            <AppButton
-              label="Bina özeti"
-              variant="tonal"
-              size="sm"
-              icon="business-outline"
-              style={{ flexGrow: 1, flexBasis: 130 }}
-            />
-          </Link>
-          <DirectionsButton
-            lat={building.lat}
-            lng={building.lng}
-            label="Google Haritalar"
-            variant="secondary"
-            size="sm"
-            style={{ flexGrow: 1, flexBasis: 140 }}
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing.xs + 2, paddingTop: 4 }}>
+        <BuildingRouteLink building={building} style={{ flexGrow: 1, flexBasis: 150 }} />
+        <Link href={{ pathname: "/bina/[slug]", params: { slug: building.slug } }} asChild>
+          <AppButton
+            label="Bina özeti"
+            variant="tonal"
+            icon="business-outline"
+            style={{ flexGrow: 1, flexBasis: 130 }}
           />
-        </View>
+        </Link>
       </View>
     </>
   );
@@ -205,6 +220,11 @@ function BuildingSummary({ building }: { building: Building }) {
 function PointSummary({ point }: { point: Point }) {
   const { colors, spacing, radius } = useTheme();
   const buildingName = useDataStore((s) => s.buildings.find((b) => b.id === point.building_id)?.name);
+  const { last } = useLocation();
+  const distanceM = useMemo(
+    () => (last ? distanceMeters(last.position, { latitude: point.lat, longitude: point.lng }) : null),
+    [last, point.lat, point.lng],
+  );
   return (
     <>
       <View style={{ flexDirection: "row", alignItems: "flex-start", gap: spacing.sm }}>
@@ -227,6 +247,24 @@ function PointSummary({ point }: { point: Point }) {
           </AppText>
           <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.xs, flexWrap: "wrap" }}>
             <StatusBadge status={point.status} />
+            {distanceM !== null && (
+              <View
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                  gap: 4,
+                  paddingHorizontal: spacing.sm,
+                  paddingVertical: 4,
+                  borderRadius: radius.pill,
+                  backgroundColor: colors.primarySoft,
+                }}
+              >
+                <Ionicons name="walk-outline" size={14} color={colors.primary} importantForAccessibility="no" />
+                <AppText variant="caption" style={{ color: colors.primary, fontWeight: "700" }}>
+                  {formatDistance(distanceM, true)}
+                </AppText>
+              </View>
+            )}
             {point.type === "ramp" && point.ramp_slope_pct !== null && (
               <View
                 style={{
@@ -257,27 +295,16 @@ function PointSummary({ point }: { point: Point }) {
           {point.verbal_directions}
         </AppText>
       )}
-      <View style={{ gap: spacing.xs + 2, paddingTop: 2 }}>
-        <RouteLink point={point} />
-        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing.xs + 2 }}>
-          <Link href={{ pathname: "/nokta/[id]", params: { id: point.id } }} asChild>
-            <AppButton
-              label="Detayı aç"
-              variant="tonal"
-              size="sm"
-              icon="information-circle-outline"
-              style={{ flexGrow: 1, flexBasis: 130 }}
-            />
-          </Link>
-          <DirectionsButton
-            lat={point.lat}
-            lng={point.lng}
-            label="Google Haritalar"
-            variant="secondary"
-            size="sm"
-            style={{ flexGrow: 1, flexBasis: 140 }}
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing.xs + 2, paddingTop: 4 }}>
+        <RouteLink point={point} style={{ flexGrow: 1, flexBasis: 150 }} />
+        <Link href={{ pathname: "/nokta/[id]", params: { id: point.id } }} asChild>
+          <AppButton
+            label="Detayı aç"
+            variant="tonal"
+            icon="information-circle-outline"
+            style={{ flexGrow: 1, flexBasis: 130 }}
           />
-        </View>
+        </Link>
       </View>
     </>
   );

@@ -11,6 +11,7 @@ import { FilterBar, resultMessage } from "@/components/FilterBar";
 import { MapControls } from "@/components/MapControls";
 import { MapLegendModal } from "@/components/MapLegendModal";
 import { NearestPanel, nearestProblemMessage, type NearestState } from "@/components/NearestPanel";
+import { OnboardingModal } from "@/components/OnboardingModal";
 import { SearchBar } from "@/components/SearchBar";
 import { SelectionCard, type SelectionTarget } from "@/components/SelectionCard";
 import { SyncStatus } from "@/components/SyncStatus";
@@ -24,6 +25,7 @@ import { pointSubtitle } from "@/lib/points";
 import type { Building, Point, PointType } from "@/lib/schemas";
 import { quickSearch, type QuickSearchItem } from "@/lib/search";
 import { useDataStore } from "@/store/data";
+import { useFavoritesStore } from "@/store/favorites";
 import { isFilterActive, useFilteredPoints, useFilterStore } from "@/store/filters";
 import { useMapFocusStore } from "@/store/mapFocus";
 import { useSettingsStore } from "@/store/settings";
@@ -61,6 +63,12 @@ export default function MapScreen() {
   const status = useDataStore((s) => s.status);
   const showPaths = useSettingsStore((s) => s.showPaths);
   const setShowPaths = useSettingsStore((s) => s.setShowPaths);
+  const mapType = useSettingsStore((s) => s.mapType);
+  const setMapType = useSettingsStore((s) => s.setMapType);
+  const recentSearches = useSettingsStore((s) => s.recentSearches);
+  const addRecentSearch = useSettingsStore((s) => s.addRecentSearch);
+  const clearRecentSearches = useSettingsStore((s) => s.clearRecentSearches);
+  const favBuildingIds = useFavoritesStore((s) => s.buildingIds);
   const selection = useMapFocusStore((s) => s.selection);
   const setSelection = useMapFocusStore((s) => s.setSelection);
   const focusNonce = useMapFocusStore((s) => s.focusNonce);
@@ -125,7 +133,24 @@ export default function MapScreen() {
     () => (query.trim().length > 0 ? quickSearch(buildings, allPoints, query, 5) : []),
     [buildings, allPoints, query],
   );
+  const quickBuildings = useMemo(() => {
+    const popularSlugs = [
+      "teknoloji-fakultesi",
+      "teknoloji-fakultesi-b-blok",
+      "merkezi-kutuphane",
+      "yemekhane",
+      "tip-fakultesi-hastanesi",
+    ];
+    const favs = buildings.filter((b) => favBuildingIds.includes(b.id)).slice(0, 3);
+    const favSet = new Set(favs.map((b) => b.id));
+    const popular = popularSlugs
+      .map((slug) => buildings.find((b) => b.slug === slug))
+      .filter((b): b is Building => b !== undefined && !favSet.has(b.id))
+      .slice(0, Math.max(0, 5 - favs.length));
+    return [...favs, ...popular];
+  }, [buildings, favBuildingIds]);
   const showSuggestions = searchFocused && query.trim().length > 0;
+  const showQuickAccess = searchFocused && query.trim().length === 0 && (quickBuildings.length > 0 || recentSearches.length > 0);
 
   async function search(type: PointType) {
     setLastType(type);
@@ -177,9 +202,11 @@ export default function MapScreen() {
     setNearest(null);
     setPanelCollapsed(false);
     if (item.kind === "building") {
+      addRecentSearch(item.building.name);
       setSelection({ kind: "building", id: item.building.id });
       mapRef.current?.focus(toLatLng(item.building));
     } else {
+      addRecentSearch(item.point.name);
       setSelection({ kind: "point", id: item.point.id });
       mapRef.current?.focus(toLatLng(item.point));
     }
@@ -231,6 +258,7 @@ export default function MapScreen() {
         pathNodes={pathNodes}
         pathEdges={pathEdges}
         showPaths={showPaths}
+        mapType={mapType}
         selection={selection}
         onSelect={handleMapSelect}
         showsUserLocation={permission === "granted"}
@@ -330,6 +358,103 @@ export default function MapScreen() {
           </View>
         )}
 
+        {/* Arama kutusuna dokununca henüz yazmadan favori, son arama ve popüler bina kısayolları */}
+        {showQuickAccess && (
+          <View
+            style={{
+              marginHorizontal: spacing.md,
+              padding: spacing.md,
+              gap: spacing.sm,
+              borderRadius: radius.lg,
+              borderWidth: highContrast ? 2 : 1,
+              borderColor: highContrast ? colors.border : colors.divider,
+              backgroundColor: colors.background,
+              ...shadows.lg,
+            }}
+          >
+            {recentSearches.length > 0 && (
+              <View style={{ gap: spacing.xs }}>
+                <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+                  <AppText variant="caption" muted style={{ fontWeight: "700" }}>
+                    Son aramalar
+                  </AppText>
+                  <AppPressable onPress={clearRecentSearches} accessibilityRole="button" accessibilityLabel="Son aramaları temizle">
+                    <AppText variant="caption" style={{ color: colors.primary, fontWeight: "600" }}>
+                      Temizle
+                    </AppText>
+                  </AppPressable>
+                </View>
+                <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing.xs }}>
+                  {recentSearches.map((term) => (
+                    <AppPressable
+                      key={term}
+                      onPress={() => setQuery(term)}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Son arama: ${term}`}
+                      style={({ pressed }) => ({
+                        flexDirection: "row",
+                        alignItems: "center",
+                        gap: 4,
+                        paddingHorizontal: 10,
+                        paddingVertical: 6,
+                        borderRadius: radius.pill,
+                        backgroundColor: colors.surface,
+                        opacity: pressed ? 0.75 : 1,
+                      })}
+                    >
+                      <Ionicons name="time-outline" size={14} color={colors.textMuted} importantForAccessibility="no" />
+                      <AppText variant="caption" style={{ fontWeight: "600" }}>
+                        {term}
+                      </AppText>
+                    </AppPressable>
+                  ))}
+                </View>
+              </View>
+            )}
+
+            {quickBuildings.length > 0 && (
+              <View style={{ gap: spacing.xs }}>
+                <AppText variant="caption" muted style={{ fontWeight: "700" }}>
+                  {favBuildingIds.length > 0 ? "Favoriler ve hızlı erişim" : "Hızlı erişim"}
+                </AppText>
+                <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing.xs }}>
+                  {quickBuildings.map((b) => {
+                    const isFav = favBuildingIds.includes(b.id);
+                    return (
+                      <AppPressable
+                        key={b.id}
+                        onPress={() => pickSuggestion({ kind: "building", building: b })}
+                        accessibilityRole="button"
+                        accessibilityLabel={`Hızlı erişim: ${b.name}`}
+                        style={({ pressed }) => ({
+                          flexDirection: "row",
+                          alignItems: "center",
+                          gap: 5,
+                          paddingHorizontal: 12,
+                          paddingVertical: 7,
+                          borderRadius: radius.pill,
+                          backgroundColor: isFav ? colors.primarySoft : colors.surface,
+                          opacity: pressed ? 0.75 : 1,
+                        })}
+                      >
+                        <Ionicons
+                          name={isFav ? "star" : "business-outline"}
+                          size={14}
+                          color={colors.primary}
+                          importantForAccessibility="no"
+                        />
+                        <AppText variant="caption" style={{ color: isFav ? colors.primary : colors.text, fontWeight: "600" }}>
+                          {b.name}
+                        </AppText>
+                      </AppPressable>
+                    );
+                  })}
+                </View>
+              </View>
+            )}
+          </View>
+        )}
+
         {/* Arama kutusu aktifken eşleşen bina ve noktaları tek dokunuşla odaklamak için açılır liste */}
         {showSuggestions && (
           <View
@@ -423,8 +548,16 @@ export default function MapScreen() {
             locating={locating}
             showPaths={showPaths}
             hasPaths={pathEdges.length > 0}
+            isSatellite={mapType === "hybrid"}
             onCenterUser={() => void centerOnUser()}
             onFitCampus={() => mapRef.current?.resetCampus()}
+            onToggleSatellite={() => {
+              const next = mapType === "hybrid" ? "standard" : "hybrid";
+              setMapType(next);
+              AccessibilityInfo.announceForAccessibility(
+                next === "hybrid" ? "Uydu harita görünümüne geçildi" : "Standart harita görünümüne geçildi",
+              );
+            }}
             onTogglePaths={() => {
               const next = !showPaths;
               setShowPaths(next);
@@ -535,6 +668,7 @@ export default function MapScreen() {
       )}
 
       <MapLegendModal visible={legendOpen} onClose={() => setLegendOpen(false)} />
+      <OnboardingModal />
     </View>
   );
 }

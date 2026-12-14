@@ -6,9 +6,9 @@ import MapView, { Marker, Polyline, PROVIDER_GOOGLE, type LatLng, type Region } 
 
 import { CAMPUS_MIN_ZOOM, CAMPUS_REGION, mapBounds, toLatLng, type MapSelection } from "@/lib/campus";
 import { accessScoreIcon, pointTypeIcon } from "@/lib/icons";
-import { accessScoreLabel, pointStatusLabel, pointTypeLabel } from "@/lib/labels";
+import { accessScoreLabel } from "@/lib/labels";
 import { darkMapStyle, highContrastMapStyle, lightMapStyle } from "@/lib/mapStyle";
-import { floorLabel, pointA11yLabel } from "@/lib/points";
+import { pointA11yLabel } from "@/lib/points";
 import type { Building, PathEdge, PathNode, Point } from "@/lib/schemas";
 import { useTheme } from "@/theme/ThemeProvider";
 import { AppText } from "./AppText";
@@ -26,6 +26,7 @@ type Props = {
   pathNodes?: PathNode[];
   pathEdges?: PathEdge[];
   showPaths?: boolean;
+  mapType?: "standard" | "hybrid";
   selection: MapSelection | null;
   onSelect: (selection: MapSelection | null) => void;
   showsUserLocation?: boolean;
@@ -42,8 +43,9 @@ const scoreGlyph = {
 } as const;
 
 const EDGE_PADDING = { top: 48, right: 64, bottom: 48, left: 48 };
-const COINCIDE_DEG = 0.00009;
-const OFFSET_RADIUS_DEG = 0.00013;
+// Yalnızca tam aynı noktada çakışan (< 2 m) işaretçileri hafifçe ayır; gerçek bina içi/dışı konumları bozma
+const COINCIDE_DEG = 0.000018;
+const OFFSET_RADIUS_DEG = 0.000028;
 const LABEL_ZOOM_DELTA = 0.009;
 
 // Aynı koordinatta bina ve nokta işaretçisi üst üste binmesin diye çakışan noktaları küçük bir çemberde ayırır
@@ -70,6 +72,57 @@ function computePointDisplayCoords(buildings: Building[], points: Point[]): Map<
   return result;
 }
 
+// Android Fabric'te özel Marker görünümü yerleşmeden tracksViewChanges kapatılırsa veya View katlanırsa
+// varsayılan kırmızı Google Maps pini çizilir; collapsable={false} + onLayout sonrası sabitleme bunu engeller
+function StableMarker({
+  coordinate,
+  anchor,
+  zIndex,
+  onPress,
+  accessibilityLabel,
+  visualKey,
+  children,
+}: {
+  coordinate: LatLng;
+  anchor: { x: number; y: number };
+  zIndex: number;
+  onPress: () => void;
+  accessibilityLabel: string;
+  visualKey: string;
+  children: ReactNode;
+}) {
+  const [settledKey, setSettledKey] = useState<string | null>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const scheduleSettle = (key: string) => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => setSettledKey(key), 600);
+  };
+
+  useEffect(() => {
+    scheduleSettle(visualKey);
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, [visualKey]);
+
+  return (
+    <Marker
+      coordinate={coordinate}
+      anchor={anchor}
+      zIndex={zIndex}
+      onPress={onPress}
+      stopPropagation
+      tracksViewChanges={settledKey !== visualKey}
+      accessibilityLabel={accessibilityLabel}
+    >
+      <View collapsable={false} onLayout={() => scheduleSettle(visualKey)} style={styles.hitPad}>
+        {children}
+      </View>
+    </Marker>
+  );
+}
+
 // #RRGGBB rengine saydamlık ekler; başka biçimde renk olduğu gibi döner
 function withAlpha(color: string, alpha: string): string {
   return /^#[0-9a-f]{6}$/i.test(color) ? `${color}${alpha}` : color;
@@ -82,6 +135,7 @@ export function CampusMap({
   pathNodes = [],
   pathEdges = [],
   showPaths = false,
+  mapType = "standard",
   selection,
   onSelect,
   showsUserLocation,
@@ -124,18 +178,6 @@ export function CampusMap({
     mapRef.current?.setMapBoundaries(bounds.northEast, bounds.southWest);
   }, [ready, bounds]);
 
-  // Özel işaret görünümleri her karede yeniden çizilmesin: değişiklikten sonra kısa süre izlenir
-  const version = useMemo(
-    () => ({ buildings, points, selection, theme, zoomedIn }),
-    [buildings, points, selection, theme, zoomedIn],
-  );
-  const [settled, setSettled] = useState<typeof version | null>(null);
-  useEffect(() => {
-    const timer = setTimeout(() => setSettled(version), 1000);
-    return () => clearTimeout(timer);
-  }, [version]);
-  const tracksViewChanges = settled !== version;
-
   const buildingNames = useMemo(() => new Map(buildings.map((b) => [b.id, b.name])), [buildings]);
   const activeBuildingIds = useMemo(
     () => new Set(points.map((p) => p.building_id).filter((id): id is string => Boolean(id))),
@@ -166,10 +208,19 @@ export function CampusMap({
       ref={mapRef}
       style={StyleSheet.absoluteFill}
       provider={Platform.OS === "android" ? PROVIDER_GOOGLE : undefined}
+      mapType={mapType}
       initialRegion={CAMPUS_REGION}
       minZoomLevel={CAMPUS_MIN_ZOOM}
       userInterfaceStyle={theme.isDark ? "dark" : "light"}
-      customMapStyle={theme.highContrast ? highContrastMapStyle : theme.isDark ? darkMapStyle : lightMapStyle}
+      customMapStyle={
+        mapType === "hybrid"
+          ? undefined
+          : theme.highContrast
+            ? highContrastMapStyle
+            : theme.isDark
+              ? darkMapStyle
+              : lightMapStyle
+      }
       onMapReady={() => setReady(true)}
       onRegionChangeComplete={handleRegionChangeComplete}
       onPress={() => onSelect(null)}
@@ -190,7 +241,7 @@ export function CampusMap({
         />
       ))}
 
-      {/* Android'de TalkBack işareti title/description ile okur; accessibilityLabel orada yalnızca test etiketi (iOS'ta okunur) */}
+      {/* Özel işaretçiler: seçilince yerel balon yerine alt çekmece (SelectionCard) açılır */}
       {buildings.map((building) => {
         const selected = selection?.kind === "building" && selection.id === building.id;
         const measured = building.score !== "unknown" || activeBuildingIds.has(building.id);
@@ -198,82 +249,76 @@ export function CampusMap({
         const scoreColor = colors.score[building.score];
         const showNamePill = (zoomedIn && measured) || selected;
         return (
-          <Marker
+          <StableMarker
             key={`b-${building.id}`}
             coordinate={toLatLng(building)}
             anchor={{ x: 0.5, y: showNamePill ? 0.36 : 0.5 }}
             zIndex={selected ? 20 : measured ? 4 : 1}
             onPress={() => onSelect({ kind: "building", id: building.id })}
-            stopPropagation
-            tracksViewChanges={tracksViewChanges}
-            title={`Bina: ${building.name}`}
-            description={accessScoreLabel[building.score]}
             accessibilityLabel={`Bina: ${building.name}, ${accessScoreLabel[building.score]}`}
+            visualKey={`${selected}-${zoomedIn}-${measured}-${building.score}-${theme.isDark}-${theme.highContrast}`}
           >
-            {/* Dış boşluk köşe simgesinin Android Marker bitmap sınırında kesilmesini önler */}
-            <View style={styles.hitPad}>
-              {measured && !zoomedIn && !selected ? (
-                // Kampüs görünümü: puan renginde küçük daire, içinde puan simgesi (renk tek başına bilgi taşımaz)
-                <View
-                  style={[
-                    styles.buildingDot,
-                    { backgroundColor: scoreColor, borderColor: colors.background },
-                  ]}
+            {measured && !zoomedIn && !selected ? (
+              // Kampüs görünümü: puan renginde küçük daire, içinde puan simgesi (renk tek başına bilgi taşımaz)
+              <View
+                style={[
+                  styles.buildingDot,
+                  { backgroundColor: scoreColor, borderColor: colors.background },
+                ]}
+              >
+                <Ionicons name={scoreGlyph[building.score]} size={14} color={colors.background} />
+              </View>
+            ) : prominent ? (
+              <View
+                style={[
+                  styles.buildingProminent,
+                  {
+                    backgroundColor: selected ? colors.primarySoft : colors.background,
+                    borderColor: selected ? colors.primary : scoreColor,
+                    borderWidth: selected ? 3.5 : 2.5,
+                  },
+                ]}
+              >
+                <Ionicons name={accessScoreIcon[building.score]} size={24} color={scoreColor} />
+              </View>
+            ) : (
+              <View
+                style={[
+                  styles.buildingCompact,
+                  {
+                    backgroundColor: colors.surface,
+                    borderColor: colors.border,
+                  },
+                ]}
+              >
+                <MaterialCommunityIcons name="office-building-outline" size={14} color={colors.textMuted} />
+              </View>
+            )}
+            {showNamePill && (
+              <View
+                importantForAccessibility="no"
+                style={[
+                  styles.namePill,
+                  {
+                    backgroundColor: colors.background,
+                    borderColor: selected ? colors.primary : colors.border,
+                  },
+                ]}
+              >
+                <AppText
+                  numberOfLines={1}
+                  style={{
+                    fontSize: 11,
+                    lineHeight: 14,
+                    fontWeight: "600",
+                    color: colors.text,
+                  }}
                 >
-                  <Ionicons name={scoreGlyph[building.score]} size={14} color={colors.background} />
-                </View>
-              ) : prominent ? (
-                <View
-                  style={[
-                    styles.buildingProminent,
-                    {
-                      backgroundColor: selected ? colors.primarySoft : colors.background,
-                      borderColor: selected ? colors.primary : scoreColor,
-                      borderWidth: selected ? 3.5 : 2.5,
-                    },
-                  ]}
-                >
-                  <Ionicons name={accessScoreIcon[building.score]} size={24} color={scoreColor} />
-                </View>
-              ) : (
-                <View
-                  style={[
-                    styles.buildingCompact,
-                    {
-                      backgroundColor: colors.surface,
-                      borderColor: colors.border,
-                    },
-                  ]}
-                >
-                  <MaterialCommunityIcons name="office-building-outline" size={14} color={colors.textMuted} />
-                </View>
-              )}
-              {showNamePill && (
-                <View
-                  importantForAccessibility="no"
-                  style={[
-                    styles.namePill,
-                    {
-                      backgroundColor: colors.background,
-                      borderColor: selected ? colors.primary : colors.border,
-                    },
-                  ]}
-                >
-                  <AppText
-                    numberOfLines={1}
-                    style={{
-                      fontSize: 11,
-                      lineHeight: 14,
-                      fontWeight: "600",
-                      color: colors.text,
-                    }}
-                  >
-                    {building.name}
-                  </AppText>
-                </View>
-              )}
-            </View>
-          </Marker>
+                  {building.name}
+                </AppText>
+              </View>
+            )}
+          </StableMarker>
         );
       })}
       {points.map((point) => {
@@ -283,45 +328,38 @@ export function CampusMap({
         const buildingName = point.building_id ? buildingNames.get(point.building_id) : undefined;
         const statusColor = colors.status[point.status];
         return (
-          <Marker
+          <StableMarker
             key={`p-${point.id}`}
             coordinate={pointCoords.get(point.id) ?? toLatLng(point)}
             anchor={{ x: 0.5, y: 0.5 }}
             zIndex={selected ? 25 : 10}
             onPress={() => onSelect({ kind: "point", id: point.id })}
-            stopPropagation
-            tracksViewChanges={tracksViewChanges}
-            title={`${pointTypeLabel[point.type]}: ${point.name}`}
-            description={[buildingName, floorLabel(point.floor), pointStatusLabel[point.status]]
-              .filter(Boolean)
-              .join(", ")}
             accessibilityLabel={pointA11yLabel(point, buildingName)}
+            visualKey={`${selected}-${point.status}-${point.type}-${theme.isDark}-${theme.highContrast}`}
           >
-            <View style={styles.hitPad}>
-              <View
-                style={[
-                  styles.pointPin,
-                  {
-                    backgroundColor: selected ? colors.primary : colors.background,
-                    borderColor: selected ? colors.background : statusColor,
-                    borderWidth: selected ? 3 : 2.5,
-                  },
-                ]}
-              >
-                <MaterialCommunityIcons
-                  name={pointTypeIcon[point.type]}
-                  size={18}
-                  color={selected ? colors.onPrimary : colors.text}
-                />
-                {/* Arıza yalnızca kenarlık rengiyle değil ek simgeyle de belli olur */}
-                {point.status === "broken" && (
-                  <View style={[styles.cornerWrap, { backgroundColor: colors.background }]}>
-                    <Ionicons name="close-circle" size={15} color={colors.status.broken} />
-                  </View>
-                )}
-              </View>
+            <View
+              style={[
+                styles.pointPin,
+                {
+                  backgroundColor: selected ? colors.primary : colors.background,
+                  borderColor: selected ? colors.background : statusColor,
+                  borderWidth: selected ? 3 : 2.5,
+                },
+              ]}
+            >
+              <MaterialCommunityIcons
+                name={pointTypeIcon[point.type]}
+                size={18}
+                color={selected ? colors.onPrimary : colors.text}
+              />
+              {/* Arıza yalnızca kenarlık rengiyle değil ek simgeyle de belli olur */}
+              {point.status === "broken" && (
+                <View style={[styles.cornerWrap, { backgroundColor: colors.background }]}>
+                  <Ionicons name="close-circle" size={15} color={colors.status.broken} />
+                </View>
+              )}
             </View>
-          </Marker>
+          </StableMarker>
         );
       })}
       {children}

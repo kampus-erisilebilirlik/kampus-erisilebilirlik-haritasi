@@ -50,7 +50,7 @@ describe("planRoute", () => {
 
   it("en yakın düğüm 150 m'den uzaksa yol ağının dışında sayar", () => {
     expect(planRoute(nodes, edges, target, here(-200))).toMatchObject({ kind: "far" });
-    expect(FAR_MESSAGE).toContain("Google Haritalar");
+    expect(FAR_MESSAGE).toContain("başlangıç binası");
   });
 
   it("konum yoksa seçilen binanın giriş düğümünden başlar", () => {

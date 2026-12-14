@@ -1,12 +1,16 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
+import * as Location from "expo-location";
 import { Stack } from "expo-router";
-import { useEffect, useMemo, useState } from "react";
-import { AccessibilityInfo, ScrollView, View, useWindowDimensions } from "react-native";
+import * as Speech from "expo-speech";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AccessibilityInfo, ScrollView, Vibration, View, useWindowDimensions } from "react-native";
+import type { LatLng } from "react-native-maps";
 
 import { useLocation } from "@/hooks/useLocation";
 import { formatDistance } from "@/lib/format";
 import { pointTypeIcon } from "@/lib/icons";
+import { evaluateProgress, interpolateAlongRoute, type NavigationProgress } from "@/lib/routing/navigation";
 import {
   FAR_MESSAGE,
   NO_BUILDING_ROUTE_MESSAGE,
@@ -20,13 +24,13 @@ import {
 import type { Building, Point } from "@/lib/schemas";
 import { matchesBuilding } from "@/lib/search";
 import { useDataStore } from "@/store/data";
+import { useSettingsStore } from "@/store/settings";
 import { useTheme } from "@/theme/ThemeProvider";
 import { minTouchSize } from "@/theme/tokens";
 import { AppButton } from "./AppButton";
 import { AppPressable } from "./AppPressable";
 import { AppText } from "./AppText";
-import { DirectionsButton } from "./DirectionsButton";
-import { RouteMap } from "./RouteMap";
+import { RouteMap, type RouteMapHandle } from "./RouteMap";
 import { ScoreBadge } from "./ScoreBadge";
 import { SearchBar } from "./SearchBar";
 import { SurfaceCard, useSafeBottomPadding } from "./SurfaceCard";
@@ -35,23 +39,93 @@ import { SyncStatus } from "./SyncStatus";
 const DENIED_TEXT = "Konum izni verilmedi. Başlangıç için bulunduğunuz binayı seçin.";
 const UNAVAILABLE_TEXT = "Konumunuz alınamadı. Başlangıç için bulunduğunuz binayı seçin ya da tekrar deneyin.";
 const NO_START_TEXT = "Bu binanın girişi yol ağında kayıtlı değil. Başka bir bina seçin.";
+const REROUTE_COOLDOWN_MS = 8000;
+const SIM_SPEED_MPS = 4; // Simülasyonda hızlı ve akıcı önizleme (saniyede ~4 m)
 
 export type RouteScreenTarget = { kind: "point"; point: Point } | { kind: "building"; building: Building };
 
-// Nokta veya bina hedefli ortak basamaksız rota görünümü (#25)
+type TrackingMode = null | "gps" | "sim";
+
+// Nokta veya bina hedefli ortak basamaksız rota görünümü ve uygulama içi canlı takip (#25)
 export function RouteView({ target }: { target: RouteScreenTarget }) {
   const { colors, spacing, radius } = useTheme();
   const bottomPad = useSafeBottomPadding(spacing.xl);
   const buildings = useDataStore((s) => s.buildings);
   const nodes = useDataStore((s) => s.pathNodes);
   const edges = useDataStore((s) => s.pathEdges);
-  const { locating, checkPermission, locate } = useLocation();
+  const voiceGuidance = useSettingsStore((s) => s.voiceGuidance);
+  const setVoiceGuidance = useSettingsStore((s) => s.setVoiceGuidance);
+  const { locating, checkPermission, locate, watch } = useLocation();
 
   const [start, setStart] = useState<RouteStart | null>(null);
   const [choosing, setChoosing] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
 
+  // Canlı rota takibi durumu
+  const [trackingMode, setTrackingMode] = useState<TrackingMode>(null);
+  const [livePosition, setLivePosition] = useState<LatLng | null>(null);
+  const [headingDeg, setHeadingDeg] = useState<number | null>(null);
+  const [followUser, setFollowUser] = useState(true);
+  const [stepsExpanded, setStepsExpanded] = useState(false);
+  const [simPaused, setSimPaused] = useState(false);
+
+  const simDistanceRef = useRef(0);
+  const stopWatchRef = useRef<(() => void) | null>(null);
+  const stopHeadingRef = useRef<(() => void) | null>(null);
+  const lastRerouteAtRef = useRef(0);
+  const lastAnnouncedStepRef = useRef<number | null>(null);
+  const arrivedAnnouncedRef = useRef(false);
+  const activeRouteRef = useRef<Extract<RouteResult, { kind: "found" }> | null>(null);
+
+  const speak = useCallback(
+    (text: string) => {
+      if (!voiceGuidance) return;
+      try {
+        Speech.stop();
+        Speech.speak(text, { language: "tr-TR", rate: 0.98 });
+      } catch {
+        // Ses motoru desteklenmeyen ortamda sessizce geç
+      }
+    },
+    [voiceGuidance],
+  );
+
   const noRouteMessage = target.kind === "building" ? NO_BUILDING_ROUTE_MESSAGE : NO_ROUTE_MESSAGE;
+
+  const stopTracking = useCallback(() => {
+    stopWatchRef.current?.();
+    stopWatchRef.current = null;
+    stopHeadingRef.current?.();
+    stopHeadingRef.current = null;
+    try {
+      Speech.stop();
+    } catch {
+      // yoksay
+    }
+    setTrackingMode(null);
+    setLivePosition(null);
+    setHeadingDeg(null);
+    setFollowUser(true);
+    setStepsExpanded(false);
+    setSimPaused(false);
+    simDistanceRef.current = 0;
+    lastAnnouncedStepRef.current = null;
+    arrivedAnnouncedRef.current = false;
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      stopWatchRef.current?.();
+      stopWatchRef.current = null;
+      stopHeadingRef.current?.();
+      stopHeadingRef.current = null;
+      try {
+        Speech.stop();
+      } catch {
+        // yoksay
+      }
+    };
+  }, []);
 
   const startFromLocation = async () => {
     setNotice(null);
@@ -95,15 +169,178 @@ export function RouteView({ target }: { target: RouteScreenTarget }) {
   }, [buildings, nodes]);
 
   useEffect(() => {
-    if (!result) return;
+    if (!result || trackingMode) return;
     AccessibilityInfo.announceForAccessibility(resultAnnouncement(result, noRouteMessage));
-  }, [result, noRouteMessage]);
+  }, [result, noRouteMessage, trackingMode]);
+
+  const foundRoute = result?.kind === "found" ? result : null;
+  useEffect(() => {
+    activeRouteRef.current = foundRoute;
+  }, [foundRoute]);
+
+  const progress = useMemo<NavigationProgress | null>(() => {
+    if (!foundRoute || !trackingMode) return null;
+    const pos = livePosition ?? foundRoute.coordinates[0];
+    if (!pos) return null;
+    return evaluateProgress(foundRoute.coordinates, foundRoute.steps, foundRoute.distanceM, pos);
+  }, [foundRoute, trackingMode, livePosition]);
+
+  // Adım geçişleri ve varış ekran okuyucuya + sesli yönlendirmeye + titreşime aktarılır
+  useEffect(() => {
+    if (!trackingMode || !progress || !foundRoute) return;
+    if (progress.arrived && !arrivedAnnouncedRef.current) {
+      arrivedAnnouncedRef.current = true;
+      const msg = `Hedefe ulaştınız: ${target.kind === "building" ? target.building.name : target.point.name}.`;
+      AccessibilityInfo.announceForAccessibility("Hedefe ulaştınız.");
+      speak(msg);
+      Vibration.vibrate?.([0, 70, 60, 110]);
+      return;
+    }
+    if (!progress.arrived && progress.activeStepIndex !== lastAnnouncedStepRef.current) {
+      const firstStep = lastAnnouncedStepRef.current === null;
+      lastAnnouncedStepRef.current = progress.activeStepIndex;
+      const step = foundRoute.steps[progress.activeStepIndex];
+      if (step) {
+        const msg = `Adım ${progress.activeStepIndex + 1}: ${step.note.trim() || "Yol boyunca"}, ${formatDistance(progress.stepRemainingM)}`;
+        AccessibilityInfo.announceForAccessibility(msg);
+        speak(msg);
+        if (!firstStep) Vibration.vibrate?.(35);
+      }
+    }
+  }, [trackingMode, progress, foundRoute, speak, target]);
+
+  // Canlı GPS takibinde pusula yönünü dinle
+  useEffect(() => {
+    if (trackingMode !== "gps") return;
+    let active = true;
+    void (async () => {
+      try {
+        if (typeof Location.watchHeadingAsync !== "function") return;
+        const sub = await Location.watchHeadingAsync((h) => {
+          if (!active) return;
+          const deg = h.trueHeading >= 0 ? h.trueHeading : h.magHeading;
+          if (Number.isFinite(deg)) setHeadingDeg(deg);
+        });
+        if (!active) {
+          sub.remove();
+        } else {
+          stopHeadingRef.current = () => sub.remove();
+        }
+      } catch {
+        // Pusula sensörü olmayan cihazlarda rota yönü kullanılır
+      }
+    })();
+    return () => {
+      active = false;
+      stopHeadingRef.current?.();
+      stopHeadingRef.current = null;
+    };
+  }, [trackingMode]);
+
+  // İç mekan önizleme / simülasyon zamanlayıcısı
+  useEffect(() => {
+    if (trackingMode !== "sim" || simPaused || !foundRoute) return;
+    const timer = setInterval(() => {
+      const next = Math.min(foundRoute.distanceM, simDistanceRef.current + SIM_SPEED_MPS * 0.5);
+      simDistanceRef.current = next;
+      setLivePosition(interpolateAlongRoute(foundRoute.coordinates, next));
+    }, 500);
+    return () => clearInterval(timer);
+  }, [trackingMode, simPaused, foundRoute]);
+
+  const startLiveGpsTracking = async () => {
+    if (!foundRoute) return;
+    setNotice(null);
+    stopWatchRef.current?.();
+    const res = await watch((fix) => {
+      setLivePosition(fix.position);
+      const current = activeRouteRef.current;
+      if (!current) return;
+      const liveProg = evaluateProgress(current.coordinates, current.steps, current.distanceM, fix.position);
+      if (liveProg.offRoute) {
+        const now = Date.now();
+        if (now - lastRerouteAtRef.current >= REROUTE_COOLDOWN_MS) {
+          const candidate = planRoute(nodes, edges, target, { kind: "location", location: fix.position });
+          if (candidate.kind === "found") {
+            lastRerouteAtRef.current = now;
+            setStart({ kind: "location", location: fix.position });
+            AccessibilityInfo.announceForAccessibility("Rotadan çıkıldı, rota konumunuza göre yeniden hesaplandı.");
+            speak("Rotadan çıkıldı, rota konumunuza göre yeniden hesaplandı.");
+            Vibration.vibrate?.(60);
+          }
+        }
+      }
+    });
+    if (!res.ok) {
+      const text = res.reason === "denied" ? DENIED_TEXT : UNAVAILABLE_TEXT;
+      setNotice(text);
+      AccessibilityInfo.announceForAccessibility(text);
+      return;
+    }
+    stopWatchRef.current = res.stop;
+    const initialPos = start?.kind === "location" ? start.location : foundRoute.coordinates[0] ?? null;
+    setLivePosition(initialPos);
+    setFollowUser(true);
+    setStepsExpanded(false);
+    setTrackingMode("gps");
+    AccessibilityInfo.announceForAccessibility("Canlı rota takibi başladı.");
+  };
+
+  const startSimulation = () => {
+    if (!foundRoute) return;
+    setNotice(null);
+    stopWatchRef.current?.();
+    stopWatchRef.current = null;
+    simDistanceRef.current = 0;
+    setSimPaused(false);
+    setLivePosition(foundRoute.coordinates[0] ?? null);
+    setFollowUser(true);
+    setStepsExpanded(false);
+    setTrackingMode("sim");
+    AccessibilityInfo.announceForAccessibility("Rota simülasyonu başladı.");
+  };
 
   const startBuilding = start?.kind === "building" ? start.building : null;
   const showChooser = choosing || result?.kind === "far" || result?.kind === "no-start";
   const targetName = target.kind === "building" ? target.building.name : target.point.name;
-  const targetLat = target.kind === "building" ? target.building.lat : target.point.lat;
-  const targetLng = target.kind === "building" ? target.building.lng : target.point.lng;
+
+  // Tam ekran canlı rota takibi görünümü
+  if (trackingMode && foundRoute && progress) {
+    return (
+      <LiveNavigationView
+        targetName={targetName}
+        route={foundRoute}
+        progress={progress}
+        livePosition={livePosition}
+        headingDeg={trackingMode === "gps" ? (headingDeg ?? progress.bearingDeg) : progress.bearingDeg}
+        mode={trackingMode}
+        followUser={followUser}
+        stepsExpanded={stepsExpanded}
+        simPaused={simPaused}
+        voiceGuidance={voiceGuidance}
+        onToggleVoice={() => {
+          const next = !voiceGuidance;
+          setVoiceGuidance(next);
+          if (!next) {
+            try {
+              Speech.stop();
+            } catch {
+              // yoksay
+            }
+          }
+          AccessibilityInfo.announceForAccessibility(next ? "Sesli yönlendirme açıldı" : "Sesli yönlendirme kapatıldı");
+        }}
+        onUserPan={() => setFollowUser(false)}
+        onResumeFollow={() => setFollowUser(true)}
+        onToggleSteps={() => setStepsExpanded((v) => !v)}
+        onToggleSimPause={() => setSimPaused((v) => !v)}
+        onRecalculate={() => {
+          if (livePosition) setStart({ kind: "location", location: livePosition });
+        }}
+        onStop={stopTracking}
+      />
+    );
+  }
 
   return (
     <ScrollView
@@ -113,13 +350,14 @@ export function RouteView({ target }: { target: RouteScreenTarget }) {
       <Stack.Screen options={{ title: "Basamaksız rota" }} />
       <SyncStatus />
 
+      {/* Başlangıç → Hedef özet kartı */}
       <SurfaceCard>
         <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.sm }}>
           <View
             style={{
               width: 44,
               height: 44,
-              borderRadius: radius.sm,
+              borderRadius: radius.md,
               backgroundColor: colors.primarySoft,
               alignItems: "center",
               justifyContent: "center",
@@ -133,12 +371,41 @@ export function RouteView({ target }: { target: RouteScreenTarget }) {
             />
           </View>
           <View style={{ flex: 1 }}>
-            <AppText variant="label" muted style={{ fontWeight: "500" }}>
+            <AppText variant="caption" muted>
               {target.kind === "building" ? "Hedef bina" : "Hedef nokta"}
             </AppText>
             <AppText variant="title">{targetName}</AppText>
           </View>
         </View>
+
+        {start && !showChooser && (
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: spacing.sm,
+              paddingTop: spacing.xs,
+              borderTopWidth: 1,
+              borderTopColor: colors.divider,
+            }}
+          >
+            <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.xs, flex: 1 }}>
+              <Ionicons name="radio-button-on" size={16} color={colors.primary} importantForAccessibility="no" />
+              <AppText variant="label" style={{ flex: 1, fontWeight: "500" }}>
+                {startBuilding ? `${startBuilding.name} girişi` : "Konumunuz"}
+              </AppText>
+            </View>
+            <AppButton
+              label="Değiştir"
+              icon="swap-vertical-outline"
+              variant="tonal"
+              size="sm"
+              accessibilityLabel="Başlangıç noktasını değiştir"
+              onPress={() => setChoosing(true)}
+            />
+          </View>
+        )}
 
         {target.kind === "building" && <ScoreBadge score={target.building.score} />}
 
@@ -192,6 +459,8 @@ export function RouteView({ target }: { target: RouteScreenTarget }) {
           targetName={targetName}
           startBuilding={startBuilding}
           noRouteMessage={noRouteMessage}
+          onStartLive={() => void startLiveGpsTracking()}
+          onStartSim={startSimulation}
         />
       )}
 
@@ -208,19 +477,376 @@ export function RouteView({ target }: { target: RouteScreenTarget }) {
           }}
         />
       )}
-
-      <SurfaceCard>
-        {!showChooser && result && (
-          <AppButton
-            label="Başlangıcı değiştir"
-            icon="swap-vertical-outline"
-            variant="secondary"
-            onPress={() => setChoosing(true)}
-          />
-        )}
-        <DirectionsButton lat={targetLat} lng={targetLng} />
-      </SurfaceCard>
     </ScrollView>
+  );
+}
+
+function LiveNavigationView({
+  targetName,
+  route,
+  progress,
+  livePosition,
+  headingDeg,
+  mode,
+  followUser,
+  stepsExpanded,
+  simPaused,
+  voiceGuidance,
+  onToggleVoice,
+  onUserPan,
+  onResumeFollow,
+  onToggleSteps,
+  onToggleSimPause,
+  onRecalculate,
+  onStop,
+}: {
+  targetName: string;
+  route: Extract<RouteResult, { kind: "found" }>;
+  progress: NavigationProgress;
+  livePosition: LatLng | null;
+  headingDeg: number | null;
+  mode: "gps" | "sim";
+  followUser: boolean;
+  stepsExpanded: boolean;
+  simPaused: boolean;
+  voiceGuidance: boolean;
+  onToggleVoice: () => void;
+  onUserPan: () => void;
+  onResumeFollow: () => void;
+  onToggleSteps: () => void;
+  onToggleSimPause: () => void;
+  onRecalculate: () => void;
+  onStop: () => void;
+}) {
+  const { colors, spacing, radius, shadows, highContrast } = useTheme();
+  const bottomPad = useSafeBottomPadding(spacing.md);
+  const mapRef = useRef<RouteMapHandle>(null);
+
+  const currentStep = route.steps[progress.activeStepIndex];
+  const nextStep = route.steps[progress.activeStepIndex + 1];
+  const totalStepCount = route.steps.length + 1;
+  const displayStepNum = Math.min(progress.activeStepIndex + 1, totalStepCount);
+
+  return (
+    <View style={{ flex: 1, backgroundColor: colors.surface }}>
+      <Stack.Screen options={{ title: mode === "sim" ? "Canlı rota önizleme" : "Canlı rota takibi" }} />
+
+      {/* Tam ekran canlı rota haritası */}
+      <RouteMap
+        ref={mapRef}
+        fullScreen
+        coordinates={route.coordinates}
+        passedCoordinates={progress.passedCoordinates}
+        remainingCoordinates={progress.remainingCoordinates}
+        livePosition={livePosition}
+        headingDeg={headingDeg}
+        followUser={followUser}
+        onUserPan={onUserPan}
+        showsUserLocation={mode === "gps"}
+      />
+
+      {/* Üst yönlendirme kartı */}
+      <View
+        pointerEvents="box-none"
+        style={{
+          position: "absolute",
+          top: spacing.sm,
+          left: spacing.md,
+          right: spacing.md,
+          zIndex: 20,
+        }}
+      >
+        <View
+          accessibilityLiveRegion="polite"
+          style={{
+            padding: spacing.md,
+            borderRadius: radius.lg,
+            backgroundColor: progress.arrived
+              ? colors.status.working
+              : progress.offRoute
+                ? colors.status.broken
+                : colors.primary,
+            borderWidth: highContrast ? 2 : 0,
+            borderColor: colors.border,
+            gap: spacing.xs,
+            ...shadows.lg,
+          }}
+        >
+          <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.sm }}>
+            <View
+              style={{
+                width: 42,
+                height: 42,
+                borderRadius: radius.md,
+                backgroundColor: "rgba(255,255,255,0.18)",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <Ionicons
+                name={progress.arrived ? "flag" : progress.offRoute ? "warning" : "navigate"}
+                size={22}
+                color={colors.onPrimary}
+                importantForAccessibility="no"
+              />
+            </View>
+            <View style={{ flex: 1 }}>
+              {progress.arrived ? (
+                <>
+                  <AppText variant="heading" style={{ color: colors.onPrimary }}>
+                    Hedefe ulaştınız
+                  </AppText>
+                  <AppText variant="label" style={{ color: colors.onPrimary, opacity: 0.92 }}>
+                    {targetName}
+                  </AppText>
+                </>
+              ) : progress.offRoute ? (
+                <>
+                  <AppText variant="heading" style={{ color: colors.onPrimary }}>
+                    Rotadan çıktınız
+                  </AppText>
+                  <AppText variant="label" style={{ color: colors.onPrimary, opacity: 0.92 }}>
+                    {`Rota çizgisinden ${formatDistance(progress.distanceFromRouteM)} uzaktasınız`}
+                  </AppText>
+                </>
+              ) : (
+                <>
+                  <AppText variant="caption" style={{ color: colors.onPrimary, opacity: 0.9 }}>
+                    {`${formatDistance(progress.stepRemainingM)} · Adım ${displayStepNum}/${totalStepCount}`}
+                  </AppText>
+                  <AppText variant="heading" style={{ color: colors.onPrimary }}>
+                    {currentStep ? currentStep.note.trim() || "Yol boyunca ilerleyin" : `Varış: ${targetName}`}
+                  </AppText>
+                </>
+              )}
+            </View>
+          </View>
+
+          {!progress.arrived && !progress.offRoute && (
+            <AppText variant="caption" style={{ color: colors.onPrimary, opacity: 0.9 }}>
+              {nextStep
+                ? `Sonraki: ${nextStep.note.trim() || "Yol boyunca"} (${formatDistance(nextStep.distanceM)})`
+                : `Sonraki: Varış · ${targetName}`}
+            </AppText>
+          )}
+
+          {progress.offRoute && mode === "gps" && (
+            <AppButton
+              label="Rotayı konumuma göre yenile"
+              icon="refresh-outline"
+              variant="secondary"
+              size="sm"
+              onPress={onRecalculate}
+            />
+          )}
+        </View>
+      </View>
+
+      {/* Sağ kenar harita takip kontrolleri */}
+      <View
+        style={{
+          position: "absolute",
+          right: spacing.md,
+          top: 156,
+          gap: spacing.sm,
+          zIndex: 15,
+        }}
+      >
+        <AppPressable
+          onPress={() => {
+            onResumeFollow();
+            if (livePosition) mapRef.current?.focusPosition(livePosition);
+          }}
+          accessibilityRole="button"
+          accessibilityLabel="Konumumu takip et"
+          style={({ pressed }) => ({
+            width: minTouchSize,
+            height: minTouchSize,
+            borderRadius: radius.pill,
+            backgroundColor: followUser ? colors.primary : colors.background,
+            borderWidth: highContrast ? 2 : 1,
+            borderColor: followUser ? colors.primary : colors.divider,
+            alignItems: "center",
+            justifyContent: "center",
+            ...shadows.md,
+            opacity: pressed ? 0.8 : 1,
+          })}
+        >
+          <Ionicons
+            name="locate"
+            size={22}
+            color={followUser ? colors.onPrimary : colors.primary}
+            importantForAccessibility="no"
+          />
+        </AppPressable>
+
+        <AppPressable
+          onPress={() => {
+            onUserPan();
+            mapRef.current?.fitRoute();
+          }}
+          accessibilityRole="button"
+          accessibilityLabel="Tüm rotayı göster"
+          style={({ pressed }) => ({
+            width: minTouchSize,
+            height: minTouchSize,
+            borderRadius: radius.pill,
+            backgroundColor: colors.background,
+            borderWidth: highContrast ? 2 : 1,
+            borderColor: highContrast ? colors.border : colors.divider,
+            alignItems: "center",
+            justifyContent: "center",
+            ...shadows.md,
+            opacity: pressed ? 0.8 : 1,
+          })}
+        >
+          <Ionicons name="scan-outline" size={20} color={colors.text} importantForAccessibility="no" />
+        </AppPressable>
+
+        <AppPressable
+          onPress={onToggleVoice}
+          accessibilityRole="switch"
+          accessibilityState={{ checked: voiceGuidance }}
+          accessibilityLabel={voiceGuidance ? "Sesli yönlendirmeyi kapat" : "Sesli yönlendirmeyi aç"}
+          style={({ pressed }) => ({
+            width: minTouchSize,
+            height: minTouchSize,
+            borderRadius: radius.pill,
+            backgroundColor: voiceGuidance ? colors.primary : colors.background,
+            borderWidth: highContrast ? 2 : 1,
+            borderColor: voiceGuidance ? colors.primary : highContrast ? colors.border : colors.divider,
+            alignItems: "center",
+            justifyContent: "center",
+            ...shadows.md,
+            opacity: pressed ? 0.8 : 1,
+          })}
+        >
+          <Ionicons
+            name={voiceGuidance ? "volume-high" : "volume-mute-outline"}
+            size={21}
+            color={voiceGuidance ? colors.onPrimary : colors.text}
+            importantForAccessibility="no"
+          />
+        </AppPressable>
+
+        {mode === "sim" && !progress.arrived && (
+          <AppPressable
+            onPress={onToggleSimPause}
+            accessibilityRole="button"
+            accessibilityLabel={simPaused ? "Simülasyonu devam ettir" : "Simülasyonu duraklat"}
+            style={({ pressed }) => ({
+              width: minTouchSize,
+              height: minTouchSize,
+              borderRadius: radius.pill,
+              backgroundColor: colors.background,
+              borderWidth: highContrast ? 2 : 1,
+              borderColor: highContrast ? colors.border : colors.divider,
+              alignItems: "center",
+              justifyContent: "center",
+              ...shadows.md,
+              opacity: pressed ? 0.8 : 1,
+            })}
+          >
+            <Ionicons name={simPaused ? "play" : "pause"} size={20} color={colors.primary} importantForAccessibility="no" />
+          </AppPressable>
+        )}
+      </View>
+
+      {/* Alt canlı takip paneli */}
+      <View
+        style={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          bottom: 0,
+          maxHeight: "58%",
+          paddingHorizontal: spacing.md,
+          paddingTop: spacing.sm + 4,
+          paddingBottom: bottomPad,
+          gap: spacing.sm,
+          borderTopLeftRadius: radius.xl,
+          borderTopRightRadius: radius.xl,
+          backgroundColor: colors.background,
+          borderTopWidth: highContrast ? 2 : 1,
+          borderColor: highContrast ? colors.border : colors.divider,
+          ...shadows.lg,
+        }}
+      >
+        {/* İlerleme çubuğu */}
+        <View
+          importantForAccessibility="no"
+          style={{
+            height: 6,
+            borderRadius: radius.pill,
+            backgroundColor: colors.surface,
+            overflow: "hidden",
+          }}
+        >
+          <View
+            style={{
+              height: "100%",
+              width: `${Math.round(progress.progressRatio * 100)}%`,
+              borderRadius: radius.pill,
+              backgroundColor: progress.arrived ? colors.status.working : colors.primary,
+            }}
+          />
+        </View>
+
+        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: spacing.sm }}>
+          <View style={{ flex: 1 }}>
+            <AppText variant="heading">
+              {progress.arrived ? "Varış tamamlandı" : `${formatDistance(progress.remainingDistanceM)} kaldı`}
+            </AppText>
+            <AppText variant="caption" muted>
+              {mode === "sim"
+                ? `Simülasyon · ${targetName}`
+                : `Canlı GPS takibi · ${targetName}`}
+            </AppText>
+          </View>
+          <AppButton
+            label={stepsExpanded ? "Gizle" : "Adımlar"}
+            icon={stepsExpanded ? "chevron-down" : "list-outline"}
+            variant="tonal"
+            size="sm"
+            accessibilityLabel={stepsExpanded ? "Adım listesini gizle" : "Tüm rota adımlarını göster"}
+            onPress={onToggleSteps}
+          />
+        </View>
+
+        {stepsExpanded && (
+          <ScrollView style={{ maxHeight: 220 }} contentContainerStyle={{ gap: spacing.xs, paddingVertical: spacing.xs }}>
+            {route.steps.map((step, index) => (
+              <StepRow
+                key={index}
+                number={index + 1}
+                text={stepText(step)}
+                isLast={false}
+                state={
+                  index < progress.activeStepIndex
+                    ? "done"
+                    : index === progress.activeStepIndex && !progress.arrived
+                      ? "active"
+                      : "upcoming"
+                }
+              />
+            ))}
+            <StepRow
+              number={route.steps.length + 1}
+              text={`Varış: ${targetName}`}
+              isLast
+              state={progress.arrived ? "done" : "upcoming"}
+            />
+          </ScrollView>
+        )}
+
+        <AppButton
+          label={progress.arrived ? "Tamamla" : "Takibi bitir"}
+          icon={progress.arrived ? "checkmark-circle-outline" : "close-circle-outline"}
+          variant={progress.arrived ? "primary" : "secondary"}
+          onPress={onStop}
+        />
+      </View>
+    </View>
   );
 }
 
@@ -242,11 +868,15 @@ function RouteBody({
   targetName,
   startBuilding,
   noRouteMessage,
+  onStartLive,
+  onStartSim,
 }: {
   result: RouteResult;
   targetName: string;
   startBuilding: Building | null;
   noRouteMessage: string;
+  onStartLive: () => void;
+  onStartSim: () => void;
 }) {
   const { spacing } = useTheme();
   const { height } = useWindowDimensions();
@@ -287,12 +917,30 @@ function RouteBody({
         <AppText variant="label" muted style={{ fontWeight: "400" }}>
           {startText}
         </AppText>
-        {/* Harita en fazla ekranın %40'ı; büyük yazıda liste sayfayla birlikte kayar */}
+        {/* Önizleme haritası; büyük yazıda liste sayfayla birlikte kayar */}
         <RouteMap
           coordinates={result.coordinates}
-          height={Math.min(height * 0.36, 260)}
+          height={Math.min(height * 0.4, 300)}
           showsUserLocation={!startBuilding}
         />
+        <View style={{ gap: spacing.xs + 2, paddingTop: spacing.xs }}>
+          <AppButton
+            label="Canlı takibi başlat"
+            icon="navigate"
+            accessibilityHint="Uygulama içinde tam ekran canlı GPS yönlendirmesini başlatır"
+            onPress={onStartLive}
+          />
+          {result.distanceM > 0 && (
+            <AppButton
+              label="Rotayı canlı önizle (simülasyon)"
+              icon="play-circle-outline"
+              variant="tonal"
+              size="sm"
+              accessibilityHint="Konum hareketi olmadan rota adımlarını haritada canlı izletir"
+              onPress={onStartSim}
+            />
+          )}
+        </View>
       </SurfaceCard>
 
       <SurfaceCard>
@@ -308,13 +956,38 @@ function RouteBody({
   );
 }
 
-function StepRow({ number, text, isLast }: { number: number; text: string; isLast: boolean }) {
-  const { colors, spacing } = useTheme();
+function StepRow({
+  number,
+  text,
+  isLast,
+  state = "upcoming",
+}: {
+  number: number;
+  text: string;
+  isLast: boolean;
+  state?: "done" | "active" | "upcoming";
+}) {
+  const { colors, spacing, radius } = useTheme();
+  const badgeBg =
+    state === "done" || isLast
+      ? colors.status.working
+      : state === "active"
+        ? colors.primary
+        : colors.primary;
+
   return (
     <View
       accessible
       accessibilityLabel={`Adım ${number}: ${text}`}
-      style={{ flexDirection: "row", alignItems: "stretch", gap: spacing.sm + 2 }}
+      style={{
+        flexDirection: "row",
+        alignItems: "stretch",
+        gap: spacing.sm + 2,
+        paddingHorizontal: state === "active" ? spacing.sm : 0,
+        paddingVertical: state === "active" ? spacing.xs : 0,
+        borderRadius: state === "active" ? radius.md : 0,
+        backgroundColor: state === "active" ? colors.primarySoft : "transparent",
+      }}
     >
       <View style={{ alignItems: "center", width: 32 }}>
         {/* Numara dairesi yazıyla birlikte büyür (%200 yazı) */}
@@ -324,13 +997,17 @@ function StepRow({ number, text, isLast }: { number: number; text: string; isLas
             paddingHorizontal: 6,
             paddingVertical: 3,
             borderRadius: 999,
-            backgroundColor: isLast ? colors.status.working : colors.primary,
+            backgroundColor: badgeBg,
             alignItems: "center",
           }}
         >
-          <AppText variant="label" style={{ color: colors.onPrimary, fontSize: 13 }}>
-            {String(number)}
-          </AppText>
+          {state === "done" ? (
+            <Ionicons name="checkmark" size={15} color={colors.onPrimary} importantForAccessibility="no" />
+          ) : (
+            <AppText variant="label" style={{ color: colors.onPrimary, fontSize: 13 }}>
+              {String(number)}
+            </AppText>
+          )}
         </View>
         {!isLast && (
           <View
@@ -340,7 +1017,12 @@ function StepRow({ number, text, isLast }: { number: number; text: string; isLas
         )}
       </View>
       <View style={{ flex: 1, paddingBottom: isLast ? 0 : spacing.sm }}>
-        <AppText style={isLast ? { fontWeight: "700" } : undefined}>{text}</AppText>
+        <AppText
+          muted={state === "done"}
+          style={isLast || state === "active" ? { fontWeight: "700" } : undefined}
+        >
+          {text}
+        </AppText>
       </View>
     </View>
   );

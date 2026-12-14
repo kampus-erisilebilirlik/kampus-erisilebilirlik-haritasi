@@ -10,7 +10,8 @@ export const MAX_START_DISTANCE_M = 150;
 // Ağa bağlanmamış hedef nokta/bina en yakın düğüme en fazla bu kadar uzak olabilir; yoksa rota hedefe varmaz
 export const MAX_TARGET_DISTANCE_M = 50;
 
-export const FAR_MESSAGE = "Kampüs yol ağından uzaktasınız. Google Haritalar yol tarifini kullanın.";
+export const FAR_MESSAGE =
+  "Kampüs yol ağından uzaktasınız. Uygulama içinde rotayı görmek için aşağıdan bir başlangıç binası seçebilirsiniz.";
 export const NO_ROUTE_MESSAGE = "Bu noktaya kayıtlı basamaksız rota yok.";
 export const NO_BUILDING_ROUTE_MESSAGE = "Bu binaya kayıtlı basamaksız rota yok.";
 

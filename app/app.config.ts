@@ -11,5 +11,9 @@ if (process.env.EAS_BUILD === "true" && process.env.EAS_BUILD_PLATFORM === "andr
 // EAS build'de GOOGLE_MAPS_API_KEY ortam değişkeni. config yayıldığı için `eas init` app.json'a yazabilir
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...(config as ExpoConfig),
-  plugins: [...(config.plugins ?? []), ["react-native-maps", { androidGoogleMapsApiKey: mapsKey }]],
+  plugins: [
+    ...(config.plugins ?? []),
+    ["react-native-maps", { androidGoogleMapsApiKey: mapsKey }],
+    "./plugins/withGoogleTtsFallback",
+  ],
 });

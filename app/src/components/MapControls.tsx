@@ -9,20 +9,24 @@ type Props = {
   locating: boolean;
   showPaths: boolean;
   hasPaths: boolean;
+  isSatellite?: boolean;
   onCenterUser: () => void;
   onFitCampus: () => void;
   onTogglePaths: () => void;
+  onToggleSatellite?: () => void;
   onOpenLegend: () => void;
 };
 
-// Harita sağ kenarındaki hızlı erişim düğmeleri: Konumum, Tüm kampüs, Basamaksız yol katmanı ve Rehber
+// Harita sağ kenarındaki hızlı erişim düğmeleri: Konumum, Tüm kampüs, Uydu, Basamaksız yol katmanı ve Rehber
 export function MapControls({
   locating,
   showPaths,
   hasPaths,
+  isSatellite = false,
   onCenterUser,
   onFitCampus,
   onTogglePaths,
+  onToggleSatellite,
   onOpenLegend,
 }: Props) {
   const { colors, spacing, radius, shadows, highContrast } = useTheme();
@@ -69,6 +73,23 @@ export function MapControls({
       >
         <Ionicons name="scan-outline" size={20} color={colors.text} importantForAccessibility="no" />
       </AppPressable>
+
+      {onToggleSatellite && (
+        <AppPressable
+          onPress={onToggleSatellite}
+          accessibilityRole="switch"
+          accessibilityState={{ checked: isSatellite }}
+          accessibilityLabel={isSatellite ? "Standart harita görünümüne geç" : "Uydu harita görünümüne geç"}
+          style={({ pressed }) => ({ ...btnStyle(isSatellite), opacity: pressed ? 0.8 : 1 })}
+        >
+          <Ionicons
+            name={isSatellite ? "layers" : "layers-outline"}
+            size={20}
+            color={isSatellite ? colors.onPrimary : colors.text}
+            importantForAccessibility="no"
+          />
+        </AppPressable>
+      )}
 
       {hasPaths && (
         <AppPressable

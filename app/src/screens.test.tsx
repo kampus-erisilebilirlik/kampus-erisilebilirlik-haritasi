@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react-native";
+import { act, fireEvent, render, screen } from "@testing-library/react-native";
 import * as Location from "expo-location";
 import { AccessibilityInfo } from "react-native";
 
@@ -24,10 +24,11 @@ jest.mock("expo-router", () => ({
   Link: ({ children }: { children: unknown }) => children,
 }));
 jest.mock("expo-location", () => ({
-  Accuracy: { Balanced: 3 },
+  Accuracy: { Balanced: 3, High: 4, BestForNavigation: 6 },
   getForegroundPermissionsAsync: jest.fn(),
   requestForegroundPermissionsAsync: jest.fn(),
   getCurrentPositionAsync: jest.fn(),
+  watchPositionAsync: jest.fn(),
 }));
 // Rota haritası ekran okuyucudan gizli; testte yalnızca liste ve metinler denetlenir
 jest.mock("react-native-maps", () => ({
@@ -194,8 +195,9 @@ describe("liste ekranında konuma göre sıralama", () => {
     ({ coords: { latitude, longitude: 32.51, accuracy: 10 } }) as Location.LocationObject;
 
   beforeEach(() => {
-    useLocationStore.setState({ permission: "unknown", locating: false, last: null });
+    useLocationStore.setState({ permission: "unknown", locating: false, watching: false, last: null });
     jest.mocked(Location.getCurrentPositionAsync).mockReset();
+    jest.mocked(Location.watchPositionAsync).mockReset();
     // Açılışta izin yok: konum yalnızca kullanıcı butona basınca istenir
     jest.mocked(Location.getForegroundPermissionsAsync).mockResolvedValue(permission(false));
     jest.mocked(Location.requestForegroundPermissionsAsync).mockResolvedValue(permission(true));
@@ -282,8 +284,9 @@ describe("basamaksız rota ekranı", () => {
   beforeEach(() => {
     mockParams.mockReturnValue({ pointId: "p1" });
     useDataStore.setState(network);
-    useLocationStore.setState({ permission: "unknown", locating: false, last: null });
+    useLocationStore.setState({ permission: "unknown", locating: false, watching: false, last: null });
     jest.mocked(Location.getCurrentPositionAsync).mockReset();
+    jest.mocked(Location.watchPositionAsync).mockReset();
     jest.mocked(Location.requestForegroundPermissionsAsync).mockClear();
     jest.mocked(Location.getForegroundPermissionsAsync).mockResolvedValue(permission(false));
     jest.mocked(Location.requestForegroundPermissionsAsync).mockResolvedValue(permission(true));
@@ -315,13 +318,46 @@ describe("basamaksız rota ekranı", () => {
     expect(screen.getByRole("header", { name: "Basamaksız rota · 200 metre" })).toBeOnTheScreen();
   });
 
-  it("konum yol ağından uzaksa Google Haritalar'ı ve bina seçimini önerir", async () => {
+  it("konum yol ağından uzaksa uygulama içinde bina seçimini önerir", async () => {
     jest.mocked(Location.getForegroundPermissionsAsync).mockResolvedValue(permission(true));
     jest.mocked(Location.getCurrentPositionAsync).mockResolvedValue(position(-2000));
     await render(<RouteScreen />);
     expect(await screen.findByText(/^Kampüs yol ağından uzaktasınız/)).toBeOnTheScreen();
     expect(screen.getByRole("button", { name: "Teknoloji Fakültesi" })).toBeOnTheScreen();
-    expect(screen.getByRole("button", { name: /Google Haritalar'da yol tarifi al/ })).toBeOnTheScreen();
+    expect(screen.queryByRole("button", { name: /Google Haritalar/ })).toBeNull();
+  });
+
+  it("canlı takibi uygulama içinde başlatır, konum ilerledikçe adımı ve varışı günceller", async () => {
+    const remove = jest.fn();
+    let emit: ((loc: Location.LocationObject) => void) | undefined;
+    jest.mocked(Location.getForegroundPermissionsAsync).mockResolvedValue(permission(true));
+    jest.mocked(Location.getCurrentPositionAsync).mockResolvedValue(position(0));
+    jest.mocked(Location.watchPositionAsync).mockImplementation(async (_opts, cb) => {
+      emit = cb;
+      return { remove };
+    });
+
+    await render(<RouteScreen />);
+    const startBtn = await screen.findByRole("button", { name: "Canlı takibi başlat" });
+    await fireEvent.press(startBtn);
+
+    expect(await screen.findByText("Kütüphane önündeki yaya yolu boyunca")).toBeOnTheScreen();
+    expect(screen.getByText("200 metre kaldı")).toBeOnTheScreen();
+
+    await act(async () => {
+      emit?.(position(150));
+    });
+    expect(await screen.findByText("Ana giriş rampasına")).toBeOnTheScreen();
+    expect(screen.getByText("50 metre kaldı")).toBeOnTheScreen();
+
+    await act(async () => {
+      emit?.(position(195));
+    });
+    expect(await screen.findByText("Hedefe ulaştınız")).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByRole("button", { name: "Tamamla" }));
+    expect(remove).toHaveBeenCalledTimes(1);
+    expect(await screen.findByRole("button", { name: "Canlı takibi başlat" })).toBeOnTheScreen();
   });
 
   it("yol ağı boşsa kayıtlı rota olmadığını söyler", async () => {

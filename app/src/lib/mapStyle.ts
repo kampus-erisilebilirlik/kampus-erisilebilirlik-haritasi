@@ -30,8 +30,18 @@ export const darkMapStyle: MapStyleElement[] = [
   { featureType: "transit", stylers: [{ visibility: "off" }] },
 ];
 
-// Android'de boş dizi önceki (koyu) stili temizlemiyor; açık temada stil açıkça yeniden verilir
+// Android'de sistem koyu temadayken bile uygulama açık temadaysa harita altlığı açık ve okunaklı kalır
 export const lightMapStyle: MapStyleElement[] = [
+  { elementType: "geometry", stylers: [{ color: "#EEF2F6" }] },
+  { elementType: "labels.text.fill", stylers: [{ color: "#2D3A45" }] },
+  { elementType: "labels.text.stroke", stylers: [{ color: "#FFFFFF" }, { weight: 2 }] },
   { featureType: "poi.business", stylers: [{ visibility: "off" }] },
+  { featureType: "poi.park", elementType: "geometry", stylers: [{ color: "#DCEAD9" }] },
+  { featureType: "landscape.man_made", elementType: "geometry.fill", stylers: [{ color: "#DDE4EC" }] },
+  { featureType: "landscape.man_made", elementType: "geometry.stroke", stylers: [{ color: "#B8C4D0" }] },
+  { featureType: "road", elementType: "geometry.fill", stylers: [{ color: "#FFFFFF" }] },
+  { featureType: "road", elementType: "geometry.stroke", stylers: [{ color: "#D0D9E2" }] },
+  { featureType: "road.arterial", elementType: "geometry.fill", stylers: [{ color: "#FFFFFF" }] },
+  { featureType: "water", elementType: "geometry", stylers: [{ color: "#C6DEF1" }] },
   { featureType: "transit", stylers: [{ visibility: "off" }] },
 ];
