@@ -529,6 +529,9 @@ export type Database = {
           name: string | null
           photo_path: string | null
           ramp_has_handrail: boolean | null
+          ramp_handrail_sides: number | null
+          ramp_length_cm: number | null
+          ramp_rise_cm: number | null
           ramp_slope_pct: number | null
           ramp_width_cm: number | null
           status: Database["public"]["Enums"]["point_status"] | null
@@ -547,6 +550,9 @@ export type Database = {
           name?: string | null
           photo_path?: string | null
           ramp_has_handrail?: boolean | null
+          ramp_handrail_sides?: number | null
+          ramp_length_cm?: number | null
+          ramp_rise_cm?: number | null
           ramp_slope_pct?: number | null
           ramp_width_cm?: number | null
           status?: Database["public"]["Enums"]["point_status"] | null
@@ -565,6 +571,9 @@ export type Database = {
           name?: string | null
           photo_path?: string | null
           ramp_has_handrail?: boolean | null
+          ramp_handrail_sides?: number | null
+          ramp_length_cm?: number | null
+          ramp_rise_cm?: number | null
           ramp_slope_pct?: number | null
           ramp_width_cm?: number | null
           status?: Database["public"]["Enums"]["point_status"] | null
@@ -690,6 +699,28 @@ export type Database = {
           pending: number
           rejected: number
         }[]
+      }
+      admin_delete_point: { Args: { p_id: string }; Returns: undefined }
+      admin_save_point: {
+        Args: {
+          p_building_id: string | null
+          p_floor: number | null
+          p_has_tactile_paving: boolean | null
+          p_id: string | null
+          p_lat: number
+          p_lng: number
+          p_name: string
+          p_ramp_handrail_sides: number | null
+          p_ramp_length_cm: number | null
+          p_ramp_rise_cm: number | null
+          p_ramp_slope_pct: number | null
+          p_ramp_width_cm: number | null
+          p_status: Database["public"]["Enums"]["point_status"]
+          p_ts9111_compliant: boolean | null
+          p_type: Database["public"]["Enums"]["point_type"]
+          p_verbal_directions: string
+        }
+        Returns: string
       }
       approve_report: { Args: { p_report_id: string }; Returns: undefined }
       addgeometrycolumn:

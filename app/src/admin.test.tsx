@@ -3,15 +3,32 @@ import { AccessibilityInfo } from "react-native";
 
 import AdminLoginScreen from "@/app/admin/giris";
 import AdminPanelScreen from "@/app/admin/index";
+import AdminPointFormScreen from "@/app/admin/nokta";
 import { useAdminStore } from "@/lib/admin";
 import type { Building, Point } from "@/lib/schemas";
 import { useDataStore } from "@/store/data";
 
 const mockReplace = jest.fn();
+const mockPush = jest.fn();
+const mockBack = jest.fn();
+let mockParams: { id?: string } = {};
 jest.mock("expo-router", () => ({
-  useRouter: () => ({ back: jest.fn(), replace: mockReplace, canGoBack: () => true }),
+  useRouter: () => ({ back: mockBack, push: mockPush, replace: mockReplace, canGoBack: () => true }),
+  useLocalSearchParams: () => mockParams,
   Stack: { Screen: () => null },
   Link: ({ children }: { children: unknown }) => children,
+}));
+jest.mock("react-native-maps", () => ({
+  __esModule: true,
+  default: () => null,
+  Marker: () => null,
+  PROVIDER_GOOGLE: "google",
+}));
+jest.mock("expo-location", () => ({
+  Accuracy: { Balanced: 3 },
+  getForegroundPermissionsAsync: jest.fn(),
+  requestForegroundPermissionsAsync: jest.fn(),
+  getCurrentPositionAsync: jest.fn(),
 }));
 
 const mockSignIn = jest.fn();
@@ -131,6 +148,9 @@ const elevator: Point = {
 
 beforeEach(() => {
   mockReplace.mockReset();
+  mockPush.mockReset();
+  mockBack.mockReset();
+  mockParams = {};
   mockSignIn.mockReset();
   mockGetSession.mockReset();
   mockSignOut.mockReset();
@@ -219,5 +239,87 @@ describe("yönetici girişi ve paneli (#5)", () => {
     await fireEvent.press(await screen.findByRole("button", { name: "Ana Asansör bildirimini reddet" }));
     expect(await screen.findByText("Bu bildirim zaten işlenmiş, listeden kaldırıldı.")).toBeOnTheScreen();
     expect(screen.getByText("Bekleyen bildirim yok")).toBeOnTheScreen();
+  });
+});
+
+describe("yönetici nokta ekleme/düzenleme", () => {
+  it("Noktalar sekmesinden yeni nokta ve düzenleme formuna gider", async () => {
+    mockGetSession.mockResolvedValue({ data: { session: { user: { id: "u-admin", email: "birim@selcuk.edu.tr" } } } });
+    await render(<AdminPanelScreen />);
+
+    await fireEvent.press(await screen.findByRole("tab", { name: "Noktalar" }));
+    await fireEvent.press(screen.getByRole("button", { name: "Yeni nokta ekle" }));
+    expect(mockPush).toHaveBeenCalledWith("/admin/nokta");
+
+    await fireEvent.press(screen.getByRole("button", { name: "Ana Asansör noktasını düzenle" }));
+    expect(mockPush).toHaveBeenCalledWith({ pathname: "/admin/nokta", params: { id: "p1" } });
+  });
+
+  it("eksik formu göndermez, alan hatalarını gösterir", async () => {
+    await render(<AdminPointFormScreen />);
+
+    await fireEvent.press(screen.getByRole("button", { name: "Noktayı ekle" }));
+    expect(screen.getByText("Formda düzeltilmesi gereken alanlar var.")).toBeOnTheScreen();
+    expect(screen.getByText("Nokta adı boş olamaz.")).toBeOnTheScreen();
+    expect(screen.getByText("Haritada konum seçin.")).toBeOnTheScreen();
+    expect(mockRpc).not.toHaveBeenCalledWith("admin_save_point", expect.anything());
+  });
+
+  it("yeni noktada bina seçilince konum binadan gelir ve kayıt RPC ile yapılır", async () => {
+    mockRpc.mockResolvedValue({ data: "p-new", error: null });
+    await render(<AdminPointFormScreen />);
+
+    await fireEvent.press(screen.getByRole("radio", { name: "Engelli tuvaleti" }));
+    await fireEvent.changeText(screen.getByLabelText("Nokta adı"), "Zemin kat tuvaleti");
+    await fireEvent.changeText(screen.getByLabelText("Bina ara"), "kütüp");
+    await fireEvent.press(screen.getByRole("button", { name: "Merkezi Kütüphane binasını seç" }));
+    expect(screen.getByText("Seçili: Merkezi Kütüphane")).toBeOnTheScreen();
+    // Rampa alanları yalnızca rampa türünde görünür
+    expect(screen.queryByLabelText("Eğim (%)")).toBeNull();
+
+    await fireEvent.press(screen.getByRole("button", { name: "Noktayı ekle" }));
+    expect(mockRpc).toHaveBeenCalledWith(
+      "admin_save_point",
+      expect.objectContaining({
+        p_id: null,
+        p_type: "toilet",
+        p_name: "Zemin kat tuvaleti",
+        p_building_id: "b1",
+        p_lat: 38.02,
+        p_lng: 32.51,
+      }),
+    );
+    expect(mockBack).toHaveBeenCalled();
+  });
+
+  it("düzenlemede var olan değerler gelir; sunucu hatası formda gösterilir", async () => {
+    mockParams = { id: "p1" };
+    mockRpc.mockResolvedValue({ data: null, error: { message: "not_found" } });
+    await render(<AdminPointFormScreen />);
+
+    expect(screen.getByLabelText("Nokta adı").props.value).toBe("Ana Asansör");
+    expect(screen.getByRole("radio", { name: "Asansör" })).toBeChecked();
+
+    await fireEvent.changeText(screen.getByLabelText("Nokta adı"), "Ana Asansör (doğu)");
+    await fireEvent.press(screen.getByRole("button", { name: "Değişiklikleri kaydet" }));
+    expect(mockRpc).toHaveBeenCalledWith(
+      "admin_save_point",
+      expect.objectContaining({ p_id: "p1", p_name: "Ana Asansör (doğu)", p_type: "elevator" }),
+    );
+    expect(await screen.findByText("Nokta bulunamadı, başka bir yönetici silmiş olabilir.")).toBeOnTheScreen();
+    expect(mockBack).not.toHaveBeenCalled();
+  });
+
+  it("silme onay ister, onaydan sonra RPC çağrılır", async () => {
+    mockParams = { id: "p1" };
+    await render(<AdminPointFormScreen />);
+
+    await fireEvent.press(screen.getByRole("button", { name: "Noktayı sil" }));
+    expect(mockRpc).not.toHaveBeenCalledWith("admin_delete_point", expect.anything());
+    expect(screen.getByText(/silinsin mi\? Bu noktaya gelen bildirimler de silinir/)).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByRole("button", { name: "Evet, sil" }));
+    expect(mockRpc).toHaveBeenCalledWith("admin_delete_point", { p_id: "p1" });
+    expect(mockBack).toHaveBeenCalled();
   });
 });

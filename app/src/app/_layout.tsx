@@ -68,6 +68,7 @@ function AppStack() {
         <Stack.Screen name="olcum" options={{ title: "Eğim ölçer" }} />
         <Stack.Screen name="admin/giris" options={{ title: "Yönetici girişi" }} />
         <Stack.Screen name="admin/index" options={{ title: "Yönetici" }} />
+        <Stack.Screen name="admin/nokta" options={{ title: "Nokta" }} />
       </Stack>
     </View>
   );
