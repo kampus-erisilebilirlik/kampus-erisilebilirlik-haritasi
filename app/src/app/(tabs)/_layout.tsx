@@ -2,6 +2,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { Tabs } from "expo-router";
 import type { ComponentProps } from "react";
 import { View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useTheme } from "@/theme/ThemeProvider";
 
@@ -34,6 +35,8 @@ const tabs: {
 
 export default function TabsLayout() {
   const { colors, radius, highContrast } = useTheme();
+  // Kenardan kenara ekranda alt sistem çubuğu etiketlerin üstüne binmesin
+  const insets = useSafeAreaInsets();
   return (
     <Tabs
       screenOptions={{
@@ -50,6 +53,8 @@ export default function TabsLayout() {
           borderTopWidth: 1,
           borderTopColor: highContrast ? colors.border : colors.divider,
           paddingTop: 6,
+          paddingBottom: insets.bottom + 4,
+          height: 60 + insets.bottom,
         },
         // Varsayılan simge kutusu dar; seçili sekme vurgusu (56x32) sığsın
         tabBarIconStyle: { width: 56, height: 32 },
