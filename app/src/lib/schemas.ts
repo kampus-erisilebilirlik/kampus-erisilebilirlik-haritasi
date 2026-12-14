@@ -54,6 +54,8 @@ export const pathEdgeSchema = z.object({
   length_m: z.coerce.number(),
   // Adım listesindeki tarif ("Kütüphane önündeki yaya yolu"); eski önbellekte yok, boş kabul edilir
   note: z.string().default(""),
+  // Yolun gerçek şekli (EWKB hex); eski önbellekte yok, okunamazsa düğümler arası düz çizgi çizilir
+  geometry: z.string().nullish().catch(null),
 });
 
 export type AccessScore = z.infer<typeof accessScoreSchema>;

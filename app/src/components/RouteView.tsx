@@ -3,14 +3,21 @@ import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import * as Location from "expo-location";
 import { Stack } from "expo-router";
 import * as Speech from "expo-speech";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentProps, type ComponentRef } from "react";
 import { AccessibilityInfo, ScrollView, Vibration, View, useWindowDimensions } from "react-native";
 import type { LatLng } from "react-native-maps";
 
 import { useLocation } from "@/hooks/useLocation";
 import { formatDistance } from "@/lib/format";
+import { distanceMeters } from "@/lib/geo";
 import { pointTypeIcon } from "@/lib/icons";
-import { evaluateProgress, interpolateAlongRoute, type NavigationProgress } from "@/lib/routing/navigation";
+import {
+  evaluateProgress,
+  SIM_ARRIVAL_THRESHOLD_M,
+  interpolateAlongRoute,
+  OFF_ROUTE_THRESHOLD_M,
+  type NavigationProgress,
+} from "@/lib/routing/navigation";
 import {
   FAR_MESSAGE,
   NO_BUILDING_ROUTE_MESSAGE,
@@ -22,7 +29,8 @@ import {
   type RouteStart,
 } from "@/lib/routing/route";
 import type { Building, Point } from "@/lib/schemas";
-import { matchesBuilding } from "@/lib/search";
+import { pointSubtitle } from "@/lib/points";
+import { matchesBuilding, matchesPoint } from "@/lib/search";
 import { useDataStore } from "@/store/data";
 import { useSettingsStore } from "@/store/settings";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -30,6 +38,7 @@ import { minTouchSize } from "@/theme/tokens";
 import { AppButton } from "./AppButton";
 import { AppPressable } from "./AppPressable";
 import { AppText } from "./AppText";
+import { LocationPicker } from "./LocationPicker";
 import { RouteMap, type RouteMapHandle } from "./RouteMap";
 import { ScoreBadge } from "./ScoreBadge";
 import { SearchBar } from "./SearchBar";
@@ -51,6 +60,11 @@ export function RouteView({ target }: { target: RouteScreenTarget }) {
   const { colors, spacing, radius } = useTheme();
   const bottomPad = useSafeBottomPadding(spacing.xl);
   const buildings = useDataStore((s) => s.buildings);
+  const points = useDataStore((s) => s.points);
+  const { height: windowHeight } = useWindowDimensions();
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
+  const chooserYRef = useRef(0);
+  const [searching, setSearching] = useState(false);
   const nodes = useDataStore((s) => s.pathNodes);
   const edges = useDataStore((s) => s.pathEdges);
   const voiceGuidance = useSettingsStore((s) => s.voiceGuidance);
@@ -68,11 +82,15 @@ export function RouteView({ target }: { target: RouteScreenTarget }) {
   const [followUser, setFollowUser] = useState(true);
   const [stepsExpanded, setStepsExpanded] = useState(false);
   const [simPaused, setSimPaused] = useState(false);
+  // Seçilen binadan başlayan takipte kullanıcı henüz rotaya varmadıysa başlangıca uzaklığı (m)
+  const [toStartM, setToStartM] = useState<number | null>(null);
 
   const simDistanceRef = useRef(0);
   const stopWatchRef = useRef<(() => void) | null>(null);
   const stopHeadingRef = useRef<(() => void) | null>(null);
   const lastRerouteAtRef = useRef(0);
+  // Kullanıcı rotaya girmeden "rotadan çıktı" sayılmaz; yoksa seçtiği başlangıç GPS konumuyla ezilir
+  const joinedRouteRef = useRef(true);
   const lastAnnouncedStepRef = useRef<number | null>(null);
   const arrivedAnnouncedRef = useRef(false);
   const activeRouteRef = useRef<Extract<RouteResult, { kind: "found" }> | null>(null);
@@ -108,6 +126,7 @@ export function RouteView({ target }: { target: RouteScreenTarget }) {
     setFollowUser(true);
     setStepsExpanded(false);
     setSimPaused(false);
+    setToStartM(null);
     simDistanceRef.current = 0;
     lastAnnouncedStepRef.current = null;
     arrivedAnnouncedRef.current = false;
@@ -157,10 +176,7 @@ export function RouteView({ target }: { target: RouteScreenTarget }) {
   }, []);
 
   // Hesap telefonda ve senkron; birkaç yüz düğümde 100 ms'nin çok altında kalır
-  const result = useMemo(
-    () => (start ? planRoute(nodes, edges, target, start) : null),
-    [target, start, nodes, edges],
-  );
+  const result = useMemo(() => (start ? planRoute(nodes, edges, target, start) : null), [target, start, nodes, edges]);
 
   // Başlangıç seçilebilecek binalar: yol ağında giriş düğümü olanlar
   const startBuildings = useMemo(() => {
@@ -182,7 +198,13 @@ export function RouteView({ target }: { target: RouteScreenTarget }) {
     if (!foundRoute || !trackingMode) return null;
     const pos = livePosition ?? foundRoute.coordinates[0];
     if (!pos) return null;
-    return evaluateProgress(foundRoute.coordinates, foundRoute.steps, foundRoute.distanceM, pos);
+    return evaluateProgress(
+      foundRoute.coordinates,
+      foundRoute.steps,
+      foundRoute.distanceM,
+      pos,
+      trackingMode === "sim" ? SIM_ARRIVAL_THRESHOLD_M : undefined,
+    );
   }, [foundRoute, trackingMode, livePosition]);
 
   // Adım geçişleri ve varış ekran okuyucuya + sesli yönlendirmeye + titreşime aktarılır
@@ -190,8 +212,11 @@ export function RouteView({ target }: { target: RouteScreenTarget }) {
     if (!trackingMode || !progress || !foundRoute) return;
     if (progress.arrived && !arrivedAnnouncedRef.current) {
       arrivedAnnouncedRef.current = true;
-      const msg = `Hedefe ulaştınız: ${target.kind === "building" ? target.building.name : target.point.name}.`;
-      AccessibilityInfo.announceForAccessibility("Hedefe ulaştınız.");
+      const indoor = foundRoute.indoorTarget && target.kind === "point" ? indoorText(target.point) : null;
+      const msg = indoor
+        ? `Hedefe ulaştınız. ${indoor}`
+        : `Hedefe ulaştınız: ${target.kind === "building" ? target.building.name : target.point.name}.`;
+      AccessibilityInfo.announceForAccessibility(indoor ? msg : "Hedefe ulaştınız.");
       speak(msg);
       Vibration.vibrate?.([0, 70, 60, 110]);
       return;
@@ -243,7 +268,9 @@ export function RouteView({ target }: { target: RouteScreenTarget }) {
     const timer = setInterval(() => {
       const next = Math.min(foundRoute.distanceM, simDistanceRef.current + SIM_SPEED_MPS * 0.5);
       simDistanceRef.current = next;
-      setLivePosition(interpolateAlongRoute(foundRoute.coordinates, next));
+      // Kenar uzunlukları çizgiden birkaç metre sapabilir; sonda tam hedefe oturur
+      const end = foundRoute.coordinates.at(-1)!;
+      setLivePosition(next >= foundRoute.distanceM ? end : interpolateAlongRoute(foundRoute.coordinates, next));
     }, 500);
     return () => clearInterval(timer);
   }, [trackingMode, simPaused, foundRoute]);
@@ -252,11 +279,23 @@ export function RouteView({ target }: { target: RouteScreenTarget }) {
     if (!foundRoute) return;
     setNotice(null);
     stopWatchRef.current?.();
+    joinedRouteRef.current = start?.kind === "location";
+    setToStartM(null);
+    setLivePosition(start?.kind === "location" ? start.location : (foundRoute.coordinates[0] ?? null));
     const res = await watch((fix) => {
-      setLivePosition(fix.position);
       const current = activeRouteRef.current;
       if (!current) return;
       const liveProg = evaluateProgress(current.coordinates, current.steps, current.distanceM, fix.position);
+      if (!joinedRouteRef.current) {
+        // Hedefin yanındayken uzaktaki bir başlangıç seçildiyse "ulaştınız" denmesin
+        if (liveProg.arrived || liveProg.distanceFromRouteM > OFF_ROUTE_THRESHOLD_M) {
+          setToStartM(distanceMeters(fix.position, current.coordinates[0]!));
+          return;
+        }
+        joinedRouteRef.current = true;
+        setToStartM(null);
+      }
+      setLivePosition(fix.position);
       if (liveProg.offRoute) {
         const now = Date.now();
         if (now - lastRerouteAtRef.current >= REROUTE_COOLDOWN_MS) {
@@ -272,14 +311,13 @@ export function RouteView({ target }: { target: RouteScreenTarget }) {
       }
     });
     if (!res.ok) {
+      setLivePosition(null);
       const text = res.reason === "denied" ? DENIED_TEXT : UNAVAILABLE_TEXT;
       setNotice(text);
       AccessibilityInfo.announceForAccessibility(text);
       return;
     }
     stopWatchRef.current = res.stop;
-    const initialPos = start?.kind === "location" ? start.location : foundRoute.coordinates[0] ?? null;
-    setLivePosition(initialPos);
     setFollowUser(true);
     setStepsExpanded(false);
     setTrackingMode("gps");
@@ -301,6 +339,20 @@ export function RouteView({ target }: { target: RouteScreenTarget }) {
   };
 
   const startBuilding = start?.kind === "building" ? start.building : null;
+  // Kullanıcının elle seçtiği başlangıç; null ise konumdan başlanır
+  const startName = startBuilding ? `${startBuilding.name} girişi` : start?.kind === "place" ? start.name : null;
+  const targetPosition: LatLng =
+    target.kind === "building"
+      ? { latitude: target.building.lat, longitude: target.building.lng }
+      : { latitude: target.point.lat, longitude: target.point.lng };
+  const indoorNote = foundRoute?.indoorTarget && target.kind === "point" ? indoorText(target.point) : null;
+  const chooseStart = (next: RouteStart) => {
+    setNotice(null);
+    setSearching(false);
+    setStart(next);
+    setChoosing(false);
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
+  };
   const showChooser = choosing || result?.kind === "far" || result?.kind === "no-start";
   const targetName = target.kind === "building" ? target.building.name : target.point.name;
 
@@ -309,6 +361,7 @@ export function RouteView({ target }: { target: RouteScreenTarget }) {
     return (
       <LiveNavigationView
         targetName={targetName}
+        indoorNote={indoorNote}
         route={foundRoute}
         progress={progress}
         livePosition={livePosition}
@@ -317,6 +370,7 @@ export function RouteView({ target }: { target: RouteScreenTarget }) {
         followUser={followUser}
         stepsExpanded={stepsExpanded}
         simPaused={simPaused}
+        toStartM={trackingMode === "gps" ? toStartM : null}
         voiceGuidance={voiceGuidance}
         onToggleVoice={() => {
           const next = !voiceGuidance;
@@ -344,8 +398,15 @@ export function RouteView({ target }: { target: RouteScreenTarget }) {
 
   return (
     <ScrollView
+      ref={scrollRef}
       style={{ backgroundColor: colors.surface }}
-      contentContainerStyle={{ padding: spacing.md, gap: spacing.md, paddingBottom: bottomPad }}
+      keyboardShouldPersistTaps="handled"
+      // Aramada altta klavye kadar boşluk: arama kutusu az sonuçta da ekranın üstüne kaydırılabilir
+      contentContainerStyle={{
+        padding: spacing.md,
+        gap: spacing.md,
+        paddingBottom: searching ? windowHeight * 0.8 : bottomPad,
+      }}
     >
       <Stack.Screen options={{ title: "Basamaksız rota" }} />
       <SyncStatus />
@@ -393,7 +454,7 @@ export function RouteView({ target }: { target: RouteScreenTarget }) {
             <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.xs, flex: 1 }}>
               <Ionicons name="radio-button-on" size={16} color={colors.primary} importantForAccessibility="no" />
               <AppText variant="label" style={{ flex: 1, fontWeight: "500" }}>
-                {startBuilding ? `${startBuilding.name} girişi` : "Konumunuz"}
+                {startName ?? "Konumunuz"}
               </AppText>
             </View>
             <AppButton
@@ -457,7 +518,8 @@ export function RouteView({ target }: { target: RouteScreenTarget }) {
         <RouteBody
           result={result}
           targetName={targetName}
-          startBuilding={startBuilding}
+          indoorNote={indoorNote}
+          startName={startName}
           noRouteMessage={noRouteMessage}
           onStartLive={() => void startLiveGpsTracking()}
           onStartSim={startSimulation}
@@ -465,17 +527,30 @@ export function RouteView({ target }: { target: RouteScreenTarget }) {
       )}
 
       {showChooser && (
-        <StartChooser
-          buildings={startBuildings}
-          selectedId={startBuilding?.id}
-          locating={locating}
-          onLocate={() => void startFromLocation()}
-          onSelect={(building) => {
-            setNotice(null);
-            setStart({ kind: "building", building });
-            setChoosing(false);
+        <View
+          onLayout={(e) => {
+            chooserYRef.current = e.nativeEvent.layout.y;
           }}
-        />
+        >
+          <StartChooser
+            buildings={startBuildings}
+            points={points}
+            mapCenter={targetPosition}
+            selectedId={startBuilding?.id}
+            locating={locating}
+            onLocate={() => void startFromLocation()}
+            onSelect={chooseStart}
+            onSearchFocus={(focused, searchY) => {
+              if (!focused) return;
+              setSearching(true);
+              // Klavye açılırken yeni boşluğun yerleşmesi beklenir
+              setTimeout(
+                () => scrollRef.current?.scrollTo({ y: chooserYRef.current + searchY - spacing.sm, animated: true }),
+                120,
+              );
+            }}
+          />
+        </View>
       )}
     </ScrollView>
   );
@@ -483,6 +558,7 @@ export function RouteView({ target }: { target: RouteScreenTarget }) {
 
 function LiveNavigationView({
   targetName,
+  indoorNote,
   route,
   progress,
   livePosition,
@@ -491,6 +567,7 @@ function LiveNavigationView({
   followUser,
   stepsExpanded,
   simPaused,
+  toStartM,
   voiceGuidance,
   onToggleVoice,
   onUserPan,
@@ -501,6 +578,7 @@ function LiveNavigationView({
   onStop,
 }: {
   targetName: string;
+  indoorNote: string | null;
   route: Extract<RouteResult, { kind: "found" }>;
   progress: NavigationProgress;
   livePosition: LatLng | null;
@@ -509,6 +587,7 @@ function LiveNavigationView({
   followUser: boolean;
   stepsExpanded: boolean;
   simPaused: boolean;
+  toStartM: number | null;
   voiceGuidance: boolean;
   onToggleVoice: () => void;
   onUserPan: () => void;
@@ -597,7 +676,7 @@ function LiveNavigationView({
                     Hedefe ulaştınız
                   </AppText>
                   <AppText variant="label" style={{ color: colors.onPrimary, opacity: 0.92 }}>
-                    {targetName}
+                    {indoorNote ?? targetName}
                   </AppText>
                 </>
               ) : progress.offRoute ? (
@@ -627,6 +706,12 @@ function LiveNavigationView({
               {nextStep
                 ? `Sonraki: ${nextStep.note.trim() || "Yol boyunca"} (${formatDistance(nextStep.distanceM)})`
                 : `Sonraki: Varış · ${targetName}`}
+            </AppText>
+          )}
+
+          {toStartM !== null && (
+            <AppText variant="label" style={{ color: colors.onPrimary }}>
+              {`Başlangıç noktasına ${formatDistance(toStartM)} uzaktasınız. Takip rotaya vardığınızda ilerler.`}
             </AppText>
           )}
 
@@ -747,7 +832,12 @@ function LiveNavigationView({
               opacity: pressed ? 0.8 : 1,
             })}
           >
-            <Ionicons name={simPaused ? "play" : "pause"} size={20} color={colors.primary} importantForAccessibility="no" />
+            <Ionicons
+              name={simPaused ? "play" : "pause"}
+              size={20}
+              color={colors.primary}
+              importantForAccessibility="no"
+            />
           </AppPressable>
         )}
       </View>
@@ -798,9 +888,7 @@ function LiveNavigationView({
               {progress.arrived ? "Varış tamamlandı" : `${formatDistance(progress.remainingDistanceM)} kaldı`}
             </AppText>
             <AppText variant="caption" muted>
-              {mode === "sim"
-                ? `Simülasyon · ${targetName}`
-                : `Canlı GPS takibi · ${targetName}`}
+              {mode === "sim" ? `Simülasyon · ${targetName}` : `Canlı GPS takibi · ${targetName}`}
             </AppText>
           </View>
           <AppButton
@@ -814,7 +902,10 @@ function LiveNavigationView({
         </View>
 
         {stepsExpanded && (
-          <ScrollView style={{ maxHeight: 220 }} contentContainerStyle={{ gap: spacing.xs, paddingVertical: spacing.xs }}>
+          <ScrollView
+            style={{ maxHeight: 220 }}
+            contentContainerStyle={{ gap: spacing.xs, paddingVertical: spacing.xs }}
+          >
             {route.steps.map((step, index) => (
               <StepRow
                 key={index}
@@ -832,7 +923,7 @@ function LiveNavigationView({
             ))}
             <StepRow
               number={route.steps.length + 1}
-              text={`Varış: ${targetName}`}
+              text={indoorNote ? `Varış: ${indoorNote}` : `Varış: ${targetName}`}
               isLast
               state={progress.arrived ? "done" : "upcoming"}
             />
@@ -848,6 +939,11 @@ function LiveNavigationView({
       </View>
     </View>
   );
+}
+
+// "B Blok Asansörü bina içinde. Giriş holünden 12 metre içeride sağ koridordadır."
+function indoorText(point: Point): string {
+  return `${point.name} bina içinde. ${point.verbal_directions.trim()}`.trim();
 }
 
 function resultAnnouncement(result: RouteResult, noRouteMessage: string): string {
@@ -866,14 +962,16 @@ function resultAnnouncement(result: RouteResult, noRouteMessage: string): string
 function RouteBody({
   result,
   targetName,
-  startBuilding,
+  indoorNote,
+  startName,
   noRouteMessage,
   onStartLive,
   onStartSim,
 }: {
   result: RouteResult;
   targetName: string;
-  startBuilding: Building | null;
+  indoorNote: string | null;
+  startName: string | null;
   noRouteMessage: string;
   onStartLive: () => void;
   onStartSim: () => void;
@@ -904,8 +1002,8 @@ function RouteBody({
     );
   }
 
-  const startText = startBuilding
-    ? `Başlangıç: ${startBuilding.name} girişi`
+  const startText = startName
+    ? `Başlangıç: ${startName}`
     : result.startDistanceM < 15
       ? "Başlangıç: bulunduğunuz yer"
       : `Başlangıç: konumunuza en yakın yol, ${formatDistance(result.startDistanceM)} ötede`;
@@ -921,7 +1019,7 @@ function RouteBody({
         <RouteMap
           coordinates={result.coordinates}
           height={Math.min(height * 0.4, 300)}
-          showsUserLocation={!startBuilding}
+          showsUserLocation={!startName}
         />
         <View style={{ gap: spacing.xs + 2, paddingTop: spacing.xs }}>
           <AppButton
@@ -949,7 +1047,11 @@ function RouteBody({
           {result.steps.map((step, index) => (
             <StepRow key={index} number={index + 1} text={stepText(step)} isLast={false} />
           ))}
-          <StepRow number={result.steps.length + 1} text={`Varış: ${targetName}`} isLast />
+          <StepRow
+            number={result.steps.length + 1}
+            text={indoorNote ? `Varış: ${indoorNote}` : `Varış: ${targetName}`}
+            isLast
+          />
         </View>
       </SurfaceCard>
     </View>
@@ -969,11 +1071,7 @@ function StepRow({
 }) {
   const { colors, spacing, radius } = useTheme();
   const badgeBg =
-    state === "done" || isLast
-      ? colors.status.working
-      : state === "active"
-        ? colors.primary
-        : colors.primary;
+    state === "done" || isLast ? colors.status.working : state === "active" ? colors.primary : colors.primary;
 
   return (
     <View
@@ -1017,10 +1115,7 @@ function StepRow({
         )}
       </View>
       <View style={{ flex: 1, paddingBottom: isLast ? 0 : spacing.sm }}>
-        <AppText
-          muted={state === "done"}
-          style={isLast || state === "active" ? { fontWeight: "700" } : undefined}
-        >
+        <AppText muted={state === "done"} style={isLast || state === "active" ? { fontWeight: "700" } : undefined}>
           {text}
         </AppText>
       </View>
@@ -1030,23 +1125,63 @@ function StepRow({
 
 function StartChooser({
   buildings,
+  points,
+  mapCenter,
   selectedId,
   locating,
   onLocate,
   onSelect,
+  onSearchFocus,
 }: {
   buildings: Building[];
+  points: Point[];
+  mapCenter: LatLng;
   selectedId: string | undefined;
   locating: boolean;
   onLocate: () => void;
-  onSelect: (building: Building) => void;
+  onSelect: (start: RouteStart) => void;
+  onSearchFocus: (focused: boolean, searchY: number) => void;
 }) {
   const { colors, spacing, radius, highContrast } = useTheme();
   const [filterText, setFilterText] = useState("");
+  const listYRef = useRef(0);
+  const searchYRef = useRef(0);
+  const buildingNames = useMemo(() => new Map(buildings.map((b) => [b.id, b.name])), [buildings]);
+  // Noktalar (asansör, otopark…) yalnızca aranınca listelenir; yoksa bina listesi yüzlerce satır uzar
+  const visiblePoints = useMemo(() => {
+    if (!filterText.trim()) return [];
+    const nameOf = (p: Point) => (p.building_id ? buildingNames.get(p.building_id) : undefined);
+    return points.filter((p) => matchesPoint(p, nameOf(p), filterText)).slice(0, 12);
+  }, [points, buildingNames, filterText]);
+  const rows: {
+    id: string;
+    name: string;
+    subtitle?: string;
+    icon: ComponentProps<typeof MaterialCommunityIcons>["name"];
+    start: RouteStart;
+  }[] = [];
   const visibleBuildings = useMemo(
     () => (filterText.trim() ? buildings.filter((b) => matchesBuilding(b, filterText)) : buildings),
     [buildings, filterText],
   );
+
+  for (const b of visibleBuildings)
+    rows.push({ id: b.id, name: b.name, icon: "office-building", start: { kind: "building", building: b } });
+  for (const p of visiblePoints) {
+    const buildingName = p.building_id ? buildingNames.get(p.building_id) : undefined;
+    rows.push({
+      id: p.id,
+      name: p.name,
+      subtitle: pointSubtitle(p, buildingName),
+      icon: pointTypeIcon[p.type],
+      start: {
+        kind: "place",
+        name: buildingName ? `${p.name}, ${buildingName}` : p.name,
+        location: { latitude: p.lat, longitude: p.lng },
+        point: p,
+      },
+    });
+  }
 
   return (
     <SurfaceCard>
@@ -1058,21 +1193,40 @@ function StartChooser({
         accessibilityHint="Konumunuz yalnızca telefonda kullanılır, sunucuya gönderilmez"
         onPress={onLocate}
       />
+      <LocationPicker
+        variant="button"
+        value={mapCenter}
+        onChange={(location) => onSelect({ kind: "place", name: "Haritada seçilen yer", location })}
+      />
       {buildings.length > 0 ? (
-        <View style={{ gap: spacing.xs + 2, paddingTop: spacing.xs }}>
+        <View
+          onLayout={(e) => {
+            listYRef.current = e.nativeEvent.layout.y;
+          }}
+          style={{ gap: spacing.xs + 2, paddingTop: spacing.xs }}
+        >
           <AppText variant="label" muted style={{ fontWeight: "500" }}>
-            ya da bulunduğunuz binayı seçin:
+            ya da bina veya nokta seçin:
           </AppText>
           {buildings.length > 4 && (
-            <SearchBar
-              value={filterText}
-              onChangeText={setFilterText}
-              placeholder="Başlangıç binası ara…"
-              accessibilityLabel="Başlangıç binası ara"
-            />
+            <View
+              onLayout={(e) => {
+                searchYRef.current = e.nativeEvent.layout.y;
+              }}
+            >
+              <SearchBar
+                onFocusChange={(focused) => onSearchFocus(focused, listYRef.current + searchYRef.current)}
+                value={filterText}
+                onChangeText={setFilterText}
+                placeholder="Bina, asansör, otopark ara…"
+                accessibilityLabel="Başlangıç yeri ara"
+              />
+            </View>
           )}
-          {visibleBuildings.length === 0 ? (
-            <AppText muted>Aramanızla eşleşen başlangıç binası yok.</AppText>
+          {rows.length === 0 ? (
+            <AppText muted>
+              Eşleşen kayıt yok. Yukarıdaki “Haritadan seç” ile yeri haritada işaretleyebilirsiniz.
+            </AppText>
           ) : (
             <View
               style={{
@@ -1083,16 +1237,16 @@ function StartChooser({
                 backgroundColor: colors.surface,
               }}
             >
-              {visibleBuildings.map((building, index) => {
-                const selected = building.id === selectedId;
+              {rows.map((row, index) => {
+                const selected = row.id === selectedId;
                 return (
                   <AppPressable
-                    key={building.id}
-                    onPress={() => onSelect(building)}
+                    key={row.id}
+                    onPress={() => onSelect(row.start)}
                     accessibilityRole="button"
-                    accessibilityLabel={building.name}
+                    accessibilityLabel={row.subtitle ? `${row.name}, ${row.subtitle}` : row.name}
                     accessibilityState={{ selected }}
-                    accessibilityHint="Rota bu binanın girişinden başlar"
+                    accessibilityHint="Rota buradan başlar"
                     style={({ pressed }) => ({
                       minHeight: minTouchSize,
                       flexDirection: "row",
@@ -1107,20 +1261,23 @@ function StartChooser({
                     })}
                   >
                     <MaterialCommunityIcons
-                      name="office-building"
+                      name={row.icon}
                       size={20}
                       color={selected ? colors.primary : colors.textMuted}
                       importantForAccessibility="no"
                     />
-                    <AppText
-                      style={{
-                        flex: 1,
-                        fontWeight: selected ? "700" : "500",
-                        color: selected ? colors.primary : colors.text,
-                      }}
-                    >
-                      {building.name}
-                    </AppText>
+                    <View style={{ flex: 1 }}>
+                      <AppText
+                        style={{ fontWeight: selected ? "700" : "500", color: selected ? colors.primary : colors.text }}
+                      >
+                        {row.name}
+                      </AppText>
+                      {row.subtitle && (
+                        <AppText variant="caption" muted>
+                          {row.subtitle}
+                        </AppText>
+                      )}
+                    </View>
                     <Ionicons
                       name={selected ? "checkmark-circle" : "chevron-forward"}
                       size={20}

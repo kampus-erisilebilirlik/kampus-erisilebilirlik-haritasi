@@ -9,6 +9,7 @@ import { accessScoreIcon, pointTypeIcon } from "@/lib/icons";
 import { accessScoreLabel } from "@/lib/labels";
 import { darkMapStyle, highContrastMapStyle, lightMapStyle } from "@/lib/mapStyle";
 import { pointA11yLabel } from "@/lib/points";
+import { edgeLine } from "@/lib/routing/edgeLine";
 import type { Building, PathEdge, PathNode, Point } from "@/lib/schemas";
 import { useTheme } from "@/theme/ThemeProvider";
 import { AppText } from "./AppText";
@@ -193,9 +194,9 @@ export function CampusMap({
         const from = nodeById.get(edge.from_node);
         const to = nodeById.get(edge.to_node);
         if (!from || !to) return null;
-        return { id: edge.id, coordinates: [toLatLng(from), toLatLng(to)] };
+        return { id: edge.id, coordinates: edgeLine(edge, from, to) };
       })
-      .filter((seg): seg is { id: string; coordinates: [LatLng, LatLng] } => seg !== null);
+      .filter((seg): seg is { id: string; coordinates: LatLng[] } => seg !== null);
   }, [showPaths, pathEdges, pathNodes]);
 
   const handleRegionChangeComplete = (region: Region) => {

@@ -161,7 +161,10 @@ export function RouteMap({
 
         {start && (
           <Marker coordinate={start} anchor={{ x: 0.5, y: 0.5 }} tracksViewChanges>
-            <View collapsable={false} style={[styles.marker, { backgroundColor: colors.background, borderColor: colors.primary }]}>
+            <View
+              collapsable={false}
+              style={[styles.marker, { backgroundColor: colors.background, borderColor: colors.primary }]}
+            >
               <MaterialCommunityIcons name="map-marker-account" size={18} color={colors.text} />
             </View>
           </Marker>
@@ -169,7 +172,10 @@ export function RouteMap({
 
         {end && coordinates.length > 1 && (
           <Marker coordinate={end} anchor={{ x: 0.5, y: 0.5 }} tracksViewChanges>
-            <View collapsable={false} style={[styles.marker, { backgroundColor: colors.status.working, borderColor: colors.background }]}>
+            <View
+              collapsable={false}
+              style={[styles.marker, { backgroundColor: colors.status.working, borderColor: colors.background }]}
+            >
               <MaterialCommunityIcons name="flag-checkered" size={18} color={colors.onPrimary} />
             </View>
           </Marker>
