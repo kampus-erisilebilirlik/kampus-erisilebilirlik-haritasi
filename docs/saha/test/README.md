@@ -8,7 +8,8 @@ Son hafta gerçek saha verileri (`docs/saha/binalar.csv`, `scripts/seed/data/poi
 
 - `binalar-test.csv`: Kampüsteki **54 binanın tamamı** için kat sayısı, basamaksız giriş durumu ve Türkçe erişilebilirlik özeti (`green`, `yellow`, `red` puan dağılımı).
 - `noktalar-test.csv`: 54 binaya dağılmış **182 erişilebilirlik noktası** — 5 türün tamamı (`rampa`, `asansör`, `tuvalet`, `otopark`, `otomatik kapı`), sözlü tarifler, kılavuz iz durumu ve tüm rampalarda 3'lü eğim ölçümü + yükseklik/uzunluk/genişlik/korkuluk değerleri.
-- `yol-agi-test.geojson`: OpenStreetMap kampüs yollarından (© OpenStreetMap katkıcıları, ODbL) 54 binanın tamamını tek bağlı bileşende birleştiren alt ağ (234 kenar, yönsüz Türkçe adım açıklamaları ve örnek engel işaretleri).
+- `yol-agi-test.geojson`: OpenStreetMap kampüs yollarından (© OpenStreetMap katkıcıları, ODbL) 54 binanın tamamını tek bağlı bileşende birleştiren ağ (451 kenar, yönsüz Türkçe adım açıklamaları ve örnek engel işaretleri). Bina bağlantıları kayıtlı giriş rampasından başlar ve bina sınırlarının çevresinden dolaşır. Teknoloji A/B Blok ön cephesindeki yaya yolu OSM'de yok, uydu görüntüsünden çizildi.
+- **Doğrulanmadı:** Hiçbir yolun basamaksız olduğu sahada kontrol edilmedi. 10 binada (KTÜN Mühendislik, Tıp Fakültesi Hastanesi, Ziraat, Sakıp Sabancı, Alaeddin Keykubat Köşkü, Fen Edebiyat güney, Sanat ve Tasarım, Gıda Mühendisliği Laboratuvarı, KYK B ve C Blok) bağlantı hâlâ bina içinden geçiyor; gerçek kapı konumu gerekiyor (#24).
 
 ## Canlıya aktarma (`scripts/seed/.env` gerekir)
 

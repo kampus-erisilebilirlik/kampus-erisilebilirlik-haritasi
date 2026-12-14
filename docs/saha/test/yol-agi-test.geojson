@@ -4,25 +4,6 @@
     {
       "type": "Feature",
       "properties": {
-        "note": "Amfitiyatro giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5059311,
-            38.0226809
-          ],
-          [
-            32.506018,
-            38.022388
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
         "note": "Amfitiyatro çevresi kampüs yaya yolu"
       },
       "geometry": {
@@ -219,44 +200,6 @@
     {
       "type": "Feature",
       "properties": {
-        "note": "Alaaddin Öğrenci Yurdu giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5040496,
-            38.0208092
-          ],
-          [
-            32.503843,
-            38.02074
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Hukuk Fakültesi giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.505989,
-            38.0241334
-          ],
-          [
-            32.505295,
-            38.024685
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
         "note": "Ali Fuat Cebesoy Caddesi kaldırımı (Amfitiyatro yakını)"
       },
       "geometry": {
@@ -276,7 +219,7 @@
     {
       "type": "Feature",
       "properties": {
-        "note": "Sağlık Bilimleri Fakültesi giriş bağlantı yolu"
+        "note": "Celalbayar Caddesi kaldırımı (Sağlık Bilimleri Fakültesi yakını)"
       },
       "geometry": {
         "type": "LineString",
@@ -286,8 +229,8 @@
             38.0201212
           ],
           [
-            32.508541,
-            38.020342
+            32.5085531,
+            38.019895
           ]
         ]
       }
@@ -300,10 +243,6 @@
       "geometry": {
         "type": "LineString",
         "coordinates": [
-          [
-            32.5088308,
-            38.0201212
-          ],
           [
             32.5085531,
             38.019895
@@ -401,10 +340,6 @@
           [
             32.50787,
             38.0199098
-          ],
-          [
-            32.5082431,
-            38.0196269
           ]
         ]
       }
@@ -412,18 +347,37 @@
     {
       "type": "Feature",
       "properties": {
-        "note": "Uygulama Oteli giriş bağlantı yolu"
+        "note": "İsmetpaşa Caddesi kaldırımı (Sağlık Bilimleri Fakültesi yakını)"
       },
       "geometry": {
         "type": "LineString",
         "coordinates": [
           [
-            32.5087199,
-            38.0188251
+            32.50787,
+            38.0199098
           ],
           [
-            32.50894,
-            38.01864
+            32.5081998,
+            38.0196766
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "İsmetpaşa Caddesi kaldırımı (Sağlık Bilimleri Fakültesi yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5081998,
+            38.0196766
+          ],
+          [
+            32.5082431,
+            38.0196269
           ]
         ]
       }
@@ -481,6 +435,21 @@
           [
             32.5085532,
             38.0192813
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Uygulama Oteli çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5085532,
+            38.0192813
           ],
           [
             32.5085293,
@@ -516,10 +485,6 @@
           [
             32.5083465,
             38.0195415
-          ],
-          [
-            32.5085976,
-            38.0193352
           ]
         ]
       }
@@ -527,18 +492,18 @@
     {
       "type": "Feature",
       "properties": {
-        "note": "Büyük Selçuklu KYK Yurdu A Blok giriş bağlantı yolu"
+        "note": "İsmetpaşa Caddesi kaldırımı (Uygulama Oteli yakını)"
       },
       "geometry": {
         "type": "LineString",
         "coordinates": [
           [
-            32.5013903,
-            38.0209236
+            32.5083465,
+            38.0195415
           ],
           [
-            32.501187,
-            38.020793
+            32.5085976,
+            38.0193352
           ]
         ]
       }
@@ -559,6 +524,21 @@
             32.5010692,
             38.0213242
           ],
+          [
+            32.501051,
+            38.0212514
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Büyük Selçuklu KYK Yurdu A Blok çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
           [
             32.501051,
             38.0212514
@@ -663,18 +643,18 @@
     {
       "type": "Feature",
       "properties": {
-        "note": "Büyük Selçuklu KYK Sosyal Tesisler giriş bağlantı yolu"
+        "note": "Büyük Selçuklu KYK Sosyal Tesisler çevresi kampüs yaya yolu"
       },
       "geometry": {
         "type": "LineString",
         "coordinates": [
           [
-            32.5017081,
-            38.0206166
+            32.5013903,
+            38.0209236
           ],
           [
-            32.501894,
-            38.020736
+            32.5015065,
+            38.0208113
           ]
         ]
       }
@@ -688,31 +668,12 @@
         "type": "LineString",
         "coordinates": [
           [
-            32.5013903,
-            38.0209236
+            32.5015065,
+            38.0208113
           ],
           [
             32.5017081,
             38.0206166
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Hemşirelik Fakültesi ve Merkezi Derslik giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5094824,
-            38.0206521
-          ],
-          [
-            32.509216,
-            38.020855
           ]
         ]
       }
@@ -732,25 +693,6 @@
           [
             32.5088308,
             38.0201212
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Dilek Sabancı Devlet Konservatuvarı giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5147573,
-            38.0131675
-          ],
-          [
-            32.514811,
-            38.012638
           ]
         ]
       }
@@ -835,6 +777,21 @@
           [
             32.5122249,
             38.0161266
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Torku 19 Mayıs Arena çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5122249,
+            38.0161266
           ],
           [
             32.5120428,
@@ -900,6 +857,21 @@
           [
             32.5110197,
             38.0173784
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Atatürk Öğrenci Yurtları çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5110197,
+            38.0173784
           ],
           [
             32.5110258,
@@ -940,6 +912,21 @@
             32.5097141,
             38.0184625
           ],
+          [
+            32.5106865,
+            38.0177126
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "İsmetpaşa Caddesi kaldırımı (Atatürk Öğrenci Yurtları yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
           [
             32.5106865,
             38.0177126
@@ -992,44 +979,6 @@
     {
       "type": "Feature",
       "properties": {
-        "note": "Fen Edebiyat Kantini giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.505734,
-            38.025541
-          ],
-          [
-            32.505044,
-            38.025479
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Fen Edebiyat Binası (güney) giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5060332,
-            38.0252558
-          ],
-          [
-            32.505734,
-            38.025541
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
         "note": "Mareşal Fevzi Çakmak Caddesi kaldırımı (Fen Edebiyat Binası (güney) yakını)"
       },
       "geometry": {
@@ -1072,18 +1021,18 @@
     {
       "type": "Feature",
       "properties": {
-        "note": "Prof. Dr. Erol Güngör Kütüphanesi giriş bağlantı yolu"
+        "note": "Prof. Dr. Erol Güngör Kütüphanesi çevresi kampüs yaya yolu"
       },
       "geometry": {
         "type": "LineString",
         "coordinates": [
           [
-            32.5123946,
-            38.0242249
+            32.5130922,
+            38.0234341
           ],
           [
-            32.511963,
-            38.024178
+            32.5124691,
+            38.0239319
           ]
         ]
       }
@@ -1096,10 +1045,6 @@
       "geometry": {
         "type": "LineString",
         "coordinates": [
-          [
-            32.5130922,
-            38.0234341
-          ],
           [
             32.5124691,
             38.0239319
@@ -1161,6 +1106,21 @@
             32.512493,
             38.0229864
           ],
+          [
+            32.5123193,
+            38.0228886
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Celalbayar Caddesi kaldırımı (Vakıfbank yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
           [
             32.5123193,
             38.0228886
@@ -1273,8 +1233,8 @@
             38.0212203
           ],
           [
-            32.5094824,
-            38.0206521
+            32.5095359,
+            38.0206957
           ]
         ]
       }
@@ -1282,18 +1242,18 @@
     {
       "type": "Feature",
       "properties": {
-        "note": "Sakıp Sabancı Bilgisayar Merkezi giriş bağlantı yolu"
+        "note": "Celalbayar Caddesi kaldırımı (Hemşirelik Fakültesi ve Merkezi Derslik yakını)"
       },
       "geometry": {
         "type": "LineString",
         "coordinates": [
           [
-            32.5119637,
-            38.0249768
+            32.5095359,
+            38.0206957
           ],
           [
-            32.512477,
-            38.025326
+            32.5094824,
+            38.0206521
           ]
         ]
       }
@@ -1313,6 +1273,21 @@
           [
             32.5123549,
             38.0244514
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Prof. Dr. Erol Güngör Kütüphanesi çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5123549,
+            38.0244514
           ],
           [
             32.5123163,
@@ -1329,10 +1304,6 @@
           [
             32.5121162,
             38.0248377
-          ],
-          [
-            32.5119637,
-            38.0249768
           ]
         ]
       }
@@ -1340,18 +1311,18 @@
     {
       "type": "Feature",
       "properties": {
-        "note": "Tıp Fakültesi Acil giriş bağlantı yolu"
+        "note": "Prof. Dr. Erol Güngör Kütüphanesi çevresi kampüs yaya yolu"
       },
       "geometry": {
         "type": "LineString",
         "coordinates": [
           [
-            32.5129195,
-            38.0196056
+            32.5121162,
+            38.0248377
           ],
           [
-            32.51245,
-            38.019969
+            32.5119637,
+            38.0249768
           ]
         ]
       }
@@ -1368,6 +1339,21 @@
             32.5129195,
             38.0196056
           ],
+          [
+            32.5126922,
+            38.0194233
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Tıp Fakültesi Acil çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
           [
             32.5126922,
             38.0194233
@@ -1444,6 +1430,21 @@
           [
             32.5109912,
             38.0179183
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Uygulama Oteli çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5109912,
+            38.0179183
           ],
           [
             32.510898,
@@ -1497,25 +1498,6 @@
     {
       "type": "Feature",
       "properties": {
-        "note": "Fen Edebiyat Binası (kuzey) giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5070411,
-            38.0260656
-          ],
-          [
-            32.506497,
-            38.02648
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
         "note": "Hamdullah Suphi Tanrıöver Caddesi kaldırımı (Fen Edebiyat Binası (kuzey) yakını)"
       },
       "geometry": {
@@ -1547,10 +1529,6 @@
           [
             32.5075679,
             38.0263646
-          ],
-          [
-            32.508323,
-            38.0257672
           ]
         ]
       }
@@ -1558,37 +1536,18 @@
     {
       "type": "Feature",
       "properties": {
-        "note": "Alaeddin Keykubat Köşkü giriş bağlantı yolu"
+        "note": "Kazim Karabekir Caddesi kaldırımı (Fen Edebiyat Binası (kuzey) yakını)"
       },
       "geometry": {
         "type": "LineString",
         "coordinates": [
+          [
+            32.5075679,
+            38.0263646
+          ],
           [
             32.508323,
             38.0257672
-          ],
-          [
-            32.507587,
-            38.02519
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Yabancı Diller Yüksekokulu giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5084069,
-            38.027297
-          ],
-          [
-            32.50791,
-            38.0277
           ]
         ]
       }
@@ -1625,6 +1584,25 @@
             38.0268035
           ],
           [
+            32.5078898,
+            38.0268308
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Yabancı Diller Yüksekokulu çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5078898,
+            38.0268308
+          ],
+          [
             32.5081561,
             38.0271051
           ]
@@ -1646,10 +1624,6 @@
           [
             32.5077151,
             38.0266613
-          ],
-          [
-            32.5078686,
-            38.0268035
           ]
         ]
       }
@@ -1657,18 +1631,18 @@
     {
       "type": "Feature",
       "properties": {
-        "note": "İktisadi ve İdari Bilimler Fakültesi giriş bağlantı yolu"
+        "note": "Fen Edebiyat Binası (kuzey) çevresi kampüs yaya yolu"
       },
       "geometry": {
         "type": "LineString",
         "coordinates": [
           [
-            32.506893,
-            38.027614
+            32.5077151,
+            38.0266613
           ],
           [
-            32.506481,
-            38.027293
+            32.5078686,
+            38.0268035
           ]
         ]
       }
@@ -1711,6 +1685,40 @@
           [
             32.5076349,
             38.0269248
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Yabancı Diller Yüksekokulu çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5076349,
+            38.0269248
+          ],
+          [
+            32.5076613,
+            38.0268859
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Yabancı Diller Yüksekokulu çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5076613,
+            38.0268859
           ],
           [
             32.5076583,
@@ -1731,6 +1739,21 @@
             32.5076583,
             38.0268561
           ],
+          [
+            32.5076436,
+            38.0267916
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Fen Edebiyat Binası (kuzey) çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
           [
             32.5076436,
             38.0267916
@@ -1765,10 +1788,6 @@
           [
             32.5064752,
             38.0256045
-          ],
-          [
-            32.5060332,
-            38.0252558
           ]
         ]
       }
@@ -1776,18 +1795,18 @@
     {
       "type": "Feature",
       "properties": {
-        "note": "Merkez Yemekhane giriş bağlantı yolu"
+        "note": "Hamdullah Suphi Tanrıöver Caddesi kaldırımı (Fen Edebiyat Binası (güney) yakını)"
       },
       "geometry": {
         "type": "LineString",
         "coordinates": [
           [
-            32.5105576,
-            38.0254606
+            32.5064752,
+            38.0256045
           ],
           [
-            32.510991,
-            38.02512
+            32.5060332,
+            38.0252558
           ]
         ]
       }
@@ -1902,25 +1921,6 @@
     {
       "type": "Feature",
       "properties": {
-        "note": "İleri Teknoloji Araştırma ve Uygulama Merkezi giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5090643,
-            38.0277999
-          ],
-          [
-            32.508486,
-            38.028269
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
         "note": "Hamdullah Suphi Tanriover Caddesi kaldırımı (Yabancı Diller Yüksekokulu yakını)"
       },
       "geometry": {
@@ -1980,6 +1980,21 @@
             32.5109279,
             38.0169855
           ],
+          [
+            32.5111147,
+            38.0173069
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Atatürk Öğrenci Yurtları çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
           [
             32.5111147,
             38.0173069
@@ -2056,6 +2071,21 @@
           [
             32.5113062,
             38.0176767
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Atatürk Öğrenci Yurtları çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5113062,
+            38.0176767
           ],
           [
             32.5112219,
@@ -2118,6 +2148,21 @@
             32.5119335,
             38.0225754
           ],
+          [
+            32.512,
+            38.0225221
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Kazim Karabekir Caddesi kaldırımı (Vakıfbank yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
           [
             32.512,
             38.0225221
@@ -2200,6 +2245,25 @@
             38.0232581
           ],
           [
+            32.5116843,
+            38.0231883
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Vakıfbank çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5116843,
+            38.0231883
+          ],
+          [
             32.5121916,
             38.0227791
           ]
@@ -2233,6 +2297,21 @@
           [
             32.5102725,
             38.024327
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Merkez Yemekhane çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5102725,
+            38.024327
           ],
           [
             32.5115978,
@@ -2257,6 +2336,21 @@
             32.5132608,
             38.0198121
           ],
+          [
+            32.5131508,
+            38.019791
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Tıp Fakültesi Acil çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
           [
             32.5131508,
             38.019791
@@ -2329,10 +2423,6 @@
           [
             32.5116864,
             38.0222782
-          ],
-          [
-            32.511616,
-            38.022334
           ]
         ]
       }
@@ -2340,18 +2430,18 @@
     {
       "type": "Feature",
       "properties": {
-        "note": "Sosyal Bilimler MYO giriş bağlantı yolu"
+        "note": "Vakıfbank çevresi kampüs yaya yolu"
       },
       "geometry": {
         "type": "LineString",
         "coordinates": [
           [
-            32.5075945,
-            38.0231653
+            32.5116864,
+            38.0222782
           ],
           [
-            32.50807,
-            38.022845
+            32.511616,
+            38.022334
           ]
         ]
       }
@@ -2460,6 +2550,21 @@
           [
             32.5085264,
             38.0196751
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ismet Pasa Caddesi kaldırımı (Sağlık Bilimleri Fakültesi yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5085264,
+            38.0196751
           ],
           [
             32.5083975,
@@ -2480,6 +2585,40 @@
             32.5083975,
             38.0197685
           ],
+          [
+            32.5083659,
+            38.0197861
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ismet Pasa Caddesi kaldırımı (Alaaddin Öğrenci Yurdu yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5083659,
+            38.0197861
+          ],
+          [
+            32.5079425,
+            38.0200583
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ismet Pasa Caddesi kaldırımı (Alaaddin Öğrenci Yurdu yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
           [
             32.5079425,
             38.0200583
@@ -2523,6 +2662,21 @@
             32.5096092,
             38.0185434
           ],
+          [
+            32.5095713,
+            38.0184755
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Uygulama Oteli çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
           [
             32.5095713,
             38.0184755
@@ -2572,37 +2726,18 @@
     {
       "type": "Feature",
       "properties": {
-        "note": "Atatürk Öğrenci Yurtları giriş bağlantı yolu"
+        "note": "Uygulama Oteli çevresi kampüs yaya yolu"
       },
       "geometry": {
         "type": "LineString",
         "coordinates": [
           [
-            32.509454,
-            38.0164838
+            32.5095525,
+            38.0184418
           ],
           [
-            32.50961,
-            38.016485
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Spor Bilimleri (BESYO) giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5114007,
-            38.0161237
-          ],
-          [
-            32.511403,
-            38.015714
+            32.5095951,
+            38.0184575
           ]
         ]
       }
@@ -2616,10 +2751,6 @@
         "type": "LineString",
         "coordinates": [
           [
-            32.5095525,
-            38.0184418
-          ],
-          [
             32.5095951,
             38.0184575
           ],
@@ -2630,44 +2761,6 @@
           [
             32.5097141,
             38.0184625
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "İletişim Fakültesi giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5101799,
-            38.0212203
-          ],
-          [
-            32.509923,
-            38.021416
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Torku 19 Mayıs Arena giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5120428,
-            38.016126
-          ],
-          [
-            32.512045,
-            38.015731
           ]
         ]
       }
@@ -2688,6 +2781,21 @@
             32.5084067,
             38.0233168
           ],
+          [
+            32.50868,
+            38.0230955
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Mareşal Fevzi Çakmak Caddesi kaldırımı (Sosyal Bilimler MYO yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
           [
             32.50868,
             38.0230955
@@ -2731,6 +2839,25 @@
             38.0224428
           ],
           [
+            32.5095476,
+            38.0223914
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Mareşal Fevzi Çakmak Caddesi kaldırımı (Diş Hekimliği Fakültesi yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5095476,
+            38.0223914
+          ],
+          [
             32.5096051,
             38.0223447
           ]
@@ -2759,26 +2886,7 @@
     {
       "type": "Feature",
       "properties": {
-        "note": "Konya Teknik Üniversitesi Mühendislik Fakültesi giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.509851,
-            38.026669
-          ],
-          [
-            32.509975,
-            38.026388
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Kampüs Camii giriş bağlantı yolu"
+        "note": "Mehmet Akif Ersoy Caddesi kaldırımı (Kampüs Camii yakını)"
       },
       "geometry": {
         "type": "LineString",
@@ -2788,8 +2896,8 @@
             38.0266091
           ],
           [
-            32.512519,
-            38.026619
+            32.5114552,
+            38.0269855
           ]
         ]
       }
@@ -2803,12 +2911,27 @@
         "type": "LineString",
         "coordinates": [
           [
-            32.5114609,
-            38.0266091
-          ],
-          [
             32.5114552,
             38.0269855
+          ],
+          [
+            32.5116059,
+            38.0271407
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Mehmet Akif Ersoy Caddesi kaldırımı (Kampüs Camii yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5116059,
+            38.0271407
           ],
           [
             32.5116454,
@@ -2878,44 +3001,6 @@
     {
       "type": "Feature",
       "properties": {
-        "note": "Ayışığı giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5095268,
-            38.0272823
-          ],
-          [
-            32.509851,
-            38.026669
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Veteriner Fakültesi giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5131252,
-            38.0284489
-          ],
-          [
-            32.512588,
-            38.028867
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
         "note": "Mehmet Akif Ersoy Caddesi kaldırımı (Veteriner Fakültesi yakını)"
       },
       "geometry": {
@@ -2970,25 +3055,6 @@
           [
             32.5121263,
             38.0276372
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Teknoloji Fakültesi giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5096347,
-            38.0291087
-          ],
-          [
-            32.509155,
-            38.028767
           ]
         ]
       }
@@ -3117,6 +3183,25 @@
             38.028623
           ],
           [
+            32.5093596,
+            38.0280258
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Hamdullah Suphi Tanriover Caddesi kaldırımı (İleri Teknoloji Araştırma ve Uygulama Merkezi yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5093596,
+            38.0280258
+          ],
+          [
             32.5090643,
             38.0277999
           ]
@@ -3138,25 +3223,6 @@
           [
             32.510191,
             38.0286312
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Lojmanlar giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5139677,
-            38.0306279
-          ],
-          [
-            32.513854,
-            38.030718
           ]
         ]
       }
@@ -3269,8 +3335,8 @@
             38.0284489
           ],
           [
-            32.5133689,
-            38.0286432
+            32.5132685,
+            38.0285631
           ]
         ]
       }
@@ -3278,18 +3344,18 @@
     {
       "type": "Feature",
       "properties": {
-        "note": "Rektörlük giriş bağlantı yolu"
+        "note": "Mehmet Akif Ersoy Caddesi kaldırımı (Veteriner Fakültesi yakını)"
       },
       "geometry": {
         "type": "LineString",
         "coordinates": [
           [
-            32.514798,
-            38.0256732
+            32.5132685,
+            38.0285631
           ],
           [
-            32.513981,
-            38.025673
+            32.5133689,
+            38.0286432
           ]
         ]
       }
@@ -3345,6 +3411,40 @@
             38.0238497
           ],
           [
+            32.5134869,
+            38.0237387
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Celalbayar Caddesi kaldırımı (Eczacılık Fakültesi yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5134869,
+            38.0237387
+          ],
+          [
+            32.5133478,
+            38.0236338
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Celalbayar Caddesi kaldırımı (Eczacılık Fakültesi yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
             32.5133478,
             38.0236338
           ],
@@ -3389,6 +3489,21 @@
           [
             32.5141516,
             38.0242405
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Celalbayar Caddesi kaldırımı (Eczacılık Fakültesi yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5141516,
+            38.0242405
           ],
           [
             32.5138118,
@@ -3412,25 +3527,6 @@
           [
             32.5147985,
             38.0247301
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Galaksi Olimpik Yüzme Havuzu giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5122039,
-            38.0126637
-          ],
-          [
-            32.51172,
-            38.012657
           ]
         ]
       }
@@ -3557,25 +3653,6 @@
     {
       "type": "Feature",
       "properties": {
-        "note": "Tramvay Kampüs Hareket Merkezi giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5140544,
-            38.0198527
-          ],
-          [
-            32.51466,
-            38.019378
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
         "note": "Galaksi Olimpik Yüzme Havuzu çevresi kampüs yaya yolu"
       },
       "geometry": {
@@ -3588,25 +3665,6 @@
           [
             32.5121937,
             38.0131189
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "KYK Cumhuriyet Yurdu giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5089599,
-            38.0144775
-          ],
-          [
-            32.50897,
-            38.015047
           ]
         ]
       }
@@ -3708,101 +3766,6 @@
     {
       "type": "Feature",
       "properties": {
-        "note": "Sağlık Hizmetleri MYO giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5094842,
-            38.0224428
-          ],
-          [
-            32.51006,
-            38.022883
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Diş Hekimliği Fakültesi giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5096051,
-            38.0223447
-          ],
-          [
-            32.509157,
-            38.022002
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Sultan Alparslan Kültür Merkezi giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.51006,
-            38.022883
-          ],
-          [
-            32.510464,
-            38.02281
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Enstitüler Binası giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5088607,
-            38.0229489
-          ],
-          [
-            32.50952,
-            38.023453
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Sanat ve Tasarım Fakültesi giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5074573,
-            38.0230389
-          ],
-          [
-            32.506872,
-            38.023433
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
         "note": "Sosyal Bilimler MYO çevresi kampüs yaya yolu"
       },
       "geometry": {
@@ -3815,82 +3778,6 @@
           [
             32.5075945,
             38.0231653
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Selçuk Üniversitesi Müzesi giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5138118,
-            38.023984
-          ],
-          [
-            32.51329,
-            38.024413
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Eczacılık Fakültesi giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5136339,
-            38.0238497
-          ],
-          [
-            32.513979,
-            38.023566
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Vakıfbank giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.512493,
-            38.0229864
-          ],
-          [
-            32.512312,
-            38.023186
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Gökkuşağı AVM giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5142885,
-            38.0224753
-          ],
-          [
-            32.51388,
-            38.022159
           ]
         ]
       }
@@ -3917,44 +3804,6 @@
     {
       "type": "Feature",
       "properties": {
-        "note": "EspressoLab giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5115978,
-            38.0232581
-          ],
-          [
-            32.511894,
-            38.023486
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "PTT giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.511894,
-            38.023486
-          ],
-          [
-            32.512063,
-            38.023359
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
         "note": "Yahya Kemal Beyatlı Caddesi kaldırımı (Merkez Yemekhane yakını)"
       },
       "geometry": {
@@ -3967,25 +3816,6 @@
           [
             32.5096422,
             38.0247709
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ziraat Fakültesi giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5098938,
-            38.0300127
-          ],
-          [
-            32.510289,
-            38.029717
           ]
         ]
       }
@@ -4049,6 +3879,25 @@
             38.0308202
           ],
           [
+            32.5096492,
+            38.0308169
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Gıda Mühendisliği Prof. Dr. Adem Elgün Araştırma Laboratuvarı çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5096492,
+            38.0308169
+          ],
+          [
             32.5096774,
             38.030816
           ],
@@ -4078,25 +3927,6 @@
           [
             32.5093485,
             38.0313347
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Gıda Mühendisliği Prof. Dr. Adem Elgün Araştırma Laboratuvarı giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5093485,
-            38.0313347
-          ],
-          [
-            32.509589,
-            38.031153
           ]
         ]
       }
@@ -4154,25 +3984,6 @@
           [
             32.5089649,
             38.0310204
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Teknik Bilimler MYO giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5056331,
-            38.0294974
-          ],
-          [
-            32.505864,
-            38.029654
           ]
         ]
       }
@@ -4627,18 +4438,18 @@
     {
       "type": "Feature",
       "properties": {
-        "note": "Güzel Sanatlar Fakültesi giriş bağlantı yolu"
+        "note": "Güzel Sanatlar Fakültesi çevresi kampüs yaya yolu"
       },
       "geometry": {
         "type": "LineString",
         "coordinates": [
           [
-            32.5041703,
-            38.0278222
+            32.5044189,
+            38.0275825
           ],
           [
-            32.503812,
-            38.027832
+            32.5041689,
+            38.0277892
           ]
         ]
       }
@@ -4651,10 +4462,6 @@
       "geometry": {
         "type": "LineString",
         "coordinates": [
-          [
-            32.5044189,
-            38.0275825
-          ],
           [
             32.5041689,
             38.0277892
@@ -4727,11 +4534,41 @@
           [
             32.5037066,
             38.0234599
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ismet Pasa Caddesi kaldırımı (Fen Edebiyat Kantini yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5037066,
+            38.0234599
           ],
           [
             32.5036906,
             38.0235095
           ],
+          [
+            32.5036627,
+            38.0235606
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ismet Pasa Caddesi kaldırımı (Fen Edebiyat Kantini yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
           [
             32.5036627,
             38.0235606
@@ -5017,11 +4854,41 @@
           [
             32.5034382,
             38.0235063
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "İsmetpaşa Caddesi kaldırımı (Fen Edebiyat Kantini yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5034382,
+            38.0235063
           ],
           [
             32.5034658,
             38.0234375
           ],
+          [
+            32.503482,
+            38.0234052
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "İsmetpaşa Caddesi kaldırımı (Fen Edebiyat Kantini yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
           [
             32.503482,
             38.0234052
@@ -5074,25 +4941,6 @@
     {
       "type": "Feature",
       "properties": {
-        "note": "Büyük Selçuklu KYK Yurdu B Blok giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5021121,
-            38.0202263
-          ],
-          [
-            32.501903,
-            38.020092
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
         "note": "Büyük Selçuklu KYK Yurdu B Blok çevresi kampüs yaya yolu"
       },
       "geometry": {
@@ -5112,18 +4960,18 @@
     {
       "type": "Feature",
       "properties": {
-        "note": "Büyük Selçuklu KYK Yurdu C Blok giriş bağlantı yolu"
+        "note": "Büyük Selçuklu KYK Yurdu C Blok çevresi kampüs yaya yolu"
       },
       "geometry": {
         "type": "LineString",
         "coordinates": [
           [
-            32.5024151,
-            38.0194986
+            32.5021121,
+            38.0202263
           ],
           [
-            32.50204,
-            38.019478
+            32.5023165,
+            38.0200288
           ]
         ]
       }
@@ -5136,10 +4984,6 @@
       "geometry": {
         "type": "LineString",
         "coordinates": [
-          [
-            32.5021121,
-            38.0202263
-          ],
           [
             32.5023165,
             38.0200288
@@ -5308,18 +5152,22 @@
     {
       "type": "Feature",
       "properties": {
-        "note": "Tıp Fakültesi Hastanesi giriş bağlantı yolu"
+        "note": "Teknoloji Fakültesi B Blok önündeki yaya yolu"
       },
       "geometry": {
         "type": "LineString",
         "coordinates": [
           [
-            32.5130209,
-            38.0212198
+            32.508865,
+            38.02804
           ],
           [
-            32.512501,
-            38.020813
+            32.508985,
+            38.02815
+          ],
+          [
+            32.509115,
+            38.02825
           ]
         ]
       }
@@ -5327,18 +5175,5143 @@
     {
       "type": "Feature",
       "properties": {
-        "note": "Tıp Fakültesi Poliklinikleri giriş bağlantı yolu"
+        "note": "Teknoloji Fakültesi A Blok ön cephesindeki yaya yolu"
       },
       "geometry": {
         "type": "LineString",
         "coordinates": [
           [
-            32.512501,
-            38.020813
+            32.509115,
+            38.02825
           ],
           [
-            32.511787,
-            38.021078
+            32.5091437,
+            38.0282732
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Teknoloji Fakültesi A Blok ön cephesindeki yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5091437,
+            38.0282732
+          ],
+          [
+            32.509162,
+            38.028288
+          ],
+          [
+            32.509449,
+            38.028513
+          ],
+          [
+            32.509624,
+            38.02864
+          ],
+          [
+            32.509545,
+            38.028675
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Teknoloji Fakültesi önündeki meydandan caddeye bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.509115,
+            38.02825
+          ],
+          [
+            32.5093596,
+            38.0280258
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ali Fuat Cebesoy Caddesi kaldırımı (Amfitiyatro yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5066907,
+            38.0246813
+          ],
+          [
+            32.506001,
+            38.0241428
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ali Fuat Cebesoy Caddesi kaldırımı (Amfitiyatro yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.506001,
+            38.0241428
+          ],
+          [
+            32.5048116,
+            38.0232142
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Gıda Mühendisliği Prof. Dr. Adem Elgün Araştırma Laboratuvarı çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5071614,
+            38.0320219
+          ],
+          [
+            32.5071262,
+            38.032346
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ardıçlı Yolu kaldırımı (Gıda Mühendisliği Prof. Dr. Adem Elgün Araştırma Laboratuvarı yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5071614,
+            38.0320219
+          ],
+          [
+            32.5068302,
+            38.0321852
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ardıçlı Yolu kaldırımı (Gıda Mühendisliği Prof. Dr. Adem Elgün Araştırma Laboratuvarı yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5071614,
+            38.0320219
+          ],
+          [
+            32.5088365,
+            38.0311224
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Gıda Mühendisliği Prof. Dr. Adem Elgün Araştırma Laboratuvarı çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5071262,
+            38.032346
+          ],
+          [
+            32.5070107,
+            38.0334111
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Gıda Mühendisliği Prof. Dr. Adem Elgün Araştırma Laboratuvarı çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5071262,
+            38.032346
+          ],
+          [
+            32.5069988,
+            38.0322391
+          ],
+          [
+            32.5068302,
+            38.0321852
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Gıda Mühendisliği Prof. Dr. Adem Elgün Araştırma Laboratuvarı çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5070107,
+            38.0334111
+          ],
+          [
+            32.5069784,
+            38.0335269
+          ],
+          [
+            32.5069392,
+            38.033639
+          ],
+          [
+            32.5069092,
+            38.0337192
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "AraYol1 kaldırımı (Gıda Mühendisliği Prof. Dr. Adem Elgün Araştırma Laboratuvarı yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5070107,
+            38.0334111
+          ],
+          [
+            32.5064635,
+            38.0337684
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Gıda Mühendisliği Prof. Dr. Adem Elgün Araştırma Laboratuvarı çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5070107,
+            38.0334111
+          ],
+          [
+            32.5073618,
+            38.0335154
+          ],
+          [
+            32.5073636,
+            38.0336046
+          ],
+          [
+            32.5072276,
+            38.0337922
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Gıda Mühendisliği Prof. Dr. Adem Elgün Araştırma Laboratuvarı çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5069092,
+            38.0337192
+          ],
+          [
+            32.506871,
+            38.0338446
+          ],
+          [
+            32.5067848,
+            38.0340927
+          ],
+          [
+            32.5067167,
+            38.0341759
+          ],
+          [
+            32.5066081,
+            38.0342249
+          ],
+          [
+            32.5064848,
+            38.0342741
+          ],
+          [
+            32.5063691,
+            38.0343191
+          ],
+          [
+            32.5061431,
+            38.0344006
+          ],
+          [
+            32.5059362,
+            38.0345164
+          ],
+          [
+            32.5058055,
+            38.0346139
+          ],
+          [
+            32.5056885,
+            38.0346997
+          ],
+          [
+            32.5054925,
+            38.0347758
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "AraYol1 kaldırımı (Gıda Mühendisliği Prof. Dr. Adem Elgün Araştırma Laboratuvarı yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5069092,
+            38.0337192
+          ],
+          [
+            32.5072276,
+            38.0337922
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "AraYol1 kaldırımı (Gıda Mühendisliği Prof. Dr. Adem Elgün Araştırma Laboratuvarı yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5069092,
+            38.0337192
+          ],
+          [
+            32.506705,
+            38.0337841
+          ],
+          [
+            32.5065241,
+            38.0337906
+          ],
+          [
+            32.5064635,
+            38.0337684
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "AraYol2 kaldırımı (Gıda Mühendisliği Prof. Dr. Adem Elgün Araştırma Laboratuvarı yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5054925,
+            38.0347758
+          ],
+          [
+            32.5054598,
+            38.0347587
+          ],
+          [
+            32.5053858,
+            38.0347115
+          ],
+          [
+            32.5052962,
+            38.0346585
+          ],
+          [
+            32.5052039,
+            38.0345946
+          ],
+          [
+            32.5051381,
+            38.0345275
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "AraYol3 kaldırımı (Teknik Bilimler MYO yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5023909,
+            38.0335213
+          ],
+          [
+            32.5024181,
+            38.0336838
+          ],
+          [
+            32.5024739,
+            38.0338072
+          ],
+          [
+            32.5027018,
+            38.0341014
+          ],
+          [
+            32.5028455,
+            38.0342885
+          ],
+          [
+            32.5029549,
+            38.0344671
+          ],
+          [
+            32.5031337,
+            38.034685
+          ],
+          [
+            32.5032643,
+            38.0347601
+          ],
+          [
+            32.503444,
+            38.0348289
+          ],
+          [
+            32.5037958,
+            38.0349146
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ardıçlı Yolu kaldırımı (Teknik Bilimler MYO yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5023909,
+            38.0335213
+          ],
+          [
+            32.5045765,
+            38.0330895
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "AraYol4 kaldırımı (Teknik Bilimler MYO yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5037958,
+            38.0349146
+          ],
+          [
+            32.5040552,
+            38.0347115
+          ],
+          [
+            32.5041318,
+            38.03467
+          ],
+          [
+            32.5042084,
+            38.0346534
+          ],
+          [
+            32.5043674,
+            38.0347026
+          ],
+          [
+            32.5047433,
+            38.0348754
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Celalbayar Caddesi kaldırımı (Eczacılık Fakültesi yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5141516,
+            38.0242405
+          ],
+          [
+            32.5138124,
+            38.0239845
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Celalbayar Caddesi kaldırımı (Eczacılık Fakültesi yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5138124,
+            38.0239845
+          ],
+          [
+            32.5133478,
+            38.0236338
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Vakıfbank çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5147997,
+            38.0220656
+          ],
+          [
+            32.5142899,
+            38.0224742
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Vakıfbank çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5142899,
+            38.0224742
+          ],
+          [
+            32.5130922,
+            38.0234341
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ziya Gökalp Caddesi kaldırımı (Rektörlük yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5147997,
+            38.0220656
+          ],
+          [
+            32.5147985,
+            38.0247301
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ziya Gökalp Caddesi kaldırımı (Tramvay Kampüs Hareket Merkezi yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5147997,
+            38.0220656
+          ],
+          [
+            32.5148691,
+            38.0206234
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Prof. Dr. Erol Güngör Kütüphanesi çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5124691,
+            38.0239319
+          ],
+          [
+            32.5123964,
+            38.0242145
+          ],
+          [
+            32.5123723,
+            38.024352
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Prof. Dr. Erol Güngör Kütüphanesi çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5123723,
+            38.024352
+          ],
+          [
+            32.5123549,
+            38.0244514
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Merkez Yemekhane çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5121162,
+            38.0248377
+          ],
+          [
+            32.5119733,
+            38.024968
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Merkez Yemekhane çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5119733,
+            38.024968
+          ],
+          [
+            32.5116403,
+            38.0252718
+          ],
+          [
+            32.5113484,
+            38.0255581
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Mehmet Akif Ersoy Caddesi kaldırımı (Merkez Yemekhane yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5113484,
+            38.0255581
+          ],
+          [
+            32.5112723,
+            38.0256619
+          ],
+          [
+            32.5111961,
+            38.0257861
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Mehmet Akif Ersoy Caddesi kaldırımı (Merkez Yemekhane yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5113484,
+            38.0255581
+          ],
+          [
+            32.5112106,
+            38.0256253
+          ],
+          [
+            32.5111361,
+            38.0256476
+          ],
+          [
+            32.5110751,
+            38.0256565
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Kazım Karabekir Caddesi kaldırımı (Yabancı Diller Yüksekokulu yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5057819,
+            38.028499
+          ],
+          [
+            32.5065137,
+            38.0279161
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Kazım Karabekir Caddesi kaldırımı (Yabancı Diller Yüksekokulu yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5065137,
+            38.0279161
+          ],
+          [
+            32.506893,
+            38.027614
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Kazım Karabekir Caddesi kaldırımı (Yabancı Diller Yüksekokulu yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.506893,
+            38.027614
+          ],
+          [
+            32.5075363,
+            38.0271016
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Hamdullah Suphi Tanriover Caddesi kaldırımı (Yabancı Diller Yüksekokulu yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5075363,
+            38.0271016
+          ],
+          [
+            32.5076742,
+            38.0270098
+          ],
+          [
+            32.5078083,
+            38.026955
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Lojman arkayol kaldırımı (Lojmanlar yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5120033,
+            38.0310765
+          ],
+          [
+            32.5132133,
+            38.0312606
+          ],
+          [
+            32.5141123,
+            38.0313488
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Lojman arkayol kaldırımı (Lojmanlar yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5141123,
+            38.0313488
+          ],
+          [
+            32.5148152,
+            38.0313929
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Lojmanlar1 kaldırımı (Lojmanlar yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5141123,
+            38.0313488
+          ],
+          [
+            32.5128924,
+            38.0303738
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ziya Gökalp Caddesi kaldırımı (Lojmanlar yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5148152,
+            38.0313929
+          ],
+          [
+            32.5148049,
+            38.0312828
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Lojmanlar2 kaldırımı (Lojmanlar yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5132664,
+            38.0300793
+          ],
+          [
+            32.5148049,
+            38.0312828
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ziya Gökalp Caddesi kaldırımı (Lojmanlar yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5148049,
+            38.0312828
+          ],
+          [
+            32.5147932,
+            38.0306672
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Lojmanlar3 kaldırımı (Lojmanlar yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5136765,
+            38.0297504
+          ],
+          [
+            32.5147932,
+            38.0306672
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ziya Gökalp Caddesi kaldırımı (Veteriner Fakültesi yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5147932,
+            38.0306672
+          ],
+          [
+            32.5147755,
+            38.0288743
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Mehmet Akif Ersoy Caddesi kaldırımı (Kampüs Camii yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5113998,
+            38.0261263
+          ],
+          [
+            32.5114531,
+            38.026208
+          ],
+          [
+            32.5114707,
+            38.0262792
+          ],
+          [
+            32.5114614,
+            38.0265753
+          ],
+          [
+            32.5114552,
+            38.0269855
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Mehmet Akif Ersoy Caddesi kaldırımı (Merkez Yemekhane yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5113998,
+            38.0261263
+          ],
+          [
+            32.5110127,
+            38.0258113
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Mehmet Akif Ersoy Caddesi kaldırımı (Merkez Yemekhane yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5113998,
+            38.0261263
+          ],
+          [
+            32.511288,
+            38.0259936
+          ],
+          [
+            32.5112031,
+            38.0258802
+          ],
+          [
+            32.5111935,
+            38.0258332
+          ],
+          [
+            32.5111961,
+            38.0257861
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Mehmet Akif Ersoy Caddesi kaldırımı (Veteriner Fakültesi yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5128035,
+            38.0281924
+          ],
+          [
+            32.5133689,
+            38.0286432
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Veteriner Fakültesi çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5133689,
+            38.0286432
+          ],
+          [
+            32.5135465,
+            38.0284897
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Rauf Orbay Caddesi kaldırımı (Merkez Yemekhane yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.510725,
+            38.0255927
+          ],
+          [
+            32.5105633,
+            38.025465
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Rauf Orbay Caddesi kaldırımı (Merkez Yemekhane yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5105633,
+            38.025465
+          ],
+          [
+            32.5101665,
+            38.0251517
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Mehmet Akif Ersoy Caddesi kaldırımı (Merkez Yemekhane yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.510725,
+            38.0255927
+          ],
+          [
+            32.5108245,
+            38.0256683
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Mehmet Akif Ersoy Caddesi kaldırımı (Merkez Yemekhane yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5108245,
+            38.0256683
+          ],
+          [
+            32.5110127,
+            38.0258113
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Mehmet Akif Ersoy Caddesi kaldırımı (Merkez Yemekhane yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.510725,
+            38.0255927
+          ],
+          [
+            32.5107988,
+            38.0256192
+          ],
+          [
+            32.5109019,
+            38.0256495
+          ],
+          [
+            32.5109873,
+            38.0256588
+          ],
+          [
+            32.5110751,
+            38.0256565
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Atatürk Öğrenci Yurtları çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5143991,
+            38.0201256
+          ],
+          [
+            32.51406,
+            38.0198571
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Atatürk Öğrenci Yurtları çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.51406,
+            38.0198571
+          ],
+          [
+            32.5113062,
+            38.0176767
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Uygulama Oteli çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5113062,
+            38.0176767
+          ],
+          [
+            32.5109912,
+            38.0179183
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Torku 19 Mayıs Arena çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5108201,
+            38.0152648
+          ],
+          [
+            32.5128181,
+            38.0152741
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Süleyman Nazif Caddesi kaldırımı (Teknoloji Fakültesi A Blok yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5092294,
+            38.0294617
+          ],
+          [
+            32.5101389,
+            38.0286696
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Veterinerlik arkayol kaldırımı (Gıda Mühendisliği Prof. Dr. Adem Elgün Araştırma Laboratuvarı yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5092294,
+            38.0294617
+          ],
+          [
+            32.5098895,
+            38.0300091
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Veterinerlik arkayol kaldırımı (Gıda Mühendisliği Prof. Dr. Adem Elgün Araştırma Laboratuvarı yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5098895,
+            38.0300091
+          ],
+          [
+            32.5109008,
+            38.0308478
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ziraat1 kaldırımı (Lojmanlar yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5114843,
+            38.0304157
+          ],
+          [
+            32.5121797,
+            38.0309206
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ziya Gökalp Caddesi kaldırımı (Rektörlük yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5147976,
+            38.0265967
+          ],
+          [
+            32.5147985,
+            38.0247301
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Vakıfbank çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5148691,
+            38.0206234
+          ],
+          [
+            32.5122589,
+            38.0227249
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "İsmetpaşa Caddesi kaldırımı (Gıda Mühendisliği Prof. Dr. Adem Elgün Araştırma Laboratuvarı yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5104378,
+            38.0324098
+          ],
+          [
+            32.5088365,
+            38.0311224
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Gıda Mühendisliği Prof. Dr. Adem Elgün Araştırma Laboratuvarı çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5104378,
+            38.0324098
+          ],
+          [
+            32.5104197,
+            38.0324423
+          ],
+          [
+            32.5104176,
+            38.0324616
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Gıda Mühendisliği Prof. Dr. Adem Elgün Araştırma Laboratuvarı çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5104378,
+            38.0324098
+          ],
+          [
+            32.5104687,
+            38.0323834
+          ],
+          [
+            32.5105088,
+            38.0323664
+          ],
+          [
+            32.5105538,
+            38.0323606
+          ],
+          [
+            32.5106127,
+            38.0323728
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "İsmetpaşa Caddesi kaldırımı (Gıda Mühendisliği Prof. Dr. Adem Elgün Araştırma Laboratuvarı yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5088365,
+            38.0311224
+          ],
+          [
+            32.5079494,
+            38.0304274
+          ],
+          [
+            32.5069341,
+            38.0296653
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Vakıfbank çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5141752,
+            38.0203043
+          ],
+          [
+            32.5129925,
+            38.0212423
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Vakıfbank çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5129925,
+            38.0212423
+          ],
+          [
+            32.5125101,
+            38.0216249
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Vakıfbank çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5125101,
+            38.0216249
+          ],
+          [
+            32.5116864,
+            38.0222782
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Sağlık Bilimleri Fakültesi çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5116864,
+            38.0222782
+          ],
+          [
+            32.5092418,
+            38.0203765
+          ],
+          [
+            32.5086048,
+            38.0198893
+          ],
+          [
+            32.5085401,
+            38.01983
+          ],
+          [
+            32.5085324,
+            38.01979
+          ],
+          [
+            32.5086036,
+            38.0197383
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Vakıfbank çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5116864,
+            38.0222782
+          ],
+          [
+            32.512,
+            38.0225221
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Gıda Mühendisliği Prof. Dr. Adem Elgün Araştırma Laboratuvarı çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5107998,
+            38.031092
+          ],
+          [
+            32.5107387,
+            38.0311561
+          ],
+          [
+            32.5106166,
+            38.0312203
+          ],
+          [
+            32.510413,
+            38.0313459
+          ],
+          [
+            32.5103383,
+            38.0314501
+          ],
+          [
+            32.5103281,
+            38.0315009
+          ],
+          [
+            32.510418,
+            38.0315981
+          ],
+          [
+            32.5105812,
+            38.0317474
+          ],
+          [
+            32.510682,
+            38.031806
+          ],
+          [
+            32.5107504,
+            38.0318003
+          ],
+          [
+            32.5109003,
+            38.0317058
+          ],
+          [
+            32.511216,
+            38.0314486
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Gıda Mühendisliği Prof. Dr. Adem Elgün Araştırma Laboratuvarı çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5107998,
+            38.031092
+          ],
+          [
+            32.5107188,
+            38.030955
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Gıda Mühendisliği Prof. Dr. Adem Elgün Araştırma Laboratuvarı çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5107998,
+            38.031092
+          ],
+          [
+            32.511216,
+            38.0314486
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Gıda Mühendisliği Prof. Dr. Adem Elgün Araştırma Laboratuvarı çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.511216,
+            38.0314486
+          ],
+          [
+            32.5114197,
+            38.0315436
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Veteriner Fakültesi çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5135465,
+            38.0284897
+          ],
+          [
+            32.5136466,
+            38.0284215
+          ],
+          [
+            32.5137264,
+            38.0284429
+          ],
+          [
+            32.5138689,
+            38.0285618
+          ],
+          [
+            32.5139096,
+            38.0285859
+          ],
+          [
+            32.5142829,
+            38.0283707
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Veteriner Fakültesi çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5135465,
+            38.0284897
+          ],
+          [
+            32.5135277,
+            38.0283731
+          ],
+          [
+            32.5135684,
+            38.0282875
+          ],
+          [
+            32.5138229,
+            38.028063
+          ],
+          [
+            32.5140447,
+            38.0278914
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Veteriner Fakültesi çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5140447,
+            38.0278914
+          ],
+          [
+            32.5142829,
+            38.0283707
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Veteriner Fakültesi çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5140447,
+            38.0278914
+          ],
+          [
+            32.5143372,
+            38.027665
+          ],
+          [
+            32.5144661,
+            38.0281141
+          ],
+          [
+            32.5144712,
+            38.0281876
+          ],
+          [
+            32.514456,
+            38.0282491
+          ],
+          [
+            32.5142829,
+            38.0283707
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Teknoloji Fakültesi B Blok çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5079546,
+            38.026291
+          ],
+          [
+            32.5086827,
+            38.0268657
+          ],
+          [
+            32.509858,
+            38.0278349
+          ],
+          [
+            32.5096422,
+            38.027901
+          ],
+          [
+            32.5090797,
+            38.0274463
+          ],
+          [
+            32.5080447,
+            38.0266444
+          ],
+          [
+            32.5078174,
+            38.0264439
+          ],
+          [
+            32.5079252,
+            38.0263238
+          ],
+          [
+            32.5079546,
+            38.026291
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Alaeddin Keykubat Köşkü çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5079546,
+            38.026291
+          ],
+          [
+            32.5083765,
+            38.0259587
+          ],
+          [
+            32.5084171,
+            38.0256927
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Gıda Mühendisliği Prof. Dr. Adem Elgün Araştırma Laboratuvarı çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5104176,
+            38.0324616
+          ],
+          [
+            32.5103411,
+            38.0324953
+          ],
+          [
+            32.5101803,
+            38.0327977
+          ],
+          [
+            32.5099932,
+            38.0331114
+          ],
+          [
+            32.5098782,
+            38.0332744
+          ],
+          [
+            32.5100915,
+            38.0331076
+          ],
+          [
+            32.5103286,
+            38.0328693
+          ],
+          [
+            32.5104631,
+            38.0327425
+          ],
+          [
+            32.5105604,
+            38.0326505
+          ],
+          [
+            32.5105741,
+            38.0325763
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Gıda Mühendisliği Prof. Dr. Adem Elgün Araştırma Laboratuvarı çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5104176,
+            38.0324616
+          ],
+          [
+            32.5104159,
+            38.0324777
+          ],
+          [
+            32.5104267,
+            38.0325122
+          ],
+          [
+            32.5104512,
+            38.032542
+          ],
+          [
+            32.5104865,
+            38.0325641
+          ],
+          [
+            32.510529,
+            38.0325759
+          ],
+          [
+            32.5105741,
+            38.0325763
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Kazim Karabekir Caddesi kaldırımı (Fen Edebiyat Binası (kuzey) yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5084171,
+            38.0256927
+          ],
+          [
+            32.5083214,
+            38.0257684
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Kazim Karabekir Caddesi kaldırımı (Fen Edebiyat Binası (kuzey) yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5083214,
+            38.0257684
+          ],
+          [
+            32.5075679,
+            38.0263646
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ardıçlı Yolu kaldırımı (Teknik Bilimler MYO yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5045765,
+            38.0330895
+          ],
+          [
+            32.5050418,
+            38.0330006
+          ],
+          [
+            32.5052475,
+            38.0329343
+          ],
+          [
+            32.505851,
+            38.0326681
+          ],
+          [
+            32.5068302,
+            38.0321852
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "AraYol2 kaldırımı (Teknik Bilimler MYO yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5045765,
+            38.0330895
+          ],
+          [
+            32.5046548,
+            38.0333278
+          ],
+          [
+            32.5050866,
+            38.0344506
+          ],
+          [
+            32.5051381,
+            38.0345275
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Sağlık Bilimleri Fakültesi çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5081998,
+            38.0196766
+          ],
+          [
+            32.5081955,
+            38.019707
+          ],
+          [
+            32.5082039,
+            38.0197368
+          ],
+          [
+            32.508224,
+            38.0197629
+          ],
+          [
+            32.5082537,
+            38.0197825
+          ],
+          [
+            32.5082899,
+            38.0197935
+          ],
+          [
+            32.5083287,
+            38.0197948
+          ],
+          [
+            32.5083659,
+            38.0197861
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Celalbayar Caddesi kaldırımı (Vakıfbank yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5125446,
+            38.0230154
+          ],
+          [
+            32.5123193,
+            38.0228886
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Celalbayar Caddesi kaldırımı (Vakıfbank yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5125446,
+            38.0230154
+          ],
+          [
+            32.5122589,
+            38.0227249
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Alaaddin Öğrenci Yurdu çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5038509,
+            38.0211774
+          ],
+          [
+            32.5040493,
+            38.0208096
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Alaaddin Öğrenci Yurdu çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5040493,
+            38.0208096
+          ],
+          [
+            32.5041302,
+            38.0206598
+          ],
+          [
+            32.5044448,
+            38.0207866
+          ],
+          [
+            32.5045551,
+            38.0208427
+          ],
+          [
+            32.5040242,
+            38.0213623
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Alaaddin Öğrenci Yurdu çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5038509,
+            38.0211774
+          ],
+          [
+            32.5038016,
+            38.0211719
+          ],
+          [
+            32.5037612,
+            38.0211798
+          ],
+          [
+            32.5037327,
+            38.0211939
+          ],
+          [
+            32.503706,
+            38.0212191
+          ],
+          [
+            32.5036939,
+            38.0212426
+          ],
+          [
+            32.5036907,
+            38.0212753
+          ],
+          [
+            32.5037019,
+            38.0213068
+          ],
+          [
+            32.5037228,
+            38.0213307
+          ],
+          [
+            32.5037561,
+            38.0213503
+          ],
+          [
+            32.5038108,
+            38.0213603
+          ],
+          [
+            32.5038449,
+            38.0213562
+          ],
+          [
+            32.5038819,
+            38.0213413
+          ],
+          [
+            32.5039126,
+            38.0213144
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Celalbayar Caddesi kaldırımı (Sağlık Bilimleri Fakültesi yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5105845,
+            38.0215499
+          ],
+          [
+            32.5088319,
+            38.0201221
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Celalbayar Caddesi kaldırımı (Sağlık Bilimleri Fakültesi yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5088319,
+            38.0201221
+          ],
+          [
+            32.5085531,
+            38.019895
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Mareşal Fevzi Çakmak Caddesi kaldırımı (Sosyal Bilimler MYO yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5105845,
+            38.0215499
+          ],
+          [
+            32.5095931,
+            38.0223544
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Mareşal Fevzi Çakmak Caddesi kaldırımı (Sosyal Bilimler MYO yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5095931,
+            38.0223544
+          ],
+          [
+            32.5094744,
+            38.0224508
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Mareşal Fevzi Çakmak Caddesi kaldırımı (Sosyal Bilimler MYO yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5094744,
+            38.0224508
+          ],
+          [
+            32.50868,
+            38.0230955
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Spor Bilimleri (BESYO) çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5122249,
+            38.0161266
+          ],
+          [
+            32.5120446,
+            38.016126
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Spor Bilimleri (BESYO) çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5120446,
+            38.016126
+          ],
+          [
+            32.5108219,
+            38.0161217
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Hamdullah Suphi Tanriover Caddesi kaldırımı (Yabancı Diller Yüksekokulu yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5101402,
+            38.028623
+          ],
+          [
+            32.5081561,
+            38.0271051
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Yabancı Diller Yüksekokulu çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5081561,
+            38.0271051
+          ],
+          [
+            32.5078686,
+            38.0268035
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Hamdullah Suphi Tanriover Caddesi kaldırımı (Yabancı Diller Yüksekokulu yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5081561,
+            38.0271051
+          ],
+          [
+            32.5079845,
+            38.0270111
+          ],
+          [
+            32.5079076,
+            38.0269745
+          ],
+          [
+            32.5078083,
+            38.026955
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Spor Bilimleri (BESYO) çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5109279,
+            38.0169855
+          ],
+          [
+            32.5110797,
+            38.0170624
+          ],
+          [
+            32.5111965,
+            38.0170882
+          ],
+          [
+            32.5113018,
+            38.017091
+          ],
+          [
+            32.5113967,
+            38.0170714
+          ],
+          [
+            32.5114425,
+            38.0170601
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Spor Bilimleri (BESYO) çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5114425,
+            38.0170601
+          ],
+          [
+            32.5114941,
+            38.0170473
+          ],
+          [
+            32.5115867,
+            38.0170115
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Atatürk Öğrenci Yurtları çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5114425,
+            38.0170601
+          ],
+          [
+            32.5111147,
+            38.0173069
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "İsmetpaşa Caddesi kaldırımı (Atatürk Öğrenci Yurtları yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5115867,
+            38.0170115
+          ],
+          [
+            32.5111385,
+            38.0173479
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Hamdullah Suphi Tanrıöver Caddesi kaldırımı (Fen Edebiyat Binası (güney) yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5074835,
+            38.026426
+          ],
+          [
+            32.5064752,
+            38.0256045
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Tıp Fakültesi Acil çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5131508,
+            38.019791
+          ],
+          [
+            32.5126922,
+            38.0194233
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Yabancı Diller Yüksekokulu çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5078083,
+            38.026955
+          ],
+          [
+            32.5077705,
+            38.026958
+          ],
+          [
+            32.5077334,
+            38.0269515
+          ],
+          [
+            32.5077008,
+            38.0269361
+          ],
+          [
+            32.5076759,
+            38.0269135
+          ],
+          [
+            32.5076613,
+            38.0268859
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Yabancı Diller Yüksekokulu çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5078083,
+            38.026955
+          ],
+          [
+            32.507843,
+            38.0269428
+          ],
+          [
+            32.5078711,
+            38.0269227
+          ],
+          [
+            32.5078908,
+            38.0268944
+          ],
+          [
+            32.5078973,
+            38.0268626
+          ],
+          [
+            32.5078898,
+            38.0268308
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Celalbayar Caddesi kaldırımı (Vakıfbank yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5119335,
+            38.0225754
+          ],
+          [
+            32.5120377,
+            38.022597
+          ],
+          [
+            32.5121804,
+            38.0226783
+          ],
+          [
+            32.5122081,
+            38.0226951
+          ],
+          [
+            32.5122589,
+            38.0227249
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Vakıfbank çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5122589,
+            38.0227249
+          ],
+          [
+            32.5121916,
+            38.0227791
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Vakıfbank çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5122589,
+            38.0227249
+          ],
+          [
+            32.5122146,
+            38.0226898
+          ],
+          [
+            32.5121901,
+            38.0226705
+          ],
+          [
+            32.5121514,
+            38.0226398
+          ],
+          [
+            32.512,
+            38.0225221
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Tıp Fakültesi Acil çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5134325,
+            38.0198417
+          ],
+          [
+            32.5128504,
+            38.0193726
+          ],
+          [
+            32.5126637,
+            38.019226
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Uygulama Oteli çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5098612,
+            38.0187851
+          ],
+          [
+            32.5098062,
+            38.0187378
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Sağlık Bilimleri Fakültesi çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5098612,
+            38.0187851
+          ],
+          [
+            32.5086036,
+            38.0197383
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Uygulama Oteli çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5098612,
+            38.0187851
+          ],
+          [
+            32.5109912,
+            38.0179183
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ismet Pasa Caddesi kaldırımı (Sağlık Bilimleri Fakültesi yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5085264,
+            38.0196751
+          ],
+          [
+            32.5083975,
+            38.0197685
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Sağlık Bilimleri Fakültesi çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5085264,
+            38.0196751
+          ],
+          [
+            32.5083465,
+            38.0195415
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Sağlık Bilimleri Fakültesi çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5085264,
+            38.0196751
+          ],
+          [
+            32.5086036,
+            38.0197383
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ismet Pasa Caddesi kaldırımı (Sağlık Bilimleri Fakültesi yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5083975,
+            38.0197685
+          ],
+          [
+            32.5079425,
+            38.0200583
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Atatürk Öğrenci Yurtları çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.510898,
+            38.0178673
+          ],
+          [
+            32.5108003,
+            38.0178535
+          ],
+          [
+            32.5107434,
+            38.0178263
+          ],
+          [
+            32.5107129,
+            38.0177879
+          ],
+          [
+            32.5106865,
+            38.0177126
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Yabancı Diller Yüksekokulu çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5076349,
+            38.0269248
+          ],
+          [
+            32.5076583,
+            38.0268561
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Yabancı Diller Yüksekokulu çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5076583,
+            38.0268561
+          ],
+          [
+            32.5076436,
+            38.0267916
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Yabancı Diller Yüksekokulu çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5077151,
+            38.0266613
+          ],
+          [
+            32.5078686,
+            38.0268035
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "İsmetpaşa Caddesi kaldırımı (Sağlık Bilimleri Fakültesi yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.50787,
+            38.0199098
+          ],
+          [
+            32.5082431,
+            38.0196269
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "İsmetpaşa Caddesi kaldırımı (Sağlık Bilimleri Fakültesi yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5082431,
+            38.0196269
+          ],
+          [
+            32.5083465,
+            38.0195415
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Sağlık Bilimleri Fakültesi çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5083465,
+            38.0195415
+          ],
+          [
+            32.5082829,
+            38.0194942
+          ],
+          [
+            32.5082691,
+            38.0194858
+          ],
+          [
+            32.5085532,
+            38.0192813
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "İsmetpaşa Caddesi kaldırımı (Atatürk Öğrenci Yurtları yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5109802,
+            38.0174694
+          ],
+          [
+            32.5111385,
+            38.0173479
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Vakıfbank çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5102725,
+            38.024327
+          ],
+          [
+            32.5121916,
+            38.0227791
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "AraYol1 kaldırımı (Gıda Mühendisliği Prof. Dr. Adem Elgün Araştırma Laboratuvarı yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5051381,
+            38.0345275
+          ],
+          [
+            32.5052627,
+            38.0344632
+          ],
+          [
+            32.5054229,
+            38.0343991
+          ],
+          [
+            32.5055583,
+            38.0343705
+          ],
+          [
+            32.5057469,
+            38.0343357
+          ],
+          [
+            32.5058906,
+            38.0342974
+          ],
+          [
+            32.5060345,
+            38.0342138
+          ],
+          [
+            32.5061374,
+            38.0341364
+          ],
+          [
+            32.5062281,
+            38.0340526
+          ],
+          [
+            32.5063397,
+            38.0339008
+          ],
+          [
+            32.5064635,
+            38.0337684
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "AraYol1 kaldırımı (Teknik Bilimler MYO yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5051381,
+            38.0345275
+          ],
+          [
+            32.5047433,
+            38.0348754
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Hemşirelik Fakültesi ve Merkezi Derslik çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5109378,
+            38.0203046
+          ],
+          [
+            32.5103317,
+            38.0198374
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Tıp Fakültesi Poliklinikleri çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5109378,
+            38.0203046
+          ],
+          [
+            32.5110774,
+            38.020194
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Hemşirelik Fakültesi ve Merkezi Derslik çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5109378,
+            38.0203046
+          ],
+          [
+            32.5107862,
+            38.0204246
+          ],
+          [
+            32.5101931,
+            38.019947
+          ],
+          [
+            32.5103317,
+            38.0198374
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Hemşirelik Fakültesi ve Merkezi Derslik çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5103317,
+            38.0198374
+          ],
+          [
+            32.510479,
+            38.0197209
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Hemşirelik Fakültesi ve Merkezi Derslik çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5110774,
+            38.020194
+          ],
+          [
+            32.510479,
+            38.0197209
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Tıp Fakültesi Acil çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5110774,
+            38.020194
+          ],
+          [
+            32.5124809,
+            38.0190825
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Tıp Fakültesi Acil çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.510479,
+            38.0197209
+          ],
+          [
+            32.5118719,
+            38.0186192
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Gıda Mühendisliği Prof. Dr. Adem Elgün Araştırma Laboratuvarı çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5105741,
+            38.0325763
+          ],
+          [
+            32.5106169,
+            38.0325653
+          ],
+          [
+            32.5106398,
+            38.0325517
+          ],
+          [
+            32.5106529,
+            38.0325439
+          ],
+          [
+            32.5106785,
+            38.0325142
+          ],
+          [
+            32.5106903,
+            38.0324795
+          ],
+          [
+            32.5106871,
+            38.0324437
+          ],
+          [
+            32.5106692,
+            38.0324106
+          ],
+          [
+            32.5106387,
+            38.032384
+          ],
+          [
+            32.5106127,
+            38.0323728
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ismet Pasa Caddesi kaldırımı (Gıda Mühendisliği Prof. Dr. Adem Elgün Araştırma Laboratuvarı yakını)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5106127,
+            38.0323728
+          ],
+          [
+            32.5089795,
+            38.0310316
+          ],
+          [
+            32.5089649,
+            38.0310204
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Atatürk Öğrenci Yurtları çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5111147,
+            38.0173069
+          ],
+          [
+            32.5110197,
+            38.0173784
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Uygulama Oteli çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5110197,
+            38.0173784
+          ],
+          [
+            32.5095951,
+            38.0184575
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Uygulama Oteli çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5095951,
+            38.0184575
+          ],
+          [
+            32.5095713,
+            38.0184755
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Uygulama Oteli çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5095713,
+            38.0184755
+          ],
+          [
+            32.5085532,
+            38.0192813
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Merkez Yemekhane çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5110127,
+            38.0258113
+          ],
+          [
+            32.5110422,
+            38.0258276
+          ],
+          [
+            32.5110766,
+            38.0258359
+          ],
+          [
+            32.5111126,
+            38.0258355
+          ],
+          [
+            32.5111466,
+            38.0258263
+          ],
+          [
+            32.5111754,
+            38.0258093
+          ],
+          [
+            32.5111961,
+            38.0257861
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Merkez Yemekhane çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5110127,
+            38.0258113
+          ],
+          [
+            32.5109909,
+            38.0257883
+          ],
+          [
+            32.5109792,
+            38.0257611
+          ],
+          [
+            32.510979,
+            38.0257324
+          ],
+          [
+            32.5109901,
+            38.0257051
+          ],
+          [
+            32.5110115,
+            38.0256819
+          ],
+          [
+            32.511041,
+            38.0256651
+          ],
+          [
+            32.5110751,
+            38.0256565
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Merkez Yemekhane çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5111961,
+            38.0257861
+          ],
+          [
+            32.5112067,
+            38.0257592
+          ],
+          [
+            32.5112063,
+            38.0257311
+          ],
+          [
+            32.511195,
+            38.0257044
+          ],
+          [
+            32.5111738,
+            38.0256817
+          ],
+          [
+            32.5111448,
+            38.0256652
+          ],
+          [
+            32.5111108,
+            38.0256565
+          ],
+          [
+            32.5110751,
+            38.0256565
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Veteriner Fakültesi çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5149047,
+            38.0278312
+          ],
+          [
+            32.5148288,
+            38.0277966
+          ],
+          [
+            32.5147856,
+            38.027751
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Rektörlük çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5149047,
+            38.0278312
+          ],
+          [
+            32.5149076,
+            38.0276926
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Veteriner Fakültesi çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5149047,
+            38.0278312
+          ],
+          [
+            32.5147825,
+            38.028154
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Veteriner Fakültesi çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5147856,
+            38.027751
+          ],
+          [
+            32.5148419,
+            38.0277034
+          ],
+          [
+            32.5149076,
+            38.0276926
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Rektörlük çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5149076,
+            38.0276926
+          ],
+          [
+            32.5147899,
+            38.0273939
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Büyük Selçuklu KYK Yurdu B Blok çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.501051,
+            38.0212514
+          ],
+          [
+            32.5013776,
+            38.0209359
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Büyük Selçuklu KYK Yurdu B Blok çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5013776,
+            38.0209359
+          ],
+          [
+            32.5018178,
+            38.0205106
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Büyük Selçuklu KYK Yurdu B Blok çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5018178,
+            38.0205106
+          ],
+          [
+            32.5023165,
+            38.0200288
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Büyük Selçuklu KYK Yurdu C Blok çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5024151,
+            38.0194986
+          ],
+          [
+            32.502233,
+            38.019427
+          ],
+          [
+            32.5021742,
+            38.0193839
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Büyük Selçuklu KYK Yurdu C Blok çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5021742,
+            38.0193839
+          ],
+          [
+            32.5022637,
+            38.0193603
+          ],
+          [
+            32.5023716,
+            38.019399
+          ],
+          [
+            32.5024508,
+            38.0194313
+          ],
+          [
+            32.5024529,
+            38.0194878
+          ],
+          [
+            32.5024151,
+            38.0194986
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Hukuk Fakültesi çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5036627,
+            38.0235606
+          ],
+          [
+            32.5036206,
+            38.0235779
+          ],
+          [
+            32.5035721,
+            38.0235845
+          ],
+          [
+            32.5035254,
+            38.0235809
+          ],
+          [
+            32.5034871,
+            38.0235684
+          ],
+          [
+            32.50346,
+            38.0235448
+          ],
+          [
+            32.5034382,
+            38.0235063
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Hukuk Fakültesi çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.503482,
+            38.0234052
+          ],
+          [
+            32.5035179,
+            38.0233881
+          ],
+          [
+            32.5035581,
+            38.0233829
+          ],
+          [
+            32.5036066,
+            38.0233874
+          ],
+          [
+            32.5036449,
+            38.023405
+          ],
+          [
+            32.5036776,
+            38.0234322
+          ],
+          [
+            32.5037066,
+            38.0234599
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Teknik Bilimler MYO çevresi kampüs yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.5056794,
+            38.0294516
+          ],
+          [
+            32.5056223,
+            38.0294087
+          ],
+          [
+            32.5060032,
+            38.02913
+          ],
+          [
+            32.5060538,
+            38.0290914
+          ],
+          [
+            32.5061699,
+            38.0290054
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Teknoloji Fakültesi B Blok önündeki yaya yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.508865,
+            38.02804
+          ],
+          [
+            32.508813,
+            38.027985
+          ],
+          [
+            32.50874,
+            38.0279
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Teknoloji Fakültesi B Blok ana giriş rampası"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.508865,
+            38.02804
+          ],
+          [
+            32.50882,
+            38.028045
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Alaaddin Öğrenci Yurdu, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.503866,
+            38.020748
+          ],
+          [
+            32.5040493,
+            38.0208096
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Alaeddin Keykubat Köşkü giriş bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.507587,
+            38.02519
+          ],
+          [
+            32.5083214,
+            38.0257684
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Amfitiyatro giriş bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.506018,
+            38.022388
+          ],
+          [
+            32.5059311,
+            38.0226809
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Atatürk Öğrenci Yurtları, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.509672,
+            38.016497
+          ],
+          [
+            32.509454,
+            38.0164838
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ayışığı, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.509825,
+            38.026488
+          ],
+          [
+            32.5108245,
+            38.0256683
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Spor Bilimleri (BESYO), Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.511406,
+            38.015926
+          ],
+          [
+            32.5114007,
+            38.0161237
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Dilek Sabancı Devlet Konservatuvarı, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.514774,
+            38.013016
+          ],
+          [
+            32.5147573,
+            38.0131675
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Diş Hekimliği Fakültesi, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.509169,
+            38.021996
+          ],
+          [
+            32.5091814,
+            38.0221042
+          ],
+          [
+            32.5093338,
+            38.0222265
+          ],
+          [
+            32.509368,
+            38.0222535
+          ],
+          [
+            32.5095476,
+            38.0223914
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Eczacılık Fakültesi, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.51369,
+            38.023571
+          ],
+          [
+            32.5134869,
+            38.0237387
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Enstitüler Binası, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.509399,
+            38.02338
+          ],
+          [
+            32.5088607,
+            38.0229489
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "EspressoLab, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.511792,
+            38.023417
+          ],
+          [
+            32.5115978,
+            38.0232581
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Fen Edebiyat Binası (güney), Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.505709,
+            38.025539
+          ],
+          [
+            32.5054655,
+            38.0253596
+          ],
+          [
+            32.5056267,
+            38.025244
+          ],
+          [
+            32.5060332,
+            38.0252558
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Fen Edebiyat Kantini, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.505215,
+            38.025531
+          ],
+          [
+            32.5056267,
+            38.025244
+          ],
+          [
+            32.5060332,
+            38.0252558
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Fen Edebiyat Binası (kuzey), Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.506231,
+            38.026697
+          ],
+          [
+            32.506249,
+            38.0267391
+          ],
+          [
+            32.5061001,
+            38.0270168
+          ],
+          [
+            32.506221,
+            38.027297
+          ],
+          [
+            32.5061179,
+            38.0275241
+          ],
+          [
+            32.5061167,
+            38.0276001
+          ],
+          [
+            32.5061452,
+            38.0276237
+          ],
+          [
+            32.5064375,
+            38.0278563
+          ],
+          [
+            32.5064717,
+            38.0278833
+          ],
+          [
+            32.5065137,
+            38.0279161
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Gıda Mühendisliği Prof. Dr. Adem Elgün Araştırma Laboratuvarı giriş bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.509589,
+            38.031153
+          ],
+          [
+            32.5096633,
+            38.0310871
+          ],
+          [
+            32.5096492,
+            38.0308169
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Gökkuşağı AVM, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.514192,
+            38.022398
+          ],
+          [
+            32.5142899,
+            38.0224742
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Güzel Sanatlar Fakültesi, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.504046,
+            38.027792
+          ],
+          [
+            32.5041689,
+            38.0277892
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Hemşirelik Fakültesi ve Merkezi Derslik, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.509393,
+            38.020805
+          ],
+          [
+            32.5095359,
+            38.0206957
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Hukuk Fakültesi, Hukuk Fakültesi Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.505569,
+            38.024468
+          ],
+          [
+            32.5055814,
+            38.0244777
+          ],
+          [
+            32.506001,
+            38.0241428
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "İktisadi ve İdari Bilimler Fakültesi, B Blok Arka Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.506856,
+            38.027585
+          ],
+          [
+            32.506893,
+            38.027614
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "İktisadi ve İdari Bilimler Fakültesi, A Blok Ön Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.506856,
+            38.027585
+          ],
+          [
+            32.506893,
+            38.027614
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "İletişim Fakültesi, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.510057,
+            38.021316
+          ],
+          [
+            32.5101799,
+            38.0212203
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Kampüs Camii, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.512141,
+            38.026817
+          ],
+          [
+            32.5116059,
+            38.0271407
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Konya Teknik Üniversitesi Mühendislik Fakültesi, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.509732,
+            38.026766
+          ],
+          [
+            32.5095268,
+            38.0272823
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Büyük Selçuklu KYK Yurdu A Blok, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.501575,
+            38.020855
+          ],
+          [
+            32.5015492,
+            38.0208389
+          ],
+          [
+            32.5015065,
+            38.0208113
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Büyük Selçuklu KYK Yurdu B Blok, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.501695,
+            38.02037
+          ],
+          [
+            32.5017067,
+            38.020439
+          ],
+          [
+            32.5018178,
+            38.0205106
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Büyük Selçuklu KYK Yurdu C Blok giriş bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.502071,
+            38.01947
+          ],
+          [
+            32.5021402,
+            38.0193744
+          ],
+          [
+            32.5021742,
+            38.0193839
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Büyük Selçuklu KYK Sosyal Tesisler, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.501415,
+            38.02096
+          ],
+          [
+            32.5013776,
+            38.0209359
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "KYK Cumhuriyet Yurdu, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.508848,
+            38.014616
+          ],
+          [
+            32.5089599,
+            38.0144775
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Lojmanlar giriş bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.513854,
+            38.030718
+          ],
+          [
+            32.5139677,
+            38.0306279
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Prof. Dr. Erol Güngör Kütüphanesi, Kütüphane Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.512226,
+            38.024336
+          ],
+          [
+            32.5123723,
+            38.024352
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Milli Teknoloji Atölyesi (MTA Hangarı), MTA Hangarı Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.50871,
+            38.02861
+          ],
+          [
+            32.5087267,
+            38.0285946
+          ],
+          [
+            32.5091437,
+            38.0282732
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Galaksi Olimpik Yüzme Havuzu, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.512019,
+            38.012661
+          ],
+          [
+            32.5122039,
+            38.0126637
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "PTT, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.511983,
+            38.023419
+          ],
+          [
+            32.5116843,
+            38.0231883
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Rektörlük, Protokol Girişi Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.514217,
+            38.025668
+          ],
+          [
+            32.514798,
+            38.0256732
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Sağlık Bilimleri Fakültesi, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.50867,
+            38.020246
+          ],
+          [
+            32.5088319,
+            38.0201221
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Sağlık Hizmetleri MYO, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.509855,
+            38.022743
+          ],
+          [
+            32.5094744,
+            38.0224508
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Sakıp Sabancı Bilgisayar Merkezi, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.512291,
+            38.025185
+          ],
+          [
+            32.5119733,
+            38.024968
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Sanat ve Tasarım Fakültesi giriş bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.506872,
+            38.023433
+          ],
+          [
+            32.5067376,
+            38.0233286
+          ],
+          [
+            32.5069697,
+            38.0231619
+          ],
+          [
+            32.5074573,
+            38.0230389
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Sosyal Bilimler MYO, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.507773,
+            38.023023
+          ],
+          [
+            32.5075945,
+            38.0231653
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Sultan Alparslan Kültür Merkezi, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.510163,
+            38.022792
+          ],
+          [
+            32.5095931,
+            38.0223544
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Teknik Bilimler MYO, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.505587,
+            38.029534
+          ],
+          [
+            32.5056331,
+            38.0294974
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Tıp Fakültesi Acil, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.512708,
+            38.019756
+          ],
+          [
+            32.5129195,
+            38.0196056
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Tıp Fakültesi Hastanesi, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.512516,
+            38.020868
+          ],
+          [
+            32.5129925,
+            38.0212423
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Tıp Fakültesi Poliklinikleri, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.511952,
+            38.02103
+          ],
+          [
+            32.5119338,
+            38.0210301
+          ],
+          [
+            32.5119516,
+            38.0211862
+          ],
+          [
+            32.5125101,
+            38.0216249
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Torku 19 Mayıs Arena, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.512045,
+            38.016057
+          ],
+          [
+            32.5120446,
+            38.016126
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Tramvay Kampüs Hareket Merkezi, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.514571,
+            38.019455
+          ],
+          [
+            32.51406,
+            38.0198571
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Selçuk Üniversitesi Müzesi, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.513515,
+            38.02423
+          ],
+          [
+            32.5138124,
+            38.0239845
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Uygulama Oteli, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.508828,
+            38.018766
+          ],
+          [
+            32.5087199,
+            38.0188251
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Vakıfbank, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.512397,
+            38.02314
+          ],
+          [
+            32.5125446,
+            38.0230154
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Veteriner Fakültesi, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.512733,
+            38.029058
+          ],
+          [
+            32.5130064,
+            38.0287695
+          ],
+          [
+            32.5130406,
+            38.0287425
+          ],
+          [
+            32.5132195,
+            38.0286014
+          ],
+          [
+            32.5132685,
+            38.0285631
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Yabancı Diller Yüksekokulu, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.508133,
+            38.027509
+          ],
+          [
+            32.5084069,
+            38.027297
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Merkez Yemekhane, Kuzey Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.510785,
+            38.02529
+          ],
+          [
+            32.5105633,
+            38.025465
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "note": "Ziraat Fakültesi, Ana Giriş Rampası bağlantı yolu"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.510217,
+            38.029763
+          ],
+          [
+            32.5098895,
+            38.0300091
           ]
         ]
       }
@@ -5379,823 +10352,6 @@
         "coordinates": [
           32.506872,
           38.02334
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Teknoloji Fakültesi A Blok giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.509155,
-            38.028767
-          ],
-          [
-            32.509396,
-            38.028638
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Yan Servis Girişi Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.507587,
-            38.02519
-          ],
-          [
-            32.507745,
-            38.025295
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.509975,
-            38.026388
-          ],
-          [
-            32.509825,
-            38.026488
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5114007,
-            38.0161237
-          ],
-          [
-            32.511406,
-            38.015926
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5147573,
-            38.0131675
-          ],
-          [
-            32.514774,
-            38.013016
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.513979,
-            38.023566
-          ],
-          [
-            32.51369,
-            38.023571
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.50952,
-            38.023453
-          ],
-          [
-            32.509399,
-            38.02338
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.511894,
-            38.023486
-          ],
-          [
-            32.511792,
-            38.023417
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.505044,
-            38.025479
-          ],
-          [
-            32.505215,
-            38.025531
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.506497,
-            38.02648
-          ],
-          [
-            32.506231,
-            38.026697
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Yan Servis Girişi Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.509589,
-            38.031153
-          ],
-          [
-            32.50949,
-            38.03121
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5142885,
-            38.0224753
-          ],
-          [
-            32.514192,
-            38.022398
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5041703,
-            38.0278222
-          ],
-          [
-            32.504046,
-            38.027792
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.509216,
-            38.020855
-          ],
-          [
-            32.509393,
-            38.020805
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Hukuk Fakültesi Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.505295,
-            38.024685
-          ],
-          [
-            32.505569,
-            38.024468
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.508486,
-            38.028269
-          ],
-          [
-            32.508548,
-            38.028201
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5101799,
-            38.0212203
-          ],
-          [
-            32.510057,
-            38.021316
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.512519,
-            38.026619
-          ],
-          [
-            32.512141,
-            38.026817
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.509851,
-            38.026669
-          ],
-          [
-            32.509732,
-            38.026766
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5089599,
-            38.0144775
-          ],
-          [
-            32.508848,
-            38.014616
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Kütüphane Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5123946,
-            38.0242249
-          ],
-          [
-            32.512226,
-            38.024336
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5122039,
-            38.0126637
-          ],
-          [
-            32.512019,
-            38.012661
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.512063,
-            38.023359
-          ],
-          [
-            32.511983,
-            38.023419
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Protokol Girişi Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.513981,
-            38.025673
-          ],
-          [
-            32.514217,
-            38.025668
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.508541,
-            38.020342
-          ],
-          [
-            32.50867,
-            38.020246
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.51006,
-            38.022883
-          ],
-          [
-            32.509855,
-            38.022743
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.512477,
-            38.025326
-          ],
-          [
-            32.512291,
-            38.025185
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Yan Servis Girişi Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.506872,
-            38.023433
-          ],
-          [
-            32.507141,
-            38.023293
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5075945,
-            38.0231653
-          ],
-          [
-            32.507773,
-            38.023023
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.51006,
-            38.022883
-          ],
-          [
-            32.510163,
-            38.022792
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5129195,
-            38.0196056
-          ],
-          [
-            32.512708,
-            38.019756
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.511787,
-            38.021078
-          ],
-          [
-            32.511952,
-            38.02103
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.51466,
-            38.019378
-          ],
-          [
-            32.514571,
-            38.019455
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.51329,
-            38.024413
-          ],
-          [
-            32.513515,
-            38.02423
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.5087199,
-            38.0188251
-          ],
-          [
-            32.508828,
-            38.018766
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.512312,
-            38.023186
-          ],
-          [
-            32.512397,
-            38.02314
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.512588,
-            38.028867
-          ],
-          [
-            32.512733,
-            38.029058
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Ana Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.50791,
-            38.0277
-          ],
-          [
-            32.508133,
-            38.027509
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Kuzey Giriş Rampası bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.510991,
-            38.02512
-          ],
-          [
-            32.510785,
-            38.02529
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Teknoloji Fakültesi B Blok giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.508548,
-            38.028201
-          ],
-          [
-            32.508985,
-            38.02815
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Teknoloji Fakültesi B Blok giriş rampasına"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.508985,
-            38.02815
-          ],
-          [
-            32.50876,
-            38.02814
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "Milli Teknoloji Atölyesi (MTA Hangarı) giriş bağlantı yolu"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.508486,
-            38.028269
-          ],
-          [
-            32.50871,
-            38.02861
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "note": "MTA Hangarı giriş rampasına"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            32.50871,
-            38.02861
-          ],
-          [
-            32.508544,
-            38.028665
-          ]
         ]
       }
     }
