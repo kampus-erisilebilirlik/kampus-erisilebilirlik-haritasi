@@ -23,7 +23,7 @@ Harita ve liste (#14), nokta ve bina detayı (#15), filtre (#16), "en yakın" (#
 | Eğim ölçer (ekip) | ✓ (K7, K8) | ✓ (K7) | ✓ | ✓ | ✓ | ✓ | ✓ | Bekliyor |
 | Sorun bildir | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Bekliyor |
 | Basamaksız rota | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Bekliyor |
-| Yönetici | Ekran yapılınca (#5) | | | | | | | |
+| Yönetici | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Bekliyor |
 
 Jest'te ekran okuyucu sorgularıyla (`getByRole`, `getByLabelText`) yazılmış erişilebilirlik testleri:
 
