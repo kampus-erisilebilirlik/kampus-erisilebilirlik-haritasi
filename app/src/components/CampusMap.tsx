@@ -7,7 +7,7 @@ import MapView, { Marker, Polyline, PROVIDER_GOOGLE, type LatLng, type Region } 
 import { CAMPUS_MIN_ZOOM, CAMPUS_REGION, mapBounds, toLatLng, type MapSelection } from "@/lib/campus";
 import { accessScoreIcon, pointTypeIcon } from "@/lib/icons";
 import { accessScoreLabel, pointStatusLabel, pointTypeLabel } from "@/lib/labels";
-import { darkMapStyle, highContrastMapStyle } from "@/lib/mapStyle";
+import { darkMapStyle, highContrastMapStyle, lightMapStyle } from "@/lib/mapStyle";
 import { floorLabel, pointA11yLabel } from "@/lib/points";
 import type { Building, PathEdge, PathNode, Point } from "@/lib/schemas";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -156,7 +156,7 @@ export function CampusMap({
       initialRegion={CAMPUS_REGION}
       minZoomLevel={CAMPUS_MIN_ZOOM}
       userInterfaceStyle={theme.isDark ? "dark" : "light"}
-      customMapStyle={theme.highContrast ? highContrastMapStyle : theme.isDark ? darkMapStyle : []}
+      customMapStyle={theme.highContrast ? highContrastMapStyle : theme.isDark ? darkMapStyle : lightMapStyle}
       onMapReady={() => setReady(true)}
       onRegionChangeComplete={handleRegionChangeComplete}
       onPress={() => onSelect(null)}
@@ -262,6 +262,8 @@ export function CampusMap({
       })}
       {points.map((point) => {
         const selected = selection?.kind === "point" && selection.id === point.id;
+        // Kampüs görünümünde yalnızca binalar; noktalar yakınlaşınca (ya da seçiliyse) çizilir
+        if (!zoomedIn && !selected) return null;
         const buildingName = point.building_id ? buildingNames.get(point.building_id) : undefined;
         const statusColor = colors.status[point.status];
         return (

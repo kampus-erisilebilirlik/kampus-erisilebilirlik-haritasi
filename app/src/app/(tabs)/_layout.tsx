@@ -50,8 +50,9 @@ export default function TabsLayout() {
           borderTopWidth: 1,
           borderTopColor: highContrast ? colors.border : colors.divider,
           paddingTop: 6,
-          height: 62,
         },
+        // Varsayılan simge kutusu dar; seçili sekme vurgusu (56x32) sığsın
+        tabBarIconStyle: { width: 56, height: 32 },
         tabBarLabelStyle: { fontSize: 12, fontWeight: "600", marginBottom: 4 },
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textMuted,
@@ -69,8 +70,8 @@ export default function TabsLayout() {
             tabBarIcon: ({ focused }) => (
               <View
                 style={{
-                  paddingHorizontal: 14,
-                  paddingVertical: 3,
+                  width: 56,
+                  height: 32,
                   borderRadius: radius.pill,
                   backgroundColor: focused ? colors.primarySoft : "transparent",
                   alignItems: "center",
