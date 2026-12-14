@@ -29,3 +29,9 @@ export const darkMapStyle: MapStyleElement[] = [
   { featureType: "water", elementType: "geometry", stylers: [{ color: "#0C2233" }] },
   { featureType: "transit", stylers: [{ visibility: "off" }] },
 ];
+
+// Android'de boş dizi önceki (koyu) stili temizlemiyor; açık temada stil açıkça yeniden verilir
+export const lightMapStyle: MapStyleElement[] = [
+  { featureType: "poi.business", stylers: [{ visibility: "off" }] },
+  { featureType: "transit", stylers: [{ visibility: "off" }] },
+];
