@@ -48,6 +48,42 @@ describe("planRoute", () => {
     ]);
   });
 
+  it("bina içindeki asansörde en yakın yola değil binanın kapısından geçerek gider", () => {
+    // Asansöre en yakın düğüm b(220) ama binanın kapısı giris(0)
+    const elevator = {
+      id: "ic-asansor",
+      type: "elevator",
+      building_id: "teknoloji",
+      lat: north(215),
+      lng: 32.5,
+    } as Point;
+    const route = planRoute(nodes, edges, elevator, here(100));
+    expect(route).toMatchObject({
+      kind: "found",
+      distanceM: expect.closeTo(315, 0),
+      indoorTarget: { latitude: elevator.lat, longitude: 32.5 },
+    });
+    // Ağda kendi düğümü olan noktada bina içi tarifi gerekmez
+    expect(planRoute(nodes, edges, target, here(0))).not.toHaveProperty("indoorTarget");
+  });
+
+  it("haritadan seçilen yerden ve kayıtlı noktadan başlar", () => {
+    const location = { latitude: north(105), longitude: 32.5 };
+    expect(planRoute(nodes, edges, target, { kind: "place", name: "Haritada seçilen yer", location })).toMatchObject({
+      kind: "found",
+      distanceM: 160,
+    });
+    const point = { id: "ic", type: "toilet", building_id: "teknoloji", lat: north(90), lng: 32.5 } as Point;
+    expect(
+      planRoute(nodes, edges, target, {
+        kind: "place",
+        name: "Tuvalet",
+        location: { latitude: north(90), longitude: 32.5 },
+        point,
+      }),
+    ).toMatchObject({ kind: "found", distanceM: 260 });
+  });
+
   it("en yakın düğüm 150 m'den uzaksa yol ağının dışında sayar", () => {
     expect(planRoute(nodes, edges, target, here(-200))).toMatchObject({ kind: "far" });
     expect(FAR_MESSAGE).toContain("başlangıç binası");

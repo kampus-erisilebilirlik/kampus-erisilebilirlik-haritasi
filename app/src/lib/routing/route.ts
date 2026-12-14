@@ -1,9 +1,10 @@
 import type { LatLng } from "react-native-maps";
 
 import { formatDistance } from "../format";
-import { nearest } from "../geo";
+import { distanceMeters, nearest } from "../geo";
 import type { Building, PathEdge, PathNode, Point } from "../schemas";
 import { buildGraph, shortestPath, type Graph } from "./dijkstra";
+import { pathLine } from "./edgeLine";
 
 // Başlangıç düğümü bundan uzaksa kullanıcı yol ağının dışında sayılır
 export const MAX_START_DISTANCE_M = 150;
@@ -15,14 +16,14 @@ export const FAR_MESSAGE =
 export const NO_ROUTE_MESSAGE = "Bu noktaya kayıtlı basamaksız rota yok.";
 export const NO_BUILDING_ROUTE_MESSAGE = "Bu binaya kayıtlı basamaksız rota yok.";
 
-// Konum izni varsa konumdan, yoksa kullanıcının seçtiği binanın girişinden başlanır
-export type RouteStart = { kind: "location"; location: LatLng } | { kind: "building"; building: Building };
+// Konum izni varsa konumdan, yoksa kullanıcının seçtiği yerden başlanır: bina girişi, kayıtlı nokta ya da haritadan seçilen yer
+export type RouteStart =
+  | { kind: "location"; location: LatLng }
+  | { kind: "building"; building: Building }
+  | { kind: "place"; name: string; location: LatLng; point?: Point };
 
 // Geriye dönük uyumlu hedef: doğrudan Point ya da açıkça nokta/bina ayrımı
-export type RouteDestination =
-  | Point
-  | { kind: "point"; point: Point }
-  | { kind: "building"; building: Building };
+export type RouteDestination = Point | { kind: "point"; point: Point } | { kind: "building"; building: Building };
 
 export interface RouteStep {
   note: string;
@@ -31,23 +32,39 @@ export interface RouteStep {
 
 export type RouteResult =
   // startDistanceM: konumdan başlangıç düğümüne kuş uçuşu (binadan başlarken girişin bina merkezine uzaklığı)
-  | { kind: "found"; coordinates: LatLng[]; distanceM: number; startDistanceM: number; steps: RouteStep[] }
+  // indoorTarget: hedef bina içinde (asansör, tuvalet); rota kapıdan buraya kadar düz çizgiyle uzatılır.
+  // Koridor planı olmadığı için bu son bölüm yaklaşıktır, ayrıntı sözlü tarifte
+  | {
+      kind: "found";
+      coordinates: LatLng[];
+      distanceM: number;
+      startDistanceM: number;
+      steps: RouteStep[];
+      indoorTarget?: LatLng;
+    }
   | { kind: "far"; distanceM: number }
   | { kind: "no-start" }
   | { kind: "no-route" };
 
-const toLatLng = (node: PathNode): LatLng => ({ latitude: node.lat, longitude: node.lng });
-
-function normalizeDestination(dest: RouteDestination): { kind: "point"; point: Point } | { kind: "building"; building: Building } {
+function normalizeDestination(
+  dest: RouteDestination,
+): { kind: "point"; point: Point } | { kind: "building"; building: Building } {
   if ("kind" in dest) return dest;
   return { kind: "point", point: dest };
 }
 
 function startNode(nodes: PathNode[], start: RouteStart): (PathNode & { distance: number }) | null {
   if (start.kind === "location") return nearest(start.location, nodes)[0] ?? null;
+  if (start.kind === "place") {
+    const candidates = start.point ? targetCandidates(nodes, { kind: "point", point: start.point }) : [];
+    return nearest(start.location, candidates.length > 0 ? candidates : nodes)[0] ?? null;
+  }
   const entrances = nodes.filter((n) => n.building_id === start.building.id);
   return nearest({ latitude: start.building.lat, longitude: start.building.lng }, entrances)[0] ?? null;
 }
+
+// Bina içinde bulunan olanaklar: yol ağı bina girişinde biter
+const isIndoor = (point: Point) => point.type === "elevator" || point.type === "toilet";
 
 // Hedef aday düğümleri: nokta için point_id, bina için tüm giriş düğümleri; yoksa <= 50 m en yakın düğüm
 function targetCandidates(
@@ -57,6 +74,11 @@ function targetCandidates(
   if (dest.kind === "point") {
     const linked = nodes.find((n) => n.point_id === dest.point.id);
     if (linked) return [linked];
+    // Duvarın arkasındaki en yakın yola değil, binanın kapısına gidilir
+    const doors = isIndoor(dest.point)
+      ? nodes.filter((n) => n.building_id && n.building_id === dest.point.building_id)
+      : [];
+    if (doors.length > 0) return doors;
     const closest = nearest({ latitude: dest.point.lat, longitude: dest.point.lng }, nodes)[0];
     return closest && closest.distance <= MAX_TARGET_DISTANCE_M ? [closest] : [];
   }
@@ -107,7 +129,7 @@ export function planRoute(
   // no-start yalnızca seçilen binanın giriş düğümü yokken
   const from = startNode(nodes, start);
   if (!from) return { kind: "no-start" };
-  if (start.kind === "location" && from.distance > MAX_START_DISTANCE_M) {
+  if (start.kind !== "building" && from.distance > MAX_START_DISTANCE_M) {
     return { kind: "far", distanceM: from.distance };
   }
 
@@ -117,21 +139,36 @@ export function planRoute(
   );
 
   // Birden fazla bina girişi varsa başlangıçtan en kısa basamaksız yolu veren giriş seçilir
-  let bestPath: { nodes: string[]; distanceM: number } | null = null;
+  const goal = dest.kind === "point" ? { latitude: dest.point.lat, longitude: dest.point.lng } : null;
+  // Kapıdan bina içindeki hedefe kuş uçuşu; hedef bina içinde değilse ya da ağda kendi düğümü varsa 0
+  const indoorDistance = (node: PathNode) =>
+    goal && dest.kind === "point" && isIndoor(dest.point) && node.point_id !== dest.point.id
+      ? distanceMeters({ latitude: node.lat, longitude: node.lng }, goal)
+      : 0;
+  let bestPath: { nodes: string[]; distanceM: number; indoorM: number } | null = null;
   for (const candidate of candidates) {
     const p = shortestPath(graph, from.id, candidate.id);
-    if (p && (!bestPath || p.distanceM < bestPath.distanceM)) {
-      bestPath = p;
+    const indoorM = indoorDistance(candidate);
+    if (p && (!bestPath || p.distanceM + indoorM < bestPath.distanceM + bestPath.indoorM)) {
+      bestPath = { ...p, indoorM };
     }
   }
   if (!bestPath) return { kind: "no-route" };
 
-  const byId = new Map(nodes.map((n) => [n.id, n]));
+  const coordinates = pathLine(nodes, edges, bestPath.nodes);
+  const steps = routeSteps(graph, bestPath.nodes);
+  const indoorTarget = goal && bestPath.indoorM > 3 ? goal : undefined;
+  if (indoorTarget && dest.kind === "point") {
+    coordinates.push(indoorTarget);
+    steps.push({ note: `Kapıdan girip bina içinde ${dest.point.name} yönünde`, distanceM: bestPath.indoorM });
+  }
+
   return {
     kind: "found",
-    coordinates: bestPath.nodes.map((id) => toLatLng(byId.get(id)!)),
-    distanceM: bestPath.distanceM,
+    coordinates,
+    distanceM: bestPath.distanceM + (indoorTarget ? bestPath.indoorM : 0),
     startDistanceM: from.distance,
-    steps: routeSteps(graph, bestPath.nodes),
+    steps,
+    ...(indoorTarget ? { indoorTarget } : {}),
   };
 }

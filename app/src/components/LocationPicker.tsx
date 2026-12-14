@@ -17,10 +17,12 @@ type Props = {
   value: LatLng | null;
   onChange: (value: LatLng) => void;
   height?: number;
+  // "button": önizleme haritası yerine yalnızca düğme (rota başlangıcı seçimi)
+  variant?: "preview" | "button";
 };
 
 // Yönetici formunda konum seçimi: ScrollView ile çakışmaması için tam ekran etkileşimli harita modalı açar
-export function LocationPicker({ value, onChange, height = 220 }: Props) {
+export function LocationPicker({ value, onChange, height = 220, variant = "preview" }: Props) {
   const theme = useTheme();
   const { colors, spacing, radius, shadows, highContrast } = theme;
   const insets = useContext(SafeAreaInsetsContext) ?? { top: 0, bottom: 0, left: 0, right: 0 };
@@ -79,87 +81,97 @@ export function LocationPicker({ value, onChange, height = 220 }: Props) {
 
   return (
     <View style={{ gap: spacing.xs + 2 }}>
-      <View
-        style={{
-          height,
-          borderRadius: radius.md,
-          overflow: "hidden",
-          borderWidth: 1,
-          borderColor: highContrast ? colors.border : colors.divider,
-        }}
-      >
-        <View
-          pointerEvents="none"
-          style={StyleSheet.absoluteFill}
-          importantForAccessibility="no-hide-descendants"
-          accessibilityElementsHidden
-        >
-          <MapView
-            ref={previewRef}
-            style={StyleSheet.absoluteFill}
-            provider={Platform.OS === "android" ? PROVIDER_GOOGLE : undefined}
-            mapType={globalMapType}
-            initialRegion={previewRegion}
-            userInterfaceStyle={theme.isDark ? "dark" : "light"}
-            customMapStyle={
-              globalMapType === "hybrid"
-                ? undefined
-                : theme.highContrast
-                  ? highContrastMapStyle
-                  : theme.isDark
-                    ? darkMapStyle
-                    : lightMapStyle
-            }
-            scrollEnabled={false}
-            zoomEnabled={false}
-            rotateEnabled={false}
-            pitchEnabled={false}
-            showsUserLocation
-            showsMyLocationButton={false}
-            toolbarEnabled={false}
-          >
-            {value && <Marker coordinate={value} pinColor={colors.primary} />}
-          </MapView>
-        </View>
-
-        {/* Önizleme haritasına dokununca doğrudan tam ekran seçici açılır */}
-        <AppPressable
+      {variant === "button" ? (
+        <AppButton
+          label="Haritadan seç"
+          icon="map-outline"
+          variant="tonal"
+          accessibilityHint="Listede olmayan bir yeri haritada işaretlersiniz"
           onPress={openModal}
-          accessibilityRole="button"
-          accessibilityLabel="Haritadan tam ekran konum seç"
-          style={({ pressed }) => ({
-            position: "absolute",
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-            justifyContent: "flex-end",
-            alignItems: "flex-end",
-            padding: spacing.sm,
-            backgroundColor: pressed ? "rgba(0,0,0,0.08)" : "transparent",
-          })}
+        />
+      ) : (
+        <View
+          style={{
+            height,
+            borderRadius: radius.md,
+            overflow: "hidden",
+            borderWidth: 1,
+            borderColor: highContrast ? colors.border : colors.divider,
+          }}
         >
           <View
-            style={{
-              flexDirection: "row",
-              alignItems: "center",
-              gap: 6,
-              paddingHorizontal: 12,
-              paddingVertical: 7,
-              borderRadius: radius.pill,
-              backgroundColor: colors.background,
-              borderWidth: 1,
-              borderColor: colors.divider,
-              ...shadows.md,
-            }}
+            pointerEvents="none"
+            style={StyleSheet.absoluteFill}
+            importantForAccessibility="no-hide-descendants"
+            accessibilityElementsHidden
           >
-            <Ionicons name="expand-outline" size={16} color={colors.primary} importantForAccessibility="no" />
-            <AppText variant="caption" style={{ color: colors.primary, fontWeight: "700" }}>
-              Haritada konum seç
-            </AppText>
+            <MapView
+              ref={previewRef}
+              style={StyleSheet.absoluteFill}
+              provider={Platform.OS === "android" ? PROVIDER_GOOGLE : undefined}
+              mapType={globalMapType}
+              initialRegion={previewRegion}
+              userInterfaceStyle={theme.isDark ? "dark" : "light"}
+              customMapStyle={
+                globalMapType === "hybrid"
+                  ? undefined
+                  : theme.highContrast
+                    ? highContrastMapStyle
+                    : theme.isDark
+                      ? darkMapStyle
+                      : lightMapStyle
+              }
+              scrollEnabled={false}
+              zoomEnabled={false}
+              rotateEnabled={false}
+              pitchEnabled={false}
+              showsUserLocation
+              showsMyLocationButton={false}
+              toolbarEnabled={false}
+            >
+              {value && <Marker coordinate={value} pinColor={colors.primary} />}
+            </MapView>
           </View>
-        </AppPressable>
-      </View>
+
+          {/* Önizleme haritasına dokununca doğrudan tam ekran seçici açılır */}
+          <AppPressable
+            onPress={openModal}
+            accessibilityRole="button"
+            accessibilityLabel="Haritadan tam ekran konum seç"
+            style={({ pressed }) => ({
+              position: "absolute",
+              top: 0,
+              right: 0,
+              bottom: 0,
+              left: 0,
+              justifyContent: "flex-end",
+              alignItems: "flex-end",
+              padding: spacing.sm,
+              backgroundColor: pressed ? "rgba(0,0,0,0.08)" : "transparent",
+            })}
+          >
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 6,
+                paddingHorizontal: 12,
+                paddingVertical: 7,
+                borderRadius: radius.pill,
+                backgroundColor: colors.background,
+                borderWidth: 1,
+                borderColor: colors.divider,
+                ...shadows.md,
+              }}
+            >
+              <Ionicons name="expand-outline" size={16} color={colors.primary} importantForAccessibility="no" />
+              <AppText variant="caption" style={{ color: colors.primary, fontWeight: "700" }}>
+                Haritada konum seç
+              </AppText>
+            </View>
+          </AppPressable>
+        </View>
+      )}
 
       <Modal visible={open} animationType="slide" onRequestClose={() => setOpen(false)}>
         <View style={{ flex: 1, backgroundColor: colors.surface }}>

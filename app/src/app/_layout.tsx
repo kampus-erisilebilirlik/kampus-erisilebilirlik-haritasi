@@ -55,6 +55,8 @@ function AppStack() {
           headerTintColor: colors.text,
           headerTitleStyle: { fontWeight: "700", fontSize: 18 },
           headerShadowVisible: false,
+          // iOS geri düğmesi yoksa rota grubunun adını ("(tabs)") yazar ve VoiceOver onu okur
+          headerBackTitle: "Geri",
           contentStyle: { backgroundColor: colors.surface },
         }}
       >

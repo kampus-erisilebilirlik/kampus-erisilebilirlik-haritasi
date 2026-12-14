@@ -360,6 +360,78 @@ describe("basamaksız rota ekranı", () => {
     expect(await screen.findByRole("button", { name: "Canlı takibi başlat" })).toBeOnTheScreen();
   });
 
+  it("seçilen binadan başlayan canlı takip, kullanıcı uzaktayken başlangıcı konumla değiştirmez", async () => {
+    let emit: ((loc: Location.LocationObject) => void) | undefined;
+    jest.mocked(Location.watchPositionAsync).mockImplementation(async (_opts, cb) => {
+      emit = cb;
+      return { remove: jest.fn() };
+    });
+    await render(<RouteScreen />);
+    await fireEvent.press(await screen.findByRole("button", { name: "Teknoloji Fakültesi" }));
+    await fireEvent.press(await screen.findByRole("button", { name: "Canlı takibi başlat" }));
+
+    // Ağın 100 m dışında: eskiden rota buradan yeniden hesaplanıyordu
+    await act(async () => {
+      emit?.(position(-100));
+    });
+    expect(await screen.findByText(/^Başlangıç noktasına 100 metre uzaktasınız/)).toBeOnTheScreen();
+    expect(screen.getByText("200 metre kaldı")).toBeOnTheScreen();
+    expect(screen.getByText("Kütüphane önündeki yaya yolu boyunca")).toBeOnTheScreen();
+
+    // Hedefin yanındayken de varış söylenmez
+    await act(async () => {
+      emit?.(position(200));
+    });
+    expect(screen.queryByText("Hedefe ulaştınız")).toBeNull();
+
+    // Rotaya varınca takip ilerler
+    await act(async () => {
+      emit?.(position(50));
+    });
+    expect(await screen.findByText("150 metre kaldı")).toBeOnTheScreen();
+    expect(screen.queryByText(/^Başlangıç noktasına/)).toBeNull();
+
+    await fireEvent.press(screen.getByRole("button", { name: "Takibi bitir" }));
+    expect(await screen.findByText("Başlangıç: Teknoloji Fakültesi girişi")).toBeOnTheScreen();
+  });
+
+  it("bina içindeki asansörde rotayı kapıdan içeri uzatır ve sözlü tarifi verir", async () => {
+    const elevator: Point = {
+      ...ramp,
+      id: "p3",
+      type: "elevator",
+      name: "B Blok Asansörü",
+      lat: north(20),
+      verbal_directions: "Giriş holünden 12 metre içeride.",
+    };
+    useDataStore.setState({ points: [ramp, elevator] });
+    mockParams.mockReturnValue({ pointId: "p3" });
+    await render(<RouteScreen />);
+    await fireEvent.press(await screen.findByRole("button", { name: "Teknoloji Fakültesi" }));
+    expect(
+      await screen.findByLabelText(/Varış: B Blok Asansörü bina içinde\. Giriş holünden 12 metre içeride\.$/),
+    ).toBeOnTheScreen();
+  });
+
+  it("başlangıç olarak kayıtlı bir nokta aranıp seçilebilir", async () => {
+    const extra = ["b2", "b3", "b4", "b5"].map((id) => ({ ...building, id, slug: id, name: `Bina ${id}` }));
+    const parking: Point = { ...ramp, id: "p4", type: "parking", name: "Arka otopark", lat: north(120) };
+    useDataStore.setState({
+      buildings: [building, ...extra],
+      points: [ramp, parking],
+      pathNodes: [
+        ...network.pathNodes,
+        ...extra.map((b) => ({ id: b.id, building_id: b.id, point_id: null, lat: north(5000), lng: 32.51 })),
+      ],
+    });
+    await render(<RouteScreen />);
+    expect(await screen.findByRole("button", { name: "Haritadan seç" })).toBeOnTheScreen();
+    await fireEvent.changeText(screen.getByLabelText("Başlangıç yeri ara"), "otopark");
+    await fireEvent.press(screen.getByRole("button", { name: /^Arka otopark/ }));
+    expect(await screen.findByText("Başlangıç: Arka otopark, Teknoloji Fakültesi")).toBeOnTheScreen();
+    expect(screen.getByRole("header", { name: "Basamaksız rota · 80 metre" })).toBeOnTheScreen();
+  });
+
   it("yol ağı boşsa kayıtlı rota olmadığını söyler", async () => {
     useDataStore.setState({ pathNodes: [], pathEdges: [] });
     jest.mocked(Location.getForegroundPermissionsAsync).mockResolvedValue(permission(true));

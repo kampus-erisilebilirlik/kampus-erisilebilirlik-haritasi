@@ -3,8 +3,10 @@ import type { LatLng } from "react-native-maps";
 import { distanceMeters } from "../geo";
 import type { RouteStep } from "./route";
 
-// Hedefe bu mesafeden yakınsa varılmış sayılır (GPS sapması payıyla)
-export const ARRIVAL_THRESHOLD_M = 15;
+// Hedefe bu mesafeden yakınsa varılmış sayılır. Daha büyük değer kısa rotada kapıya gelmeden "ulaştınız" dedirtir
+export const ARRIVAL_THRESHOLD_M = 8;
+// Önizlemede GPS sapması yok: çizginin sonuna kadar gidilir
+export const SIM_ARRIVAL_THRESHOLD_M = 0.5;
 // Rota çizgisinden bu mesafeden fazla uzaklaşılınca yeniden rota önerilir/hesaplanır
 export const OFF_ROUTE_THRESHOLD_M = 30;
 
@@ -64,6 +66,7 @@ export function evaluateProgress(
   steps: RouteStep[],
   totalDistanceM: number,
   userPosition: LatLng,
+  arrivalThresholdM: number = ARRIVAL_THRESHOLD_M,
 ): NavigationProgress {
   const dest = coordinates.at(-1) ?? userPosition;
   if (coordinates.length <= 1) {
@@ -74,10 +77,10 @@ export function evaluateProgress(
       remainingCoordinates: coordinates,
       passedDistanceM: 0,
       remainingDistanceM: dist,
-      progressRatio: dist <= ARRIVAL_THRESHOLD_M ? 1 : 0,
+      progressRatio: dist <= arrivalThresholdM ? 1 : 0,
       distanceFromRouteM: dist,
       offRoute: dist > OFF_ROUTE_THRESHOLD_M,
-      arrived: dist <= ARRIVAL_THRESHOLD_M,
+      arrived: dist <= arrivalThresholdM,
       activeStepIndex: steps.length,
       stepRemainingM: 0,
       bearingDeg: 0,
@@ -113,7 +116,10 @@ export function evaluateProgress(
   const remainingDistanceM = Math.max(0, effectiveTotalM - passedDistanceM);
 
   const distToDest = distanceMeters(userPosition, dest);
-  const arrived = remainingDistanceM <= ARRIVAL_THRESHOLD_M || distToDest <= ARRIVAL_THRESHOLD_M;
+  // Kuş uçuşu yakınlık tek başına yetmez: hedef duvarın öbür yanındayken önünde daha yol olabilir
+  const arrived =
+    remainingDistanceM <= arrivalThresholdM ||
+    (distToDest <= arrivalThresholdM && remainingDistanceM <= arrivalThresholdM * 2);
   const offRoute = !arrived && bestProj.distM > OFF_ROUTE_THRESHOLD_M;
 
   const passedCoordinates = [...coordinates.slice(0, bestSeg + 1), bestProj.point];
