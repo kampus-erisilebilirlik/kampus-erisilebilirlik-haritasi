@@ -32,8 +32,8 @@ export function MapControls({
   const { colors, spacing, radius, shadows, highContrast } = useTheme();
 
   const btnStyle = (active = false) => ({
-    width: minTouchSize - 2,
-    height: minTouchSize - 2,
+    width: minTouchSize,
+    height: minTouchSize,
     borderRadius: radius.pill,
     alignItems: "center" as const,
     justifyContent: "center" as const,
@@ -79,7 +79,7 @@ export function MapControls({
           onPress={onToggleSatellite}
           accessibilityRole="switch"
           accessibilityState={{ checked: isSatellite }}
-          accessibilityLabel={isSatellite ? "Standart harita görünümüne geç" : "Uydu harita görünümüne geç"}
+          accessibilityLabel="Uydu görünümü"
           style={({ pressed }) => ({ ...btnStyle(isSatellite), opacity: pressed ? 0.8 : 1 })}
         >
           <Ionicons
@@ -107,7 +107,8 @@ export function MapControls({
           />
           {showPaths && (
             <View
-              importantForAccessibility="no"
+              importantForAccessibility="no-hide-descendants"
+              accessibilityElementsHidden
               style={{
                 position: "absolute",
                 top: -2,

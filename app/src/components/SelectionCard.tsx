@@ -138,8 +138,8 @@ export function SelectionCard({ target, onClose, announcement, children }: Props
           accessibilityRole="button"
           accessibilityLabel="Kartı kapat"
           style={({ pressed }) => ({
-            width: minTouchSize - 4,
-            height: minTouchSize - 4,
+            width: minTouchSize,
+            height: minTouchSize,
             borderRadius: radius.pill,
             backgroundColor: colors.surface,
             alignItems: "center",

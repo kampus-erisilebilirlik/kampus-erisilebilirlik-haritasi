@@ -67,7 +67,8 @@ export function MapLegendModal({ visible, onClose }: Props) {
               {accessScoreSchema.options.map((score) => (
                 <View key={score} style={{ flexDirection: "row", alignItems: "flex-start", gap: spacing.sm }}>
                   <View
-                    importantForAccessibility="no"
+                    importantForAccessibility="no-hide-descendants"
+                    accessibilityElementsHidden
                     style={{
                       width: 34,
                       height: 34,
@@ -133,7 +134,7 @@ export function MapLegendModal({ visible, onClose }: Props) {
                   style={{ width: 34, height: 5, borderRadius: 3, backgroundColor: colors.primary }}
                 />
                 <AppText variant="label" muted style={{ flex: 1, fontWeight: "400" }}>
-                  Saha ölçümüyle kaydedilmiş basamaksız yaya yollarını gösterir.
+                  Basamaksız yürünebilir olarak kaydedilen yaya yollarını gösterir.
                 </AppText>
               </View>
             </View>

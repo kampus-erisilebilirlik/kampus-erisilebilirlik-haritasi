@@ -16,6 +16,8 @@ import { SearchBar } from "@/components/SearchBar";
 import { SelectionCard, type SelectionTarget } from "@/components/SelectionCard";
 import { SyncStatus } from "@/components/SyncStatus";
 import { useLocation } from "@/hooks/useLocation";
+import { useResultAnnouncement } from "@/hooks/useResultAnnouncement";
+import { searchResultMessage } from "@/lib/a11y";
 import { toLatLng, type MapSelection } from "@/lib/campus";
 import { formatDistance } from "@/lib/format";
 import { pointTypeIcon } from "@/lib/icons";
@@ -150,6 +152,7 @@ export default function MapScreen() {
     return [...favs, ...popular];
   }, [buildings, favBuildingIds]);
   const showSuggestions = searchFocused && query.trim().length > 0;
+  useResultAnnouncement(showSuggestions ? query : "", searchResultMessage(suggestions.length, "Eşleşen bina veya nokta yok"));
   const showQuickAccess = searchFocused && query.trim().length === 0 && (quickBuildings.length > 0 || recentSearches.length > 0);
 
   async function search(type: PointType) {
@@ -333,7 +336,7 @@ export default function MapScreen() {
               accessibilityLabel={`En yakın ${found.items.length} ${pointTypePluralLabel[found.type].toLocaleLowerCase("tr-TR")} listesini göster`}
               style={{
                 flex: 1,
-                minHeight: minTouchSize - 4,
+                minHeight: minTouchSize,
                 flexDirection: "row",
                 alignItems: "center",
                 gap: spacing.xs,
@@ -351,7 +354,7 @@ export default function MapScreen() {
               }}
               accessibilityRole="button"
               accessibilityLabel="Aramayı kapat"
-              style={{ width: minTouchSize - 4, height: minTouchSize - 4, alignItems: "center", justifyContent: "center" }}
+              style={{ width: minTouchSize, height: minTouchSize, alignItems: "center", justifyContent: "center" }}
             >
               <Ionicons name="close" size={20} color={colors.textMuted} importantForAccessibility="no" />
             </AppPressable>
@@ -378,7 +381,12 @@ export default function MapScreen() {
                   <AppText variant="caption" muted style={{ fontWeight: "700" }}>
                     Son aramalar
                   </AppText>
-                  <AppPressable onPress={clearRecentSearches} accessibilityRole="button" accessibilityLabel="Son aramaları temizle">
+                  <AppPressable
+                    onPress={clearRecentSearches}
+                    accessibilityRole="button"
+                    accessibilityLabel="Son aramaları temizle"
+                    style={{ minHeight: minTouchSize, minWidth: minTouchSize, alignItems: "center", justifyContent: "center" }}
+                  >
                     <AppText variant="caption" style={{ color: colors.primary, fontWeight: "600" }}>
                       Temizle
                     </AppText>
@@ -392,10 +400,11 @@ export default function MapScreen() {
                       accessibilityRole="button"
                       accessibilityLabel={`Son arama: ${term}`}
                       style={({ pressed }) => ({
+                        minHeight: minTouchSize,
                         flexDirection: "row",
                         alignItems: "center",
                         gap: 4,
-                        paddingHorizontal: 10,
+                        paddingHorizontal: 12,
                         paddingVertical: 6,
                         borderRadius: radius.pill,
                         backgroundColor: colors.surface,
@@ -427,6 +436,7 @@ export default function MapScreen() {
                         accessibilityRole="button"
                         accessibilityLabel={`Hızlı erişim: ${b.name}`}
                         style={({ pressed }) => ({
+                          minHeight: minTouchSize,
                           flexDirection: "row",
                           alignItems: "center",
                           gap: 5,

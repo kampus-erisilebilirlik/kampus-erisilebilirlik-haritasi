@@ -195,7 +195,12 @@ export function LocationPicker({ value, onChange, height = 220, variant = "previ
           />
 
           {/* Ortadaki sabit hedef işaretçisi — haritayı kaydırarak tam kapı/rampa üstüne getirilir */}
-          <View pointerEvents="none" style={styles.crosshairWrap}>
+          <View
+            pointerEvents="none"
+            style={styles.crosshairWrap}
+            importantForAccessibility="no-hide-descendants"
+            accessibilityElementsHidden
+          >
             <View
               style={[
                 styles.crosshairPin,
@@ -230,8 +235,8 @@ export function LocationPicker({ value, onChange, height = 220, variant = "previ
               accessibilityRole="button"
               accessibilityLabel="Konum seçiminden vazgeç"
               style={({ pressed }) => ({
-                width: minTouchSize - 4,
-                height: minTouchSize - 4,
+                width: minTouchSize,
+                height: minTouchSize,
                 borderRadius: radius.pill,
                 backgroundColor: colors.surface,
                 alignItems: "center",
@@ -251,10 +256,10 @@ export function LocationPicker({ value, onChange, height = 220, variant = "previ
               onPress={() => setMapType((m) => (m === "hybrid" ? "standard" : "hybrid"))}
               accessibilityRole="switch"
               accessibilityState={{ checked: mapType === "hybrid" }}
-              accessibilityLabel={mapType === "hybrid" ? "Standart haritaya geç" : "Uydu görünümüne geç"}
+              accessibilityLabel="Uydu görünümü"
               style={({ pressed }) => ({
-                width: minTouchSize - 4,
-                height: minTouchSize - 4,
+                width: minTouchSize,
+                height: minTouchSize,
                 borderRadius: radius.pill,
                 backgroundColor: mapType === "hybrid" ? colors.primary : colors.surface,
                 alignItems: "center",

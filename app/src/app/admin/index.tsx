@@ -441,7 +441,7 @@ export default function AdminPanelScreen() {
                         accessibilityState={{ checked, disabled: isBusy }}
                         accessibilityLabel={pointStatusLabel[st]}
                         style={({ pressed }) => ({
-                          minHeight: minTouchSize - 4,
+                          minHeight: minTouchSize,
                           flexDirection: "row",
                           alignItems: "center",
                           gap: 6,

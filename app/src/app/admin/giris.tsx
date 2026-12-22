@@ -119,7 +119,7 @@ export default function AdminLoginScreen() {
                 placeholder="••••••••"
                 placeholderTextColor={colors.textMuted}
                 onSubmitEditing={() => void handleSubmit()}
-                style={{ flex: 1, minHeight: minTouchSize - 4, color: colors.text, fontSize: 16 }}
+                style={{ flex: 1, minHeight: minTouchSize, color: colors.text, fontSize: 16 }}
               />
               <AppPressable
                 onPress={() => setShowPassword((v) => !v)}
@@ -127,7 +127,7 @@ export default function AdminLoginScreen() {
                 accessibilityLabel={showPassword ? "Şifreyi gizle" : "Şifreyi göster"}
                 style={{
                   minWidth: minTouchSize,
-                  minHeight: minTouchSize - 4,
+                  minHeight: minTouchSize,
                   paddingHorizontal: spacing.sm,
                   alignItems: "center",
                   justifyContent: "center",

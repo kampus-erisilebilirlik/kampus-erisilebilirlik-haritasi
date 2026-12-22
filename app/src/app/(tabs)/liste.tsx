@@ -179,7 +179,7 @@ export default function ListScreen() {
             style={({ pressed }) => ({
               flex: 1,
               minWidth: 96,
-              minHeight: minTouchSize - 6,
+              minHeight: minTouchSize,
               flexDirection: "row",
               alignItems: "center",
               justifyContent: "center",
@@ -507,7 +507,7 @@ function ScoreFilterBar({
             accessibilityState={{ checked: selected }}
             accessibilityLabel={opt.label}
             style={({ pressed }) => ({
-              minHeight: minTouchSize - 6,
+              minHeight: minTouchSize,
               flexDirection: "row",
               alignItems: "center",
               gap: 6,
@@ -614,7 +614,7 @@ function BuildingCard({
           accessibilityState={{ expanded }}
           accessibilityLabel={`${building.name}: Kayıtlı noktaları ${expanded ? "gizle" : "göster"} (${sorted.length})`}
           style={({ pressed }) => ({
-            minHeight: minTouchSize - 6,
+            minHeight: minTouchSize,
             flexDirection: "row",
             alignItems: "center",
             justifyContent: "space-between",
@@ -751,7 +751,7 @@ function SectionHeader({ section }: { section: BuildingSection }) {
             accessibilityRole="button"
             accessibilityLabel={`${building.name}: Bina sayfasını aç`}
             style={({ pressed }) => ({
-              minHeight: minTouchSize - 6,
+              minHeight: minTouchSize,
               flexDirection: "row",
               alignItems: "center",
               gap: 4,

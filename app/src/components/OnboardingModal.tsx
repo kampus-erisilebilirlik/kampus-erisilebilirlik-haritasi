@@ -1,8 +1,9 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { useState } from "react";
-import { Modal, View } from "react-native";
+import { AccessibilityInfo, Modal, View } from "react-native";
 
+import { onboardingStepMessage } from "@/lib/a11y";
 import { useSettingsStore, type AccessibilityProfile } from "@/store/settings";
 import { useTheme } from "@/theme/ThemeProvider";
 import { minTouchSize } from "@/theme/tokens";
@@ -36,6 +37,8 @@ const PROFILES: {
   },
 ];
 
+const STEP_TITLES = ["Kampüs Erişilebilirlik Haritası", "Uygulama İçi Canlı Rota", "Kullanım profilinizi seçin"] as const;
+
 // İlk açılışta bir kez gösterilen 3 adımlık karşılama ve profil seçimi
 export function OnboardingModal() {
   const { colors, spacing, radius, shadows, highContrast } = useTheme();
@@ -49,6 +52,12 @@ export function OnboardingModal() {
   if (onboardingDone) return null;
 
   const finish = () => setOnboardingDone(true);
+
+  // Adım değişince odak "Devam"da kalır; yeni adımın başlığı ekran okuyucuya duyurulur
+  const goTo = (next: number) => {
+    setStep(next);
+    AccessibilityInfo.announceForAccessibility(onboardingStepMessage(next + 1, STEP_TITLES.length, STEP_TITLES[next]!));
+  };
 
   return (
     <Modal visible animationType="fade" transparent statusBarTranslucent onRequestClose={finish}>
@@ -73,7 +82,11 @@ export function OnboardingModal() {
         >
           {/* Üst adım göstergesi ve Atla */}
           <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-            <View style={{ flexDirection: "row", gap: 6 }}>
+            <View
+              accessible
+              accessibilityLabel={`Adım ${step + 1} / ${STEP_TITLES.length}`}
+              style={{ flexDirection: "row", gap: 6 }}
+            >
               {[0, 1, 2].map((idx) => (
                 <View
                   key={idx}
@@ -86,7 +99,18 @@ export function OnboardingModal() {
                 />
               ))}
             </View>
-            <AppPressable onPress={finish} accessibilityRole="button" accessibilityLabel="Rehberi atla">
+            <AppPressable
+              onPress={finish}
+              accessibilityRole="button"
+              accessibilityLabel="Rehberi atla"
+              style={{
+                minHeight: minTouchSize,
+                minWidth: minTouchSize,
+                paddingHorizontal: spacing.xs,
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
               <AppText variant="label" muted>
                 Atla
               </AppText>
@@ -108,7 +132,7 @@ export function OnboardingModal() {
                 <Ionicons name="map" size={34} color={colors.primary} importantForAccessibility="no" />
               </View>
               <AppText variant="title" style={{ textAlign: "center" }}>
-                Kampüs Erişilebilirlik Haritası
+                {STEP_TITLES[0]}
               </AppText>
               <AppText muted style={{ textAlign: "center" }}>
                 Selçuk Üniversitesi Alaeddin Keykubat Kampüsü&apos;ndeki binaların rampa, asansör, engelli tuvaleti ve
@@ -132,7 +156,7 @@ export function OnboardingModal() {
                 <Ionicons name="navigate" size={34} color={colors.primary} importantForAccessibility="no" />
               </View>
               <AppText variant="title" style={{ textAlign: "center" }}>
-                Uygulama İçi Canlı Rota
+                {STEP_TITLES[1]}
               </AppText>
               <AppText muted style={{ textAlign: "center" }}>
                 Başka uygulamaya çıkmadan basamaksız rotanızı canlı GPS, Türkçe sesli yönlendirme ve adım adım takip
@@ -143,11 +167,11 @@ export function OnboardingModal() {
 
           {step === 2 && (
             <View style={{ gap: spacing.sm }}>
-              <AppText variant="title">Kullanım profilinizi seçin</AppText>
+              <AppText variant="title">{STEP_TITLES[2]}</AppText>
               <AppText variant="caption" muted>
                 İstediğiniz zaman Bilgi sekmesinden değiştirebilirsiniz.
               </AppText>
-              <View style={{ gap: spacing.xs + 2 }}>
+              <View accessibilityRole="radiogroup" accessibilityLabel="Kullanım profili" style={{ gap: spacing.xs + 2 }}>
                 {PROFILES.map((item) => {
                   const selected = profile === item.id;
                   return (
@@ -199,10 +223,10 @@ export function OnboardingModal() {
 
           <View style={{ flexDirection: "row", gap: spacing.sm, paddingTop: spacing.xs }}>
             {step > 0 && (
-              <AppButton label="Geri" variant="secondary" style={{ flex: 1 }} onPress={() => setStep((s) => s - 1)} />
+              <AppButton label="Geri" variant="secondary" style={{ flex: 1 }} onPress={() => goTo(step - 1)} />
             )}
             {step < 2 ? (
-              <AppButton label="Devam" icon="arrow-forward" style={{ flex: 2 }} onPress={() => setStep((s) => s + 1)} />
+              <AppButton label="Devam" icon="arrow-forward" style={{ flex: 2 }} onPress={() => goTo(step + 1)} />
             ) : (
               <AppButton label="Başla" icon="checkmark" style={{ flex: 2 }} onPress={finish} />
             )}

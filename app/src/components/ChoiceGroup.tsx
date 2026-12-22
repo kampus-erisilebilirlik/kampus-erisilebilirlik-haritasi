@@ -40,7 +40,7 @@ export function ChoiceGroup<T extends string>({ label, options, value, onChange,
               accessibilityState={{ checked, disabled: !!disabled }}
               accessibilityLabel={opt.label}
               style={({ pressed }) => ({
-                minHeight: minTouchSize - 4,
+                minHeight: minTouchSize,
                 flexDirection: "row",
                 alignItems: "center",
                 gap: 6,

@@ -192,7 +192,7 @@ export default function AdminPointFormScreen() {
       <TextInput
         value={draft[name]}
         onChangeText={(t) => update(name, t)}
-        accessibilityLabel={label}
+        accessibilityLabel={errors[name] ? `${label}, hata: ${errors[name]}` : label}
         accessibilityHint={opts.hint}
         keyboardType={opts.keyboardType}
         multiline={opts.multiline}
