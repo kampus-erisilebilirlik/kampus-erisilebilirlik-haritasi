@@ -17,6 +17,18 @@ Selçuk Üniversitesi Alaeddin Keykubat Yerleşkesi'ndeki rampa, asansör, engel
 - Anonim "Sorun bildir" ve Engelli Öğrenci Birimi için yönetici ekranı
 - Bina girişlerinde QR etiketleri → bina özeti / uygulama indirme sayfası
 
+## Durum ve sonraki adımlar
+
+Uygulamanın ders kapsamında planlanan ekranları geliştirildi: harita, liste, filtre, "Bana en yakın", basamaksız rota, sorun bildirme, eğim ölçer ve yönetici paneli. Proje dersten sonra da ekip tarafından sürdürülecek.
+
+Uygulamada şu an görünen noktalar, ölçümler, bina puanları ve rotalar, özellikleri göstermek için hazırlanmış **deneme verisidir**; erişim kararı için kullanılmamalıdır.
+
+Sonraki adımlar:
+
+- Noktaların sahada ölçülmesi, fotoğraflanması ve deneme verisinin yerini alması (#23)
+- Basamaksız güzergâhların yürünerek doğrulanması (#24)
+- Uygulamanın genel kullanıma açılması
+
 ## Yapı
 
 ```
@@ -26,7 +38,7 @@ web/          GitHub Pages: QR hedef sayfası (bina özeti + APK indirme)
 docs/         Proje teklif formu, saha veri formu, ölçüm yöntemi, raporlar
 ```
 
-Ekran tasarımları ayrı bir araçta değil repoda: [tasarım rehberi](docs/tasarim/tasarim-rehberi.md) (kurallar, renkler, bileşenler, ekranlar) ve [ekran taslakları](docs/tasarim/ekranlar).
+Ekran tasarımları ayrı bir araçta değil repoda: [tasarım rehberi](docs/tasarim/tasarim-rehberi.md) (kurallar, renkler, bileşenler, ekranlar).
 
 ## Geliştirme
 
@@ -113,7 +125,6 @@ git tag v0.1.0 && git push origin v0.1.0
 - `main`'e doğrudan push yok, PR + en az bir ekip arkadaşının onayı
 - Commit mesajları: `feat:`, `fix:`, `docs:`, `chore:` önekleri
 - PR, issue'nun kod kısmını bitiriyorsa açıklamaya `Closes #N`; kalan elle yapılacak adımlar ilgili issue'ya checklist ya da yeni issue olur. İş bitmiyorsa (parçası ya da asıl iş kod dışı) `Refs #N`. `Closes` commit mesajına yazılmaz
-- Commit, PR ve yorumlara AI aracı imzası eklenmez (`Co-Authored-By: Claude`, "Generated with …" vb.). Claude Code için `.claude/settings.json` bunu kapatır.
 
 ## Supabase keepalive
 

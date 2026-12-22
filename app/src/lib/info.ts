@@ -46,7 +46,7 @@ export const about = {
   team: "Sadık Bilal Şan (koordinatör), Alper Şimşek, Kaan Uzavcı",
   advisor: "Prof. Dr. Nurettin Doğan",
   measurements:
-    "Noktalar ekip tarafından sahada toplanmıştır. Rampa ölçümleri ve TS 9111 (Türk erişilebilirlik standardı) değerlendirmeleri ön tespit niteliğindedir, kesin denetim değildir.",
+    "Gösterilen noktalar ve ölçümler şu an deneme verisidir; saha ölçümü tamamlandığında ekibin topladığı verilerle değiştirilecektir. Rampa ölçümleri ve TS 9111 (Türk erişilebilirlik standardı) değerlendirmeleri ön tespit niteliğindedir, kesin denetim değildir.",
   score:
     "Bina puanı; basamaksız giriş, gerekiyorsa çalışan asansör ve çalışan engelli tuvaleti olup olmamasına göre belirlenir. Kural her binanın sayfasında açıklanır.",
 };
