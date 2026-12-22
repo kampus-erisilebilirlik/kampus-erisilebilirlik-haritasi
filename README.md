@@ -17,9 +17,17 @@ Selçuk Üniversitesi Alaeddin Keykubat Yerleşkesi'ndeki rampa, asansör, engel
 - Anonim "Sorun bildir" ve Engelli Öğrenci Birimi için yönetici ekranı
 - Bina girişlerinde QR etiketleri → bina özeti / uygulama indirme sayfası
 
-## Durum
+## Durum ve sonraki adımlar
 
-Saha ölçümleri (#23) ve basamaksız güzergâh kaydı (#24) henüz tamamlanmadı. Yayındaki uygulamada görünen noktalar, ölçümler, bina puanları ve rotalar özellikleri göstermek için hazırlanmış deneme verisidir; gerçek saha verisi toplandığında yerini ona bırakacaktır.
+Uygulamanın ders kapsamında planlanan ekranları geliştirildi: harita, liste, filtre, "Bana en yakın", basamaksız rota, sorun bildirme, eğim ölçer ve yönetici paneli. Proje dersten sonra da ekip tarafından sürdürülecek.
+
+Uygulamada şu an görünen noktalar, ölçümler, bina puanları ve rotalar, özellikleri göstermek için hazırlanmış **deneme verisidir**; erişim kararı için kullanılmamalıdır.
+
+Sonraki adımlar:
+
+- Noktaların sahada ölçülmesi, fotoğraflanması ve deneme verisinin yerini alması (#23)
+- Basamaksız güzergâhların yürünerek doğrulanması (#24)
+- Uygulamanın genel kullanıma açılması
 
 ## Yapı
 
