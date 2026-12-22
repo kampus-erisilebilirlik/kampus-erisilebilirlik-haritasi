@@ -91,7 +91,7 @@ export default function InfoScreen() {
                   accessibilityLabel={`${opt.label} profili`}
                   style={({ pressed }) => ({
                     flex: 1,
-                    minHeight: minTouchSize - 6,
+                    minHeight: minTouchSize,
                     flexDirection: "row",
                     alignItems: "center",
                     justifyContent: "center",
@@ -110,8 +110,12 @@ export default function InfoScreen() {
                   />
                   <AppText
                     variant="caption"
-                    numberOfLines={1}
-                    style={{ fontWeight: "700", color: selected ? colors.onPrimary : colors.text }}
+                    style={{
+                      flexShrink: 1,
+                      textAlign: "center",
+                      fontWeight: "700",
+                      color: selected ? colors.onPrimary : colors.text,
+                    }}
                   >
                     {opt.label}
                   </AppText>
@@ -152,7 +156,7 @@ export default function InfoScreen() {
                   accessibilityLabel={`${opt.label} tema`}
                   style={({ pressed }) => ({
                     flex: 1,
-                    minHeight: minTouchSize - 6,
+                    minHeight: minTouchSize,
                     flexDirection: "row",
                     alignItems: "center",
                     justifyContent: "center",

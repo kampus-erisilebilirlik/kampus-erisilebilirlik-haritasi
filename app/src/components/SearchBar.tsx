@@ -62,7 +62,7 @@ export function SearchBar({
         }}
         style={{
           flex: 1,
-          minHeight: minTouchSize - 4,
+          minHeight: minTouchSize,
           paddingVertical: spacing.xs,
           color: colors.text,
           fontSize: 15,
@@ -74,8 +74,8 @@ export function SearchBar({
           accessibilityRole="button"
           accessibilityLabel="Aramayı temizle"
           style={({ pressed }) => ({
-            width: minTouchSize - 4,
-            height: minTouchSize - 4,
+            width: minTouchSize,
+            height: minTouchSize,
             borderRadius: radius.pill,
             alignItems: "center",
             justifyContent: "center",

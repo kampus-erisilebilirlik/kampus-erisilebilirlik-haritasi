@@ -58,7 +58,7 @@ function Chip({
       accessibilityLabel={accessibilityLabel}
       accessibilityHint={hint}
       style={({ pressed }) => ({
-        minHeight: floating ? 40 : minTouchSize - 4,
+        minHeight: minTouchSize,
         flexDirection: "row",
         alignItems: "center",
         gap: 6,

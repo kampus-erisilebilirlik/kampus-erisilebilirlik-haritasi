@@ -8,6 +8,9 @@ import { AccessibilityInfo, ScrollView, Vibration, View, useWindowDimensions } f
 import type { LatLng } from "react-native-maps";
 
 import { useLocation } from "@/hooks/useLocation";
+import { useResultAnnouncement } from "@/hooks/useResultAnnouncement";
+import { useScreenReaderEnabled } from "@/hooks/useScreenReaderEnabled";
+import { searchResultMessage, stepAccessibilityLabel, type StepState } from "@/lib/a11y";
 import { formatDistance } from "@/lib/format";
 import { distanceMeters } from "@/lib/geo";
 import { pointTypeIcon } from "@/lib/icons";
@@ -49,6 +52,7 @@ const DENIED_TEXT = "Konum izni verilmedi. Başlangıç için bulunduğunuz bina
 const UNAVAILABLE_TEXT = "Konumunuz alınamadı. Başlangıç için bulunduğunuz binayı seçin ya da tekrar deneyin.";
 const NO_START_TEXT = "Bu binanın girişi yol ağında kayıtlı değil. Başka bir bina seçin.";
 const REROUTE_COOLDOWN_MS = 8000;
+const OFF_ROUTE_ANNOUNCE_DELAY_MS = 4000;
 const SIM_SPEED_MPS = 4; // Simülasyonda hızlı ve akıcı önizleme (saniyede ~4 m)
 
 export type RouteScreenTarget = { kind: "point"; point: Point } | { kind: "building"; building: Building };
@@ -70,6 +74,7 @@ export function RouteView({ target }: { target: RouteScreenTarget }) {
   const voiceGuidance = useSettingsStore((s) => s.voiceGuidance);
   const setVoiceGuidance = useSettingsStore((s) => s.setVoiceGuidance);
   const { locating, checkPermission, locate, watch } = useLocation();
+  const screenReader = useScreenReaderEnabled();
 
   const [start, setStart] = useState<RouteStart | null>(null);
   const [choosing, setChoosing] = useState(false);
@@ -95,9 +100,10 @@ export function RouteView({ target }: { target: RouteScreenTarget }) {
   const arrivedAnnouncedRef = useRef(false);
   const activeRouteRef = useRef<Extract<RouteResult, { kind: "found" }> | null>(null);
 
+  // TalkBack / VoiceOver açıksa aynı cümleyi ekran okuyucu zaten söylüyor; iki ses üst üste binmesin
   const speak = useCallback(
     (text: string) => {
-      if (!voiceGuidance) return;
+      if (!voiceGuidance || screenReader) return;
       try {
         Speech.stop();
         Speech.speak(text, { language: "tr-TR", rate: 0.98 });
@@ -105,7 +111,7 @@ export function RouteView({ target }: { target: RouteScreenTarget }) {
         // Ses motoru desteklenmeyen ortamda sessizce geç
       }
     },
-    [voiceGuidance],
+    [voiceGuidance, screenReader],
   );
 
   const noRouteMessage = target.kind === "building" ? NO_BUILDING_ROUTE_MESSAGE : NO_ROUTE_MESSAGE;
@@ -216,7 +222,7 @@ export function RouteView({ target }: { target: RouteScreenTarget }) {
       const msg = indoor
         ? `Hedefe ulaştınız. ${indoor}`
         : `Hedefe ulaştınız: ${target.kind === "building" ? target.building.name : target.point.name}.`;
-      AccessibilityInfo.announceForAccessibility(indoor ? msg : "Hedefe ulaştınız.");
+      AccessibilityInfo.announceForAccessibility(msg);
       speak(msg);
       Vibration.vibrate?.([0, 70, 60, 110]);
       return;
@@ -233,6 +239,22 @@ export function RouteView({ target }: { target: RouteScreenTarget }) {
       }
     }
   }, [trackingMode, progress, foundRoute, speak, target]);
+
+  // Rotadan çıkma bir süre sürerse duyurulur; bu arada rota yeniden hesaplanırsa onun duyurusu yeterli
+  const offRoute = trackingMode === "gps" && !!progress?.offRoute;
+  const offRouteDistanceRef = useRef(0);
+  useEffect(() => {
+    offRouteDistanceRef.current = progress?.distanceFromRouteM ?? 0;
+  }, [progress]);
+  useEffect(() => {
+    if (!offRoute) return;
+    const timer = setTimeout(() => {
+      AccessibilityInfo.announceForAccessibility(
+        `Rotadan çıktınız. Rota çizgisinden ${formatDistance(offRouteDistanceRef.current)} uzaktasınız.`,
+      );
+    }, OFF_ROUTE_ANNOUNCE_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [offRoute]);
 
   // Canlı GPS takibinde pusula yönünü dinle
   useEffect(() => {
@@ -636,7 +658,6 @@ function LiveNavigationView({
         }}
       >
         <View
-          accessibilityLiveRegion="polite"
           style={{
             padding: spacing.md,
             borderRadius: radius.lg,
@@ -792,7 +813,7 @@ function LiveNavigationView({
           onPress={onToggleVoice}
           accessibilityRole="switch"
           accessibilityState={{ checked: voiceGuidance }}
-          accessibilityLabel={voiceGuidance ? "Sesli yönlendirmeyi kapat" : "Sesli yönlendirmeyi aç"}
+          accessibilityLabel="Sesli yönlendirme"
           style={({ pressed }) => ({
             width: minTouchSize,
             height: minTouchSize,
@@ -1067,7 +1088,7 @@ function StepRow({
   number: number;
   text: string;
   isLast: boolean;
-  state?: "done" | "active" | "upcoming";
+  state?: StepState;
 }) {
   const { colors, spacing, radius } = useTheme();
   const badgeBg =
@@ -1076,7 +1097,7 @@ function StepRow({
   return (
     <View
       accessible
-      accessibilityLabel={`Adım ${number}: ${text}`}
+      accessibilityLabel={stepAccessibilityLabel(number, text, state)}
       style={{
         flexDirection: "row",
         alignItems: "stretch",
@@ -1182,6 +1203,7 @@ function StartChooser({
       },
     });
   }
+  useResultAnnouncement(filterText, searchResultMessage(rows.length, "Eşleşen kayıt yok"));
 
   return (
     <SurfaceCard>
