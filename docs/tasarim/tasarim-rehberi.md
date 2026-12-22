@@ -2,7 +2,7 @@
 
 Issue #11. Ekran tasarımları ayrı bir tasarım aracında değil, doğrudan bu repoda tutulur:
 - Kodda olan ekranların tasarımı kodun kendisidir. Bu belge kurallarını ve yerleşimini anlatır.
-- Henüz kodlanmamış ekranların taslakları [`ekranlar/`](ekranlar) klasöründe SVG olarak durur.
+- Henüz kodlanmamış bir ekran eklenecekse taslağı `ekranlar/` klasöründe SVG olarak tutulur.
 
 Kaynaklar:
 - Değerlerin tek kaynağı [`app/src/theme/tokens.ts`](../../app/src/theme/tokens.ts). Bir değer değişecekse önce orada değişir, sonra bu belge ve taslaklar güncellenir.
